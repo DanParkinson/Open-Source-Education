@@ -1,0 +1,23 @@
+[project]
+name = "backend"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Daniel Parkinson", email = "164092183+DanParkinson@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "django>=6.1.1",
+]
+
+[project.scripts]
+backend = "backend:main"
+
+[build-system]
+requires = ["uv_build>=0.12.17,<0.13.0"]
+build-backend = "uv_build"
+
+# Allow the use of uv_build to build this project, but don't include it in the final package.
+[tool.uv]
+package = false

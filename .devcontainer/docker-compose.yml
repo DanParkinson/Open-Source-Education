@@ -6,3 +6,12 @@ services:
     volumes:
       - ..:/workspace:cached
     command: sleep infinity
+
+  backend:
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile.backend
+    volumes:
+      - ../backend:/workspace/backend:cached
+    ports:
+      - "127.0.0.1:8000:8000"

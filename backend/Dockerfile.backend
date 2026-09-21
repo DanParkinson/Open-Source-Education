@@ -1,0 +1,21 @@
+FROM python:3.12-slim-bookworm
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    UV_PROJECT_ENVIRONMENT=/opt/venv \
+    PATH="/opt/venv/bin:${PATH}"
+
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
+
+WORKDIR /workspace/backend
+
+# Cache dependencies separately from application code.
+COPY backend/pyproject.toml backend/uv.lock ./
+RUN uv sync --locked
+
+COPY backend/ ./
+
+EXPOSE 8000
+
+# Development server: reloads when mounted source files change.
+CMD ["uv", "run", "--locked", "python", "manage.py", "runserver", "0.0.0.0:8000"]
