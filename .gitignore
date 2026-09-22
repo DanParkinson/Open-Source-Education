@@ -1,0 +1,26 @@
+# Python environments and compiled files
+.venv/
+__pycache__/
+*.py[cod]
+
+# Local environment variables
+.env
+.env.*
+!.env.example
+
+# Django local database and uploaded files
+db.sqlite3
+db.sqlite3-*
+/backend/media/
+
+# Python tooling caches and coverage
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Operating system files
+.DS_Store
+Thumbs.db
