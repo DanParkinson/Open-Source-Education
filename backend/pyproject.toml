@@ -23,3 +23,11 @@ build-backend = "uv_build"
 # Allow the use of uv_build to build this project, but don't include it in the final package.
 [tool.uv]
 package = false
+
+[dependency-groups]
+dev = ["ruff>=0.17.7"]
+
+[tool.ruff]
+extend-exclude = ["**/migrations"]
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "DJ"]

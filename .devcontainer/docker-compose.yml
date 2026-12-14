@@ -5,6 +5,9 @@ services:
       dockerfile: .devcontainer/Dockerfile
     volumes:
       - ..:/workspace:cached
+      - claude_config:/home/vscode/.claude
+    environment:
+      CLAUDE_CONFIG_DIR: /home/vscode/.claude
     command: sleep infinity
 
   backend:
@@ -64,4 +67,5 @@ services:
 volumes:
   postgres_data:
   redis_data:
+  claude_config:
   

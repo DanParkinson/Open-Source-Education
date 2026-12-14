@@ -21,11 +21,22 @@
       "extensions": [
         "ms-python.python",
         "ms-python.vscode-pylance",
+        "anthropic.claude-code",
         "ms-toolsai.jupyter",
         "charliermarsh.ruff",
         "ms-azuretools.vscode-docker",
         "tamasfe.even-better-toml"
-      ]
+      ],
+      "settings": {
+        "[python]": {
+          "editor.defaultFormatter": "charliermarsh.ruff",
+          "editor.formatOnSave": true,
+          "editor.codeActionsOnSave": {
+            "source.fixAll": "explicit",
+            "source.organizeImports": "explicit"
+          }
+        }
+      }
     }
   }
 }
