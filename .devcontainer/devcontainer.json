@@ -24,16 +24,22 @@
         "anthropic.claude-code",
         "ms-toolsai.jupyter",
         "charliermarsh.ruff",
+        "dbaeumer.vscode-eslint",
         "ms-azuretools.vscode-docker",
         "tamasfe.even-better-toml"
       ],
       "settings": {
+        "editor.formatOnSave": true,
         "[python]": {
           "editor.defaultFormatter": "charliermarsh.ruff",
-          "editor.formatOnSave": true,
           "editor.codeActionsOnSave": {
             "source.fixAll": "explicit",
             "source.organizeImports": "explicit"
+          }
+        },
+        "[javascript][javascriptreact]": {
+          "editor.codeActionsOnSave": {
+            "source.fixAll.eslint": "explicit"
           }
         }
       }

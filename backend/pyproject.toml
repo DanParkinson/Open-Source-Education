@@ -25,7 +25,10 @@ build-backend = "uv_build"
 package = false
 
 [dependency-groups]
-dev = ["ruff>=0.17.7"]
+dev = [
+    "pre-commit>=4.7.0",
+    "ruff>=0.17.7",
+]
 
 [tool.ruff]
 extend-exclude = ["**/migrations"]

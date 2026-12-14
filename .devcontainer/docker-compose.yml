@@ -68,4 +68,3 @@ volumes:
   postgres_data:
   redis_data:
   claude_config:
-  

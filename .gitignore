@@ -25,7 +25,7 @@ htmlcov/
 .DS_Store
 Thumbs.db
 
-# frontend build files 
+# frontend build files
 # Logs
 logs
 *.log
