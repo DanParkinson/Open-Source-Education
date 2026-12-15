@@ -9,8 +9,8 @@ In the order we're working on them. Tick items off as they're done.
 
 ## Project setup
 - [x] Git workflow: feature branches and pull requests
-- [ ] CI: GitHub Action that runs pre-commit on every push
-- [ ] Branch protection on `main`: CI must pass before merging
+- [x] CI: GitHub Action that runs pre-commit on every push
+- [x] Branch protection on `main`: CI must pass before merging
 - [ ] LICENSE: one for the code, one for the teaching resources
 
 ## Frontend
