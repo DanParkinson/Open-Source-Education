@@ -1,0 +1,74 @@
+import { createTheme } from '@mui/material/styles'
+
+// Colour scales: lightest (50) to darkest (900)
+const green = {
+    50: '#f3faf5',
+    100: '#e6f4ea',
+    200: '#cce9d5',
+    300: '#a3d9b8',
+    400: '#72c59a',
+    500: '#4caf7d',
+    600: '#3e8f67',
+    700: '#2f6f51',
+    800: '#21503b',
+    900: '#153726',
+}
+
+const neutral = {
+    50: '#f7f7f7',
+    100: '#e5e5e5',
+    200: '#d4d4d4',
+    300: '#a3a3a3',
+    400: '#737373',
+    500: '#525252',
+    600: '#3f3f3f',
+    700: '#2b2b2b',
+    800: '#1f1f1f',
+    900: '#141414',
+}
+
+const theme = createTheme({
+    palette: {
+        mode: 'light',
+        primary: {
+            light: green[500],
+            main: green[700],
+            dark: green[800],
+            contrastText: '#ffffff',
+        },
+        secondary: {
+            light: neutral[700],
+            main: neutral[900],
+            dark: '#000000',
+            contrastText: '#ffffff',
+        },
+        background: {
+            default: '#f7f6f2',
+            paper: '#ffffff',
+        },
+        text: {
+            primary: neutral[900],
+            secondary: neutral[500],
+            disabled: neutral[300],
+        },
+        divider: neutral[200],
+        grey: neutral,
+        green,
+        success: { main: '#16a34a' },
+        warning: { main: '#d97706' },
+        error: { main: '#dc2626' },
+        info: { main: '#2563eb' },
+    },
+    shape: {
+        borderRadius: 2,
+    },
+    typography: {
+        fontSize: 13,
+        button: {
+            textTransform: 'none',
+        },
+    },
+
+})
+
+export default theme

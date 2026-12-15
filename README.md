@@ -6,3 +6,4 @@
 - [Linting and formatting](docs/linting.md): Ruff, ESLint, pre-commit
 - [Git workflow](docs/git-workflow.md): branches, commits, pull requests
 - [CI](docs/ci.md): GitHub Actions checks on pull requests
+- [Frontend](docs/frontend.md): React, MUI theme and colours
