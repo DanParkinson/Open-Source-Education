@@ -36,7 +36,6 @@ git push
 2. Base: `main`. Compare: your branch.
 3. Check the **Files changed** tab.
 4. Merge with **Squash and merge**. Check the commit title follows the naming rules.
-5. Click **Delete branch**.
 
 ## 6. Clean up locally
 ```bash
