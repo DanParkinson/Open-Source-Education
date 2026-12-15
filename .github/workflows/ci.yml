@@ -3,7 +3,7 @@ name: CI
 on:
   push:
     branches: [main]
-  pull_requests:
+  pull_request:
 
 jobs:
   pre-commit:
@@ -12,11 +12,11 @@ jobs:
       - name: Get code
         uses: actions/checkout@v6
 
-      - name : install uv
+      - name : Install uv
         uses: astral-sh/setup-uv@v7
 
       - name: Install Node
-        uses: actions/setup-noode@v6
+        uses: actions/setup-node@v6
         with:
           node-version: 24
           cache: npm
