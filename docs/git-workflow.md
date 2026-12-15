@@ -57,6 +57,12 @@ Ruleset **Protect main** (GitHub: Settings → Rules → Rulesets).
 - The `pre-commit` CI check must pass before merging.
 - `main` can't be deleted or force-pushed.
 
+## Branch protection
+Ruleset **Protect main** (GitHub: Settings → Rules → Rulesets).
+- `main` only changes through a pull request. Direct pushes are rejected.
+- The `pre-commit` CI check must pass before merging.
+- `main` can't be deleted or force-pushed.
+
 ## Useful clean-up commands
 List local branches (`*` marks the current one):
 ```bash
