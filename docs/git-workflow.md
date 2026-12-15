@@ -1,20 +1,74 @@
 # Git workflow
 
 Never commit straight to `main`. Every change goes through a branch and a pull request.
+Run git commands from `/workspace`.
 
-## Steps
-1. Start from an up-to-date `main`:
-   `git switch main && git pull`
-2. Create a branch: `git switch -c <type>/<short-description>`
-3. Make the change, update `docs/`, then commit (pre-commit runs).
-4. Push: `git push -u origin <branch>` the first time, then just `git push`.
-5. On GitHub, open a pull request into `main`, then merge it.
-6. Clean up:
-   `git switch main && git pull && git branch -d <branch>`
+## 1. Start from an up-to-date `main`
+```bash
+git switch main
+git pull
+```
+
+## 2. Create a branch
+```bash
+git switch -c <type>/<short-description>
+```
+
+## 3. Make the change, update `docs/`, commit
+```bash
+git add -A
+git commit -m "<type>(<scope>): <message>"
+```
+pre-commit runs on every commit. If it changes files, run both commands again.
+
+## 4. Push
+First push of a new branch:
+```bash
+git push -u origin <branch>
+```
+After that:
+```bash
+git push
+```
+
+## 5. Pull request on GitHub
+1. Open the **Compare & pull request** banner (or **Pull requests → New pull request**).
+2. Base: `main`. Compare: your branch.
+3. Check the **Files changed** tab.
+4. Merge with **Squash and merge**. Check the commit title follows the naming rules.
+5. Click **Delete branch**.
+
+## 6. Clean up locally
+```bash
+git switch main
+git pull
+git branch -D <branch>
+```
+`-D` (capital) is needed because squash merges make a new commit, so git doesn't see the branch as merged.
 
 ## Naming
 - Branches: `type/short-description`, e.g. `docs/git-workflow`, `feat/resource-page`
-- Commits: `type(scope): message`, all lowercase, e.g. `docs(git): add workflow doc`
+- Commits: `type(scope): message`, all lowercase, no space before `(`, e.g. `docs(git): add workflow doc`
 - Types: `feat` (new feature), `fix` (bug fix), `docs`, `chore` (setup, tooling, config)
 
-Run git commands from `/workspace`.
+## Useful clean-up commands
+List local branches (`*` marks the current one):
+```bash
+git branch
+```
+
+Remove local references to branches deleted on GitHub:
+```bash
+git fetch --prune
+```
+
+List local branches whose GitHub branch is gone (safe to delete):
+```bash
+git branch -vv
+```
+They show `[gone]`.
+
+Delete a local branch:
+```bash
+git branch -D <branch>
+```
