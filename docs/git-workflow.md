@@ -50,6 +50,12 @@ git branch -D <branch>
 - Commits: `type(scope): message`, all lowercase, no space before `(`, e.g. `docs(git): add workflow doc`
 - Types: `feat` (new feature), `fix` (bug fix), `docs`, `chore` (setup, tooling, config)
 
+## Branch protection
+Ruleset **Protect main** (GitHub: Settings → Rules → Rulesets).
+- `main` only changes through a pull request. Direct pushes are rejected.
+- The `pre-commit` CI check must pass before merging.
+- `main` can't be deleted or force-pushed.
+
 ## Useful clean-up commands
 List local branches (`*` marks the current one):
 ```bash
