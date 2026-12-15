@@ -57,12 +57,6 @@ Ruleset **Protect main** (GitHub: Settings → Rules → Rulesets).
 - The `pre-commit` CI check must pass before merging.
 - `main` can't be deleted or force-pushed.
 
-## Branch protection
-Ruleset **Protect main** (GitHub: Settings → Rules → Rulesets).
-- `main` only changes through a pull request. Direct pushes are rejected.
-- The `pre-commit` CI check must pass before merging.
-- `main` can't be deleted or force-pushed.
-
 ## Useful clean-up commands
 List local branches (`*` marks the current one):
 ```bash
@@ -83,4 +77,9 @@ They show `[gone]`.
 Delete a local branch:
 ```bash
 git branch -D <branch>
+```
+
+Delete every local branch whose GitHub branch is gone (check the list first with `git branch -vv`):
+```bash
+git branch -vv | grep ': gone]' | grep -v '^\*' | awk '{print $1}' | xargs git branch -D
 ```

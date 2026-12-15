@@ -20,7 +20,7 @@ VS Code extensions and editor settings: `.devcontainer/devcontainer.json`.
 - All pre-commit checks: `cd backend && uv run pre-commit run --all-files`
 
 ## pre-commit
-- Runs on every `git commit`: trailing whitespace, end-of-file newline, valid YAML, large files, Ruff check + format, ESLint.
+- Runs on every `git commit`: trailing whitespace, end-of-file newline, valid YAML, leftover merge conflict markers, large files, Ruff check + format, ESLint.
 - Also checks the commit message is `type(scope): message` (conventional commits). Runs after the file checks pass. Not run in CI.
 - If a check fails or changes files, the commit stops: review the changes, `git add -A`, commit again.
 - If you edit `.pre-commit-config.yaml`, stage it before committing.
