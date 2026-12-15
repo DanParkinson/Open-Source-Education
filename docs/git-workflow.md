@@ -78,8 +78,3 @@ Delete a local branch:
 ```bash
 git branch -D <branch>
 ```
-
-Delete every local branch whose GitHub branch is gone (check the list first with `git branch -vv`):
-```bash
-git branch -vv | grep ': gone]' | grep -v '^\*' | awk '{print $1}' | xargs git branch -D
-```

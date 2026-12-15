@@ -23,5 +23,10 @@ Docker commands need `-p open-source-education_devcontainer` (the project name V
 
 **Frontend (npm)**
 - `cd frontend && npm install <package> && cd ..` (add `-D` for tools like linters and testing)
-- Then: `docker compose -p open-source-education_devcontainer -f .devcontainer/docker-compose.yml restart frontend`
-- Why: the frontend container runs `npm ci` each time it starts.
+- No restart needed: the frontend container shares `frontend/`, so new packages are picked up straight away.
+- The frontend container runs as user `node` (UID 1000, same as `vscode`), so both can write to `node_modules`.
+- Updating packages Vite uses (Vite, its plugins, `npm audit fix`): stop the frontend container first, then start it again. The project is on the Windows drive, and Windows locks files Vite has open.
+  - `docker compose -p open-source-education_devcontainer -f .devcontainer/docker-compose.yml stop frontend`
+  - `docker compose -p open-source-education_devcontainer -f .devcontainer/docker-compose.yml start frontend`
+- If Vite shows import errors, restart it: `docker compose -p open-source-education_devcontainer -f .devcontainer/docker-compose.yml restart frontend`
+- Check for known security problems: `npm audit`. Fix with `npm audit fix` (stop the frontend container first).
