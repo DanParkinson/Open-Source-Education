@@ -48,7 +48,14 @@ git branch -D <branch>
 ## Naming
 - Branches: `type/short-description`, e.g. `docs/git-workflow`, `feat/resource-page`
 - Commits: `type(scope): message`, all lowercase, no space before `(`, e.g. `docs(git): add workflow doc`
-- Types: `feat` (new feature), `fix` (bug fix), `docs`, `chore` (setup, tooling, config)
+  - Checked by a pre-commit hook. The **Squash and merge** title on GitHub is not checked: check it yourself.
+- Types: `feat` (new feature), `fix` (bug fix), `docs`, `chore` (setup, tooling, config), `ci`, `test`, `refactor`
+
+## Branch protection
+Ruleset **Protect main** (GitHub: Settings → Rules → Rulesets).
+- `main` only changes through a pull request. Direct pushes are rejected.
+- The `pre-commit` CI check must pass before merging.
+- `main` can't be deleted or force-pushed.
 
 ## Branch protection
 Ruleset **Protect main** (GitHub: Settings → Rules → Rulesets).
