@@ -26,7 +26,8 @@
         "charliermarsh.ruff",
         "dbaeumer.vscode-eslint",
         "ms-azuretools.vscode-docker",
-        "tamasfe.even-better-toml"
+        "tamasfe.even-better-toml",
+        "bierner.markdown-preview-github-styles"
       ],
       "settings": {
         "editor.formatOnSave": true,
