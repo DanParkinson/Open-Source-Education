@@ -97,13 +97,13 @@ function Sidebar() {
             </Box>
             {/* Sidebar items (top) */}
             <List>
-                <SidebarItem open={open} icon={<HomeIcon />} label="Home" />
+                <SidebarItem open={open} icon={<HomeIcon />} label="Home" to="/" />
                 <SidebarItem open={open} icon={<SearchIcon />} label="Search..." />
             </List>
             {/* Sidebar items (bottom) */}
             <List sx={{ mt: "auto" }}>
-                <SidebarItem open={open} icon={<SettingsIcon />} label="Settings" />
-                <SidebarItem open={open} icon={<PersonIcon />} label="Profile" />
+                <SidebarItem open={open} icon={<SettingsIcon />} label="Settings" to="/settings" />
+                <SidebarItem open={open} icon={<PersonIcon />} label="Profile" to="/profile" />
             </List>
         </Box>
     )
