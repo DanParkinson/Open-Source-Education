@@ -1,11 +1,23 @@
+import { Routes, Route } from "react-router"
 import MainLayout from "./layouts/MainLayout"
+
+// Import pages
+import HomePage from "./pages/HomePage"
+import ProfilePage from "./pages/ProfilePage"
+import SettingsPage from "./pages/SettingsPage"
+import NotFoundPage from "./pages/NotFoundPage"
 
 function App() {
 
   return (
-    <MainLayout>
-      <h1>Frontend loaded</h1>
-    </MainLayout>
+    <Routes>
+      <Route element={<MainLayout />}>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/profile" element={<ProfilePage />} />
+        <Route path="/settings" element={<SettingsPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
   )
 }
 

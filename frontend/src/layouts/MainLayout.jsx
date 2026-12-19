@@ -4,7 +4,10 @@ import Sidebar from "./sidebar/Sidebar"
 // Import Sidebar constants
 import { SIDEBAR_WIDTH_CLOSED } from "./sidebar/SidebarConstants"
 
-function MainLayout({ children }) {
+// Import React Router
+import { Outlet } from "react-router"
+
+function MainLayout() {
     return (
         <Box sx={{ display: "flex", minHeight: "100vh" }}>
             <Sidebar />
@@ -18,7 +21,7 @@ function MainLayout({ children }) {
                 }}
             >
                 <Box sx={{ maxWidth: "lg", mx: "auto" }}>
-                    {children}
+                    <Outlet />
                 </Box>
             </Box>
         </Box>

@@ -88,3 +88,15 @@ So that I can recognise it among my other tabs and apps.
 | US  | Component            | Status | Docs | Important files |
 |-----|----------------------|--------|------|-----------------|
 | 4.1 | Browser tab & icons  | ✅ | [browser-tab](docs/site-identity/browser-tab.md) | [index.html](frontend/index.html) · [site.webmanifest](frontend/public/site.webmanifest) |
+
+## 5. Navigation
+
+```
+As a user,
+I want to move between the app's pages from the sidebar,
+So that I can quickly get to what I need.
+```
+
+| US  | Component            | Status | Docs | Important files |
+|-----|----------------------|--------|------|-----------------|
+| 5.1 | React Router & pages | ✅ | [routing](docs/navigation/routing.md) | [main.jsx](frontend/src/main.jsx) · [App.jsx](frontend/src/App.jsx) · [pages/](frontend/src/pages/) |

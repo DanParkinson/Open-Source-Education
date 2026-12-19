@@ -1,25 +1,28 @@
 # Next steps
 
 ## Branch / code
-- Branch: `feat/browser-tab`
-- Code: `frontend/index.html`, `frontend/public/site.webmanifest`
+- Branch: `feat/react-router`
+- Code: `frontend/src/main.jsx`, `frontend/src/App.jsx`, `frontend/src/pages/`, `frontend/src/layouts/`
 
 ## Steps
-- [x] User story in the README (4. Site Identity, 4.1)
-- [x] Tab title: "Open-Source Education"
-- [x] Favicon links in `index.html` (remove `/favicon.svg`, which doesn't exist)
-- [x] Link `site.webmanifest` in `index.html`
-- [x] Fill in `site.webmanifest`: name, short name, colours from `theme.js`
-- [x] `theme-color` meta tag (colours the browser bar on phones)
+- [x] User story in the README (5. Navigation, 5.1)
+- [x] Install `react-router`
+- [x] `BrowserRouter` in `main.jsx`
+- [x] Placeholder pages in `src/pages/`: Home, Profile, Settings
+- [x] Routes in `App.jsx`, with `MainLayout` as a shared layout (`Outlet`)
+- [x] Sidebar buttons go to their page (`to` prop on `SidebarItem`); Search stays without a page for now
+- [x] Green bar marks the current page
+- [x] "Page not found" page for unknown addresses
 - [x] Fill out the longer-lasting docs from these notes
 - [ ] PR to `main`
 
 ## Notes
-- `index.html` is the only real HTML page; React draws inside `<div id="root">`. The `<head>` (title, icons, meta tags) comes from this file.
-- Favicons: `<link rel="icon">` for 16 + 32px PNGs, `apple-touch-icon` for iPhone home screen. `favicon.ico` needs no link (browsers ask for it by themselves).
-- Manifest: `<link rel="manifest" href="/site.webmanifest" />`. Android icons are listed inside the manifest. Check in dev tools → Application → Manifest.
-- HTML comments are `<!-- -->` (`/* */` in the `<head>` shows as text on the page).
-- Manifest: `name` "Open-Source Education", `short_name` "OSE" (under the home-screen icon, ~12 chars max), `theme_color` `#2f6f51` (green.700), `background_color` `#f7f6f2` (page background).
-- Hex copies of `theme.js` colours (the browser reads these, not MUI), update by hand if the theme changes: manifest `theme_color` + `background_color`, `theme-color` meta tag in `index.html`.
-- Manifest `"display": "standalone"`: opens from the home screen like an app, no address bar.
-- `<meta name="theme-color">`: browser bar colour on phones (normal browsing). Manifest `theme_color` only applies from the home screen.
+- `react-router` v8 (no `react-router-dom` needed since v7). Client-side routing: the address bar decides which component shows, no page reload.
+- `BrowserRouter` wraps `<App />` in `main.jsx` (a provider, like `ThemeProvider`): `Routes`, `NavLink` etc. only work inside it.
+- Pages in `src/pages/`, named `<Name>Page.jsx`. `Typography`: `variant` = how it looks, `component` = which HTML tag (`h1` for the page heading).
+- Search won't be a page: it will open a search modal (later work).
+- Routes in `App.jsx`: `<Routes>` shows the one `<Route>` whose `path` matches. Outer `<Route element={<MainLayout />}>` has no `path` = layout route (wraps the pages, adds nothing to the address).
+- `<Outlet />` in `MainLayout` = where the matched page goes (replaces `{children}`).
+- `SidebarItem` `to` prop: `component={to ? NavLink : "div"}` + `to={to}`. MUI `component` changes the element but keeps the styles; `NavLink` = real `<a>`, no page reload. No `to` (Search) = plain button.
+- Current page: `NavLink` adds class `active` when its `to` matches the address; `"&:hover, &.Mui-focusVisible, &.active"` shares one style. `/` only matches exactly.
+- Not found: `<Route path="*" element={<NotFoundPage />} />`, last inside the layout route (`*` matches anything left over). Button home: `component={Link} to="/"`.
