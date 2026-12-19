@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useState, useEffect } from "react"
 
 // Import components
 import SidebarItem from "./SidebarItem"
@@ -7,6 +7,8 @@ import SidebarItem from "./SidebarItem"
 import Box from "@mui/material/Box"
 import List from "@mui/material/List"
 import IconButton from "@mui/material/IconButton"
+import useMediaQuery from "@mui/material/useMediaQuery"
+import { useTheme } from "@mui/material/styles"
 
 // Import MUI icons
 import MenuIcon from "@mui/icons-material/Menu"
@@ -24,15 +26,33 @@ import {
 } from "./SidebarConstants"
 
 function Sidebar() {
-    const [open, setOpen] = useState(true)
+    // Is the screen phone-sized?
+    const theme = useTheme()
+    const isPhone = useMediaQuery(theme.breakpoints.down("sm"), { noSsr: true })
+
+    // State to manage whether the sidebar is open or closed
+    const [open, setOpen] = useState(() => {
+        if (isPhone) return false
+        const saved = localStorage.getItem("sidebarOpen")
+        return saved === null ? true : JSON.parse(saved)
+    })
+
+    // Save open/closed whenever it changes
+    useEffect(() => {
+        if (!isPhone) {
+            localStorage.setItem("sidebarOpen", JSON.stringify(open))
+        }
+    }, [open, isPhone])
 
     return (
         <Box
             component="nav"
             sx={{
-                width: open ? SIDEBAR_WIDTH_OPEN : SIDEBAR_WIDTH_CLOSED,
+                width: open
+                    ? { xs: "100vw", sm: SIDEBAR_WIDTH_OPEN }
+                    : SIDEBAR_WIDTH_CLOSED,
                 flexShrink: 0,
-                position: "sticky",
+                position: { xs: "fixed", sm: "sticky" },
                 top: 0,
                 height: "100vh",
                 bgcolor: "secondary.main",
@@ -41,6 +61,8 @@ function Sidebar() {
                 overflow: "hidden",
                 display: "flex",
                 flexDirection: "column",
+                left: 0,
+                zIndex: "drawer",
             }}
         >
             {/* Sidebar header */}

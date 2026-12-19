@@ -74,4 +74,5 @@ So that every page looks consistent.
 | US  | Component            | Status | Docs | Important files |
 |-----|----------------------|--------|------|-----------------|
 | 3.1 | MUI theme & colours  | ✅ | [theme](docs/ui-design/theme.md) | [theme.js](frontend/src/theme.js) |
-| 3.2 | Main layout          | ✅ | [main-layout](docs/ui-design/main-layout.md) | [MainLayout.jsx](frontend/src/layouts/MainLayout.jsx) · [Sidebar.jsx](frontend/src/layouts/sidebar/Sidebar.jsx) · [SidebarItem.jsx](frontend/src/layouts/sidebar/SidebarItem.jsx) |
+| 3.2 | Main layout          | ✅ | [main-layout](docs/ui-design/main-layout.md) | [MainLayout.jsx](frontend/src/layouts/MainLayout.jsx) |
+| 3.3 | Sidebar              | ✅ | [sidebar](docs/ui-design/sidebar.md) | [Sidebar.jsx](frontend/src/layouts/sidebar/Sidebar.jsx) · [SidebarItem.jsx](frontend/src/layouts/sidebar/SidebarItem.jsx) · [SidebarConstants.jsx](frontend/src/layouts/sidebar/SidebarConstants.jsx) |
