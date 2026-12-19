@@ -9,7 +9,9 @@ function MainLayout({ children }) {
                 component="main"
                 sx={{ flexGrow: 1, minWidth: 0, p: 3 }}
             >
-                {children}
+                <Box sx={{ maxWidth: "lg", mx: "auto" }}>
+                    {children}
+                </Box>
             </Box>
         </Box>
     )

@@ -22,6 +22,7 @@
 - [x] Profile and Settings buttons at the bottom of the sidebar
 - [x] Icon turns green on hover / keyboard focus
 - [x] Collapse button icon turns green on hover / keyboard focus
+- [x] Content width: limit and centre page content on wide screens
 - [x] Constants for repeated numbers (`240`, `64`, `150ms`, border + left padding = 20px)
 - [x] Fill out the longer-lasting docs from these notes
 - [ ] PR to `main`
@@ -57,3 +58,4 @@
 - Bottom items: `nav` is `display: "flex"` + `flexDirection: "column"`; second `List` has `mt: "auto"`, which takes all the leftover space above it.
 - Comments: `//` outside JSX, `{/* */}` inside JSX (a `//` between tags shows as text on the page).
 - Green icon on hover: `"& .MuiListItemIcon-root": { color: "primary.light" }` inside the hover block (`&` = the button, space = inside it). MUI class names show in browser dev tools (Inspect).
+- Content width: inner `Box` in `main` with `maxWidth: "lg"` (MUI breakpoint, 1200px) + `mx: "auto"` (centres it). `main` still fills the space.
