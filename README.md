@@ -1,9 +1,77 @@
-# Open Source Education: docs
+# Open-Source Education
 
-- [Next steps](docs/next-steps.md): checklist of what we're working on, in order
-- [First-time setup](docs/setup.md): clone to running, environment variables
-- [Development environment](docs/development-environment.md): containers, installing packages
-- [Linting and formatting](docs/linting.md): Ruff, ESLint, pre-commit
-- [Git workflow](docs/git-workflow.md): branches, commits, pull requests
-- [CI](docs/ci.md): GitHub Actions checks on pull requests
-- [Frontend](docs/frontend.md): React, MUI theme and colours
+A platform where teachers can find, use and contribute to an open collection of teaching resources.
+
+What I'm working on right now: [Next steps](docs/next-steps.md)
+
+# First-time setup
+
+1. Install Docker and VS Code with the Dev Containers extension.
+2. Clone the repo and open the folder in VS Code.
+3. Create the environment file, then set a real `POSTGRES_PASSWORD`:
+   ```bash
+   cp .devcontainer/.env.example .devcontainer/.env
+   ```
+4. `Ctrl+Shift+P` → **Dev Containers: Reopen in Container**. This starts all the containers.
+5. Turn on the pre-commit hooks:
+   ```bash
+   cd backend
+   uv run pre-commit install
+   ```
+
+## Environment variables (`.devcontainer/.env`)
+
+| Variable            | Used for                               |
+|---------------------|----------------------------------------|
+| `POSTGRES_DB`       | Database name                          |
+| `POSTGRES_USER`     | Database user                          |
+| `POSTGRES_PASSWORD` | Database password                      |
+| `REDIS_URL`         | Redis address (not used by Django yet) |
+
+- `.env` is gitignored. Never commit it. Add new variables to `.env.example` too.
+- `POSTGRES_HOST` and `POSTGRES_PORT` are set in `docker-compose.yml`, not `.env`.
+
+# User stories
+
+## 1. Architecture
+
+```
+As a developer,
+I want to know which services and dependencies the project runs on, and what each one is for,
+So that I understand how the pieces fit together.
+```
+
+| US  | Component        | Status | Docs | Important files |
+|-----|------------------|--------|------|-----------------|
+| 1.1 | Devcontainer     | ✅ | [development-environment](docs/architecture/development-environment.md#the-containers) | [devcontainer.json](.devcontainer/devcontainer.json) · [Dockerfile](.devcontainer/Dockerfile) · [docker-compose.yml](.devcontainer/docker-compose.yml) |
+| 1.2 | Django + uv      | ✅ |  | [Dockerfile.backend](backend/Dockerfile.backend) |
+| 1.3 | PostgreSQL 18    | ✅ |  |  |
+| 1.4 | Redis 8          | ✅ |  |  |
+| 1.5 | React + Vite     | ✅ |  |  |
+
+## 2. Code Quality & Version Control
+
+```
+As a developer,
+I want my code checked automatically and every change to go through a branch and pull request,
+So that mistakes are caught early and main always works.
+```
+
+| US  | Component            | Status | Docs | Important files |
+|-----|----------------------|--------|------|-----------------|
+| 2.1 | Linting, formatting & pre-commit | ✅ | [linting](docs/code-quality-and-version-control/linting.md) | [devcontainer.json](.devcontainer/devcontainer.json) · [.pre-commit-config.yaml](.pre-commit-config.yaml) |
+| 2.2 | Git workflow & branch protection | ✅ | [git-workflow](docs/code-quality-and-version-control/git-workflow.md) |  |
+| 2.3 | CI                   | ✅ | [ci](docs/code-quality-and-version-control/ci.md) | [ci.yml](.github/workflows/ci.yml) |
+
+## 3. UI Design
+
+```
+As a developer,
+I want one theme (colour scheme, font, styles) and one main layout for the whole app,
+So that every page looks consistent.
+```
+
+| US  | Component            | Status | Docs | Important files |
+|-----|----------------------|--------|------|-----------------|
+| 3.1 | MUI theme & colours  | ✅ | [theme](docs/ui-design/theme.md) | [theme.js](frontend/src/theme.js) |
+| 3.2 | Main layout          | ✅ | [main-layout](docs/ui-design/main-layout.md) | [MainLayout.jsx](frontend/src/layouts/MainLayout.jsx) · [Sidebar.jsx](frontend/src/layouts/sidebar/Sidebar.jsx) · [SidebarItem.jsx](frontend/src/layouts/sidebar/SidebarItem.jsx) |

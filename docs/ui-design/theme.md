@@ -1,11 +1,13 @@
-# Frontend
+# Theme
 
-React + Vite in `frontend/`. Runs at localhost:5173 and updates on save (Vite polls for changes, see `vite.config.js`).
+The app is styled with MUI (Material UI). Colours, font and shapes are set once in the theme.
 
-## Styling: MUI (Material UI)
+## Theme and colours
 - Theme: `frontend/src/theme.js`, applied to the whole app in `main.jsx` (`ThemeProvider` + `CssBaseline`).
 - Font: Roboto (`@fontsource/roboto`).
 - Colour scales `green` and `neutral` (50 lightest → 900 darkest) are defined at the top of `theme.js`.
+- Colours always come from the theme, by name. Never hard-code colour values in components.
+- `neutral` is also available as `grey`, e.g. `grey.800` (MUI only understands its own palette names in `sx`).
 
 | Role             | Value              | Use in code                  |
 |------------------|--------------------|------------------------------|
@@ -14,3 +16,7 @@ React + Vite in `frontend/`. Runs at localhost:5173 and updates on save (Vite po
 | Page background  | `#f7f6f2` eggshell | automatic                    |
 | Panels / cards   | `#ffffff`          | automatic                    |
 | Any scale shade  | e.g. `green.100`   | `sx={{ bgcolor: 'green.100' }}` |
+
+## Icons and images
+- Icons: `@mui/icons-material`, e.g. `import HomeIcon from "@mui/icons-material/Home"`. Browse at mui.com → Material Icons.
+- Static files (logo, favicons) go in `frontend/public/` and are served from `/`, e.g. `src="/android-chrome-192x192.png"`.
