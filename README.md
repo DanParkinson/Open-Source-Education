@@ -76,3 +76,15 @@ So that every page looks consistent.
 | 3.1 | MUI theme & colours  | ✅ | [theme](docs/ui-design/theme.md) | [theme.js](frontend/src/theme.js) |
 | 3.2 | Main layout          | ✅ | [main-layout](docs/ui-design/main-layout.md) | [MainLayout.jsx](frontend/src/layouts/MainLayout.jsx) |
 | 3.3 | Sidebar              | ✅ | [sidebar](docs/ui-design/sidebar.md) | [Sidebar.jsx](frontend/src/layouts/sidebar/Sidebar.jsx) · [SidebarItem.jsx](frontend/src/layouts/sidebar/SidebarItem.jsx) · [SidebarConstants.jsx](frontend/src/layouts/sidebar/SidebarConstants.jsx) |
+
+## 4. Site Identity
+
+```
+As a user,
+I want to see the app's name and icon in my browser tab and on my phone's home screen,
+So that I can recognise it among my other tabs and apps.
+```
+
+| US  | Component            | Status | Docs | Important files |
+|-----|----------------------|--------|------|-----------------|
+| 4.1 | Browser tab & icons  | ✅ | [browser-tab](docs/site-identity/browser-tab.md) | [index.html](frontend/index.html) · [site.webmanifest](frontend/public/site.webmanifest) |
