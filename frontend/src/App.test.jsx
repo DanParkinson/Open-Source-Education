@@ -3,6 +3,12 @@ import { render, screen } from "@testing-library/react"
 import { MemoryRouter } from "react-router"
 import App from "./App"
 
+/**
+ * Routing tests (pages are mocked: only checks address → page component)
+ * - each address loads its page component: /, /profile, /settings
+ * - an unknown address loads NotFoundPage
+ */
+
 // Swap each real page for a stand-in that only shows its component name
 vi.mock("./pages/HomePage", () => ({
     default: () => <div>HomePage</div>,

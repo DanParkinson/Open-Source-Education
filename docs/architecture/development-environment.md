@@ -69,13 +69,18 @@ The rebuild is needed because the backend container installs packages when its i
 
 **Frontend (npm)**
 ```bash
+# stop the frontend container (Vite locks files in node_modules)
+docker compose -p open-source-education_devcontainer -f .devcontainer/docker-compose.yml stop frontend
+
+# install
 cd frontend
 npm install <package>
+npm audit
+cd ..
+
+# start it again
+docker compose -p open-source-education_devcontainer -f .devcontainer/docker-compose.yml start frontend
 ```
 - Add `-D` for tools like linters and testing.
-- No restart needed: the frontend container shares `frontend/`, so new packages are picked up straight away.
-- If Vite shows import errors, restart it:
-  ```bash
-  docker compose -p open-source-education_devcontainer -f .devcontainer/docker-compose.yml restart frontend
-  ```
-- Check for known security problems: `npm audit`. Fix with `npm audit fix` (stop the frontend container first).
+- `EACCES ... rename` error: the frontend container was still running.
+- Fix security problems with `npm audit fix` (same stop/start).

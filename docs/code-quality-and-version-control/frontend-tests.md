@@ -18,13 +18,6 @@ npm run coverage
 ## Setup
 - `frontend/vite.config.js` (`test` section): fake browser (jsdom), setup file, coverage.
 - `frontend/src/setupTests.js`: jest-dom checks, fresh page after each test.
+- `@testing-library/user-event` for clicks and hovers.
 - CI runs `npx vitest run` in the `pre-commit` job.
-
-## Sidebar
-- `layouts/sidebar/SidebarItem.test.jsx`
-  - Shows its label, so a button is never blank.
-
-## Routing
-- `App.test.jsx` (pages are mocked: only checks address → page component)
-  - Each address loads its page component: `/`, `/profile`, `/settings`.
-  - An unknown address loads the "Page not found" page.
+- Tests are listed at the top of each test file.
