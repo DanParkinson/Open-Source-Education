@@ -7,6 +7,15 @@ import { MemoryRouter } from "react-router"
 // component imports
 import Sidebar from "./Sidebar"
 
+/**
+ * Sidebar tests
+ * - opens and closes with the menu button
+ * - saves open/closed when it changes
+ * - starts the way it was saved
+ * - on a phone: starts closed even if open was saved
+ * - on a phone: does not save open/closed
+ */
+
 // Draw the sidebar inside a router (its items are links)
 function renderSidebar() {
     render(

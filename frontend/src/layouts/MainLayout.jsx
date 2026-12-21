@@ -16,13 +16,10 @@ function MainLayout() {
                 sx={{
                     flexGrow: 1,
                     minWidth: 0,
-                    p: 3,
                     ml: { xs: `${SIDEBAR_WIDTH_CLOSED}px`, sm: 0 },
                 }}
             >
-                <Box sx={{ maxWidth: "lg", mx: "auto" }}>
-                    <Outlet />
-                </Box>
+                <Outlet />
             </Box>
         </Box>
     )

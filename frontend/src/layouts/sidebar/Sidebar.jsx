@@ -17,6 +17,7 @@ import HomeIcon from "@mui/icons-material/Home"
 import SearchIcon from "@mui/icons-material/Search"
 import PersonIcon from "@mui/icons-material/Person"
 import SettingsIcon from "@mui/icons-material/Settings"
+import FolderIcon from "@mui/icons-material/Folder"
 
 // Import constants
 import {
@@ -99,6 +100,7 @@ function Sidebar() {
             <List>
                 <SidebarItem open={open} icon={<HomeIcon />} label="Home" to="/" />
                 <SidebarItem open={open} icon={<SearchIcon />} label="Search..." />
+                <SidebarItem open={open} icon={<FolderIcon />} label="Files" to="/files" />
             </List>
             {/* Sidebar items (bottom) */}
             <List sx={{ mt: "auto" }}>

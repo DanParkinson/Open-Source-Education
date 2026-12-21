@@ -22,6 +22,9 @@ vi.mock("./pages/SettingsPage", () => ({
 vi.mock("./pages/NotFoundPage", () => ({
     default: () => <div>NotFoundPage</div>,
 }))
+vi.mock("./pages/FilesPage", () => ({
+    default: () => <div>FilesPage</div>,
+}))
 
 describe("Routing", () => {
     // Each address loads the right page component: [address, component]
@@ -29,6 +32,7 @@ describe("Routing", () => {
         ["/", "HomePage"],
         ["/profile", "ProfilePage"],
         ["/settings", "SettingsPage"],
+        ["/files", "FilesPage"],
         ["/banana", "NotFoundPage"],
     ])("%s loads %s", (path, page) => {
         render(

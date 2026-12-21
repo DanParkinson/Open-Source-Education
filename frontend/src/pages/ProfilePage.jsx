@@ -1,10 +1,9 @@
-import Typography from "@mui/material/Typography"
+import PersonOutlinedIcon from "@mui/icons-material/PersonOutlined"
+import PageHeader from "../components/common/PageHeader"
 
 function ProfilePage() {
     return (
-        <Typography variant="h4" component="h1">
-            Profile
-        </Typography>
+        <PageHeader icon={<PersonOutlinedIcon />} title="Profile" />
     )
 }
 

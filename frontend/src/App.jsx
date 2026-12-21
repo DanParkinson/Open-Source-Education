@@ -5,7 +5,9 @@ import MainLayout from "./layouts/MainLayout"
 import HomePage from "./pages/HomePage"
 import ProfilePage from "./pages/ProfilePage"
 import SettingsPage from "./pages/SettingsPage"
+import FilesPage from "./pages/FilesPage"
 import NotFoundPage from "./pages/NotFoundPage"
+
 
 function App() {
 
@@ -15,6 +17,7 @@ function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="/settings" element={<SettingsPage />} />
+        <Route path="/files" element={<FilesPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
