@@ -1,10 +1,9 @@
-import Typography from "@mui/material/Typography"
+import SettingsOutlinedIcon from "@mui/icons-material/SettingsOutlined"
+import PageHeader from "../components/common/PageHeader"
 
 function SettingsPage() {
     return (
-        <Typography variant="h4" component="h1">
-            Settings
-        </Typography>
+        <PageHeader icon={<SettingsOutlinedIcon />} title="Settings" />
     )
 }
 

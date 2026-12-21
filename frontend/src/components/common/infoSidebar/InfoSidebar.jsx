@@ -1,0 +1,97 @@
+// React
+import { useState } from "react"
+
+// mui components
+import Box from "@mui/material/Box"
+import Divider from "@mui/material/Divider"
+
+// components
+import { INFO_SIDEBAR_TABS } from "./InfoSidebarTabs"
+import InfoSidebarTabButton from "./InfoSidebarTabButton"
+import InfoSidebarPanelHeader from "./InfoSidebarPanelHeader"
+
+// constants
+import { SIDEBAR_TRANSITION, SIDEBAR_WIDTH_CLOSED } from "../../../layouts/sidebar/SidebarConstants"
+import {
+    INFO_BORDER_WIDTH,
+    INFO_TAB_BAR_WIDTH,
+    INFO_PANEL_WIDTH,
+    INFO_SIDEBAR_WIDTH_OPEN,
+    INFO_SIDEBAR_WIDTH_CLOSED,
+} from "./InfoSidebarConstants"
+
+
+function InfoSidebar({ type }) {
+
+    // Tab icon type, selection
+    const tabs = INFO_SIDEBAR_TABS[type]
+    const [activeTab, setActiveTab] = useState(null)
+
+    // Click a tab to open it; click the active tab again to close the sidebar
+    function handleTabClick(tab) {
+        setActiveTab(activeTab === tab ? null : tab)
+    }
+
+    return (
+        < Box
+            component="aside"
+            sx={{
+                display: "flex",
+                width: activeTab
+                    ? { xs: `calc(100vw - ${SIDEBAR_WIDTH_CLOSED}px)`, sm: INFO_SIDEBAR_WIDTH_OPEN }
+                    : INFO_SIDEBAR_WIDTH_CLOSED,
+                transition: `width ${SIDEBAR_TRANSITION}`,
+                overflow: "hidden",
+                flexShrink: 0,
+                bgcolor: "background.paper",
+                borderLeft: INFO_BORDER_WIDTH,
+                borderColor: "divider",
+            }
+            }
+        >
+            {/* Icon bar (tabs) */}
+            < Box
+                sx={{
+                    width: INFO_TAB_BAR_WIDTH,
+                    flexShrink: 0,
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    gap: 1,
+                    py: 1,
+                    borderRight: INFO_BORDER_WIDTH,
+                    borderColor: "divider",
+                }}
+            >
+                {tabs.map((tab) => (
+                    <InfoSidebarTabButton
+                        key={tab.id}
+                        label={tab.label}
+                        icon={tab.icon}
+                        active={activeTab === tab.id}
+                        onClick={() => handleTabClick(tab.id)}
+                    />
+                ))}
+                <Divider sx={{ width: "100%", borderBottomWidth: INFO_BORDER_WIDTH }} />
+            </Box >
+
+            {/* Tab panel */}
+            <Box inert={!activeTab} sx={{
+                width: {
+                    xs: `calc(100vw - ${SIDEBAR_WIDTH_CLOSED + INFO_SIDEBAR_WIDTH_CLOSED}px)`,
+                    sm: INFO_PANEL_WIDTH,
+                },
+                flexShrink: 0,
+            }}>
+                <InfoSidebarPanelHeader
+                    tabName={activeTab}
+                    fileName="example-file.pdf"
+                    onClose={() => setActiveTab(null)}
+                />
+
+            </Box >
+        </Box >
+    )
+}
+
+export default InfoSidebar
