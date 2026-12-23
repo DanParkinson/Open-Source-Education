@@ -8,11 +8,6 @@ import IconButton from "@mui/material/IconButton"
 import Typography from "@mui/material/Typography"
 import Box from "@mui/material/Box"
 
-// constants
-import {
-    INFO_BORDER_WIDTH,
-} from "./InfoSidebarConstants"
-
 function InfoSidebarPanelHeader({ tabName, fileName, onClose }) {
     return (
         < Box
@@ -21,19 +16,19 @@ function InfoSidebarPanelHeader({ tabName, fileName, onClose }) {
                 justifyContent: "space-between",
                 alignItems: "center",
                 p: 2,
-                borderBottom: INFO_BORDER_WIDTH,
+                borderBottom: (theme) => theme.shape.borderWidth,
                 borderColor: "divider",
             }}
         >
             <Box>
                 <Typography
-                    variant="caption"
+                    variant="small"
                     color="text.secondary"
                     sx={{ textTransform: "capitalize" }}
                 >
                     {tabName}
                 </Typography>
-                <Typography variant="subtitle1">
+                <Typography variant="medium">
                     {fileName}
                 </Typography>
             </Box>

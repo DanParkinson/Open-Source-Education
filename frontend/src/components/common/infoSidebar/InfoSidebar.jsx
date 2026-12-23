@@ -11,9 +11,8 @@ import InfoSidebarTabButton from "./InfoSidebarTabButton"
 import InfoSidebarPanelHeader from "./InfoSidebarPanelHeader"
 
 // constants
-import { SIDEBAR_TRANSITION, SIDEBAR_WIDTH_CLOSED } from "../../../layouts/sidebar/SidebarConstants"
+import { SIDEBAR_WIDTH_CLOSED } from "../../../layouts/sidebar/SidebarConstants"
 import {
-    INFO_BORDER_WIDTH,
     INFO_TAB_BAR_WIDTH,
     INFO_PANEL_WIDTH,
     INFO_SIDEBAR_WIDTH_OPEN,
@@ -40,11 +39,14 @@ function InfoSidebar({ type }) {
                 width: activeTab
                     ? { xs: `calc(100vw - ${SIDEBAR_WIDTH_CLOSED}px)`, sm: INFO_SIDEBAR_WIDTH_OPEN }
                     : INFO_SIDEBAR_WIDTH_CLOSED,
-                transition: `width ${SIDEBAR_TRANSITION}`,
+                transition: (theme) =>
+                    theme.transitions.create("width", {
+                        duration: theme.transitions.duration.shortest,
+                    }),
                 overflow: "hidden",
                 flexShrink: 0,
                 bgcolor: "background.paper",
-                borderLeft: INFO_BORDER_WIDTH,
+                borderLeft: (theme) => theme.shape.borderWidth,
                 borderColor: "divider",
             }
             }
@@ -59,7 +61,7 @@ function InfoSidebar({ type }) {
                     alignItems: "center",
                     gap: 1,
                     py: 1,
-                    borderRight: INFO_BORDER_WIDTH,
+                    borderRight: (theme) => theme.shape.borderWidth,
                     borderColor: "divider",
                 }}
             >
@@ -72,7 +74,7 @@ function InfoSidebar({ type }) {
                         onClick={() => handleTabClick(tab.id)}
                     />
                 ))}
-                <Divider sx={{ width: "100%", borderBottomWidth: INFO_BORDER_WIDTH }} />
+                <Divider sx={{ width: "100%", borderBottomWidth: (theme) => theme.shape.borderWidth }} />
             </Box >
 
             {/* Tab panel */}

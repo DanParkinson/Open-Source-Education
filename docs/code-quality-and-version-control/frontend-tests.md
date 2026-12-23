@@ -18,6 +18,7 @@ npm run coverage
 ## Setup
 - `frontend/vite.config.js` (`test` section): fake browser (jsdom), setup file, coverage.
 - `frontend/src/setupTests.js`: jest-dom checks, fresh page after each test.
+- `frontend/src/test-utils.jsx`: `render` wrapped in the app theme. Tests import `render, screen` from it, not `@testing-library/react`.
 - `@testing-library/user-event` for clicks and hovers.
 - CI runs `npx vitest run` in the `pre-commit` job.
 - Tests are listed at the top of each test file.
