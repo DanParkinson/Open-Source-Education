@@ -28,6 +28,7 @@ const neutral = {
 }
 
 const iconSize = {
+    small: 16,
     normal: 20,
     large: 28,
 }
@@ -65,7 +66,7 @@ const theme = createTheme({
         info: { main: '#2563eb' },
     },
     shape: {
-        borderRadius: 2,
+        borderRadius: 4,
         borderWidth: 2,
         highlightBarWidth: 4,
     },

@@ -22,13 +22,18 @@ The app is styled with MUI (Material UI). Colours, font and shapes are set once 
 - `createTheme` fills in MUI's defaults (transitions, breakpoints, spacing, zIndex); `theme.js` only lists what's changed or added.
 
 ```jsx
+// Corners: theme.shape.borderRadius = 4px; in sx a number is a multiple of it
+borderRadius: 1        // 4px (MUI components use this by default)
+borderRadius: 0        // square
+
 // Borders and highlight bar (px)
 borderBottom: (theme) => theme.shape.borderWidth            // 2
 borderLeft: (theme) => theme.shape.highlightBarWidth        // 4
 
-// Icons: normal (default) and large (theme.iconSize)
+// Icons: theme.iconSize small (16), normal (20, default), large (28)
 <HomeIcon />
 <MenuIcon fontSize="large" />
+"& .MuiSvgIcon-root": { fontSize: (theme) => theme.iconSize.small }
 
 // Text: small, medium, large (body text; headings keep h1–h6)
 <Typography variant="small">
