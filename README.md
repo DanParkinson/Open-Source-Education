@@ -2,7 +2,7 @@
 
 A platform where teachers can find, use and contribute to an open collection of teaching resources.
 
-What I'm working on right now: [Next steps](docs/next-steps.md)
+What I'm working on right now: [Work notes](docs/worknotes.md)
 
 # First-time setup
 
