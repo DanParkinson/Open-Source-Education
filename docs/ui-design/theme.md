@@ -17,6 +17,26 @@ The app is styled with MUI (Material UI). Colours, font and shapes are set once 
 | Panels / cards   | `#ffffff`          | automatic                    |
 | Any scale shade  | e.g. `green.100`   | `sx={{ bgcolor: 'green.100' }}` |
 
+## Sizes
+- Read the theme in `sx`: `(theme) => theme.shape.borderWidth`. In plain JS (e.g. sums in a constants file): `import theme from ".../theme"`.
+- `createTheme` fills in MUI's defaults (transitions, breakpoints, spacing, zIndex); `theme.js` only lists what's changed or added.
+
+```jsx
+// Borders and highlight bar (px)
+borderBottom: (theme) => theme.shape.borderWidth            // 2
+borderLeft: (theme) => theme.shape.highlightBarWidth        // 4
+
+// Icons: normal (default) and large (theme.iconSize)
+<HomeIcon />
+<MenuIcon fontSize="large" />
+
+// Text: small, medium, large (body text; headings keep h1–h6)
+<Typography variant="small">
+
+// Transitions: MUI built-in
+transition: (theme) => theme.transitions.create("width", { duration: theme.transitions.duration.shortest })
+```
+
 ## Icons and images
 - Icons: `@mui/icons-material`, e.g. `import HomeIcon from "@mui/icons-material/Home"`. Browse at mui.com → Material Icons.
 - Static files (logo, favicons) go in `frontend/public/` and are served from `/`, e.g. `src="/android-chrome-192x192.png"`.

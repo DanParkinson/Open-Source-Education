@@ -2,8 +2,6 @@
 import Tooltip from "@mui/material/Tooltip"
 import IconButton from "@mui/material/IconButton"
 
-import { BAR_WIDTH } from "../../../layouts/sidebar/SidebarConstants"
-
 function InfoSidebarTabButton({ label, icon, active, onClick }) {
     return (
         <Tooltip title={label} placement="left">
@@ -11,7 +9,7 @@ function InfoSidebarTabButton({ label, icon, active, onClick }) {
                 sx={{
                     width: "100%",
                     borderRadius: 0,
-                    borderLeft: BAR_WIDTH,
+                    borderLeft: (theme) => theme.shape.highlightBarWidth,
                     borderColor: "transparent",
                     "&:hover, &.Mui-focusVisible, &[aria-pressed='true']": {
                         bgcolor: "grey.200",

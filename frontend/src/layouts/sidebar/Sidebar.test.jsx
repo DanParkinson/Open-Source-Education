@@ -1,6 +1,6 @@
 // testing imports
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest"
-import { render, screen } from "@testing-library/react"
+import { render, screen } from "../../test-utils"
 import userEvent from "@testing-library/user-event"
 import { MemoryRouter } from "react-router"
 

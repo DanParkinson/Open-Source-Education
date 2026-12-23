@@ -9,8 +9,6 @@ import { NavLink } from "react-router"
 
 // Import constants
 import {
-    SIDEBAR_TRANSITION,
-    BAR_WIDTH,
     ITEM_PADDING_LEFT,
 } from "./SidebarConstants"
 
@@ -24,7 +22,7 @@ function SidebarItem({ open, icon, label, to }) {
                 sx={{
                     pl: `${ITEM_PADDING_LEFT}px`,
                     pr: 2.5,
-                    borderLeft: BAR_WIDTH,
+                    borderLeft: (theme) => theme.shape.highlightBarWidth,
                     borderColor: "transparent",
                     "&:hover, &.Mui-focusVisible, &.active": {
                         bgcolor: "grey.800",
@@ -40,9 +38,15 @@ function SidebarItem({ open, icon, label, to }) {
                 </ListItemIcon>
                 <ListItemText
                     primary={label}
+                    slotProps={{
+                        primary: { variant: "small" },
+                    }}
                     sx={{
                         opacity: open ? 1 : 0,
-                        transition: `opacity ${SIDEBAR_TRANSITION}`,
+                        transition: (theme) =>
+                            theme.transitions.create("opacity", {
+                                duration: theme.transitions.duration.shortest,
+                            }),
                         whiteSpace: "nowrap",
                     }}
                 />

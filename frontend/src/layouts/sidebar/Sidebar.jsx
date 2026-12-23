@@ -23,7 +23,6 @@ import FolderIcon from "@mui/icons-material/Folder"
 import {
     SIDEBAR_WIDTH_OPEN,
     SIDEBAR_WIDTH_CLOSED,
-    SIDEBAR_TRANSITION,
 } from "./SidebarConstants"
 
 function Sidebar() {
@@ -58,7 +57,10 @@ function Sidebar() {
                 height: "100vh",
                 bgcolor: "secondary.main",
                 color: "secondary.contrastText",
-                transition: `width ${SIDEBAR_TRANSITION}`,
+                transition: (theme) =>
+                    theme.transitions.create("width", {
+                        duration: theme.transitions.duration.shortest,
+                    }),
                 overflow: "hidden",
                 display: "flex",
                 flexDirection: "column",
@@ -79,7 +81,11 @@ function Sidebar() {
                         component="img"
                         src="/android-chrome-192x192.png"
                         alt="Open-Source Education"
-                        sx={{ width: 32, height: 32, display: "block" }}
+                        sx={{
+                            width: (theme) => theme.iconSize.large,
+                            height: (theme) => theme.iconSize.large,
+                            display: "block",
+                        }}
                     />
                 )}
 
@@ -93,7 +99,7 @@ function Sidebar() {
                     aria-label={open ? "Close sidebar" : "Open sidebar"}
                     color="inherit"
                     onClick={() => setOpen(!open)}>
-                    {open ? <MenuOpenIcon sx={{ fontSize: 28 }} /> : <MenuIcon sx={{ fontSize: 28 }} />}
+                    {open ? <MenuOpenIcon fontSize="large" /> : <MenuIcon fontSize="large" />}
                 </IconButton>
             </Box>
             {/* Sidebar items (top) */}

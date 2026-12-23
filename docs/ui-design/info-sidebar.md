@@ -23,7 +23,7 @@ folder: [
 | `InfoSidebarTabs` | Tab presets for each type (`id`, `label`, `icon`) |
 | `InfoSidebarTabButton` | One tab button: tooltip, highlighted when active |
 | `InfoSidebarPanelHeader` | Top of the panel: tab name, file name, close button |
-| `InfoSidebarConstants` | Sizes: border, tab bar, panel, open/closed widths |
+| `InfoSidebarConstants` | Sizes: tab bar, panel, open/closed widths |
 
 ```jsx
 // InfoSidebar

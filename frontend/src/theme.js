@@ -27,6 +27,11 @@ const neutral = {
     900: '#141414',
 }
 
+const iconSize = {
+    normal: 20,
+    large: 28,
+}
+
 const theme = createTheme({
     palette: {
         mode: 'light',
@@ -61,11 +66,49 @@ const theme = createTheme({
     },
     shape: {
         borderRadius: 2,
+        borderWidth: 2,
+        highlightBarWidth: 4,
     },
     typography: {
         fontSize: 13,
         button: {
             textTransform: 'none',
+        },
+        // Text sizes (1rem = 16px)
+        small: { fontSize: '0.75rem', lineHeight: 1.5 },   // 12px
+        medium: { fontSize: '0.875rem', lineHeight: 1.5 }, // 14px
+        large: { fontSize: '1rem', lineHeight: 1.5 },      // 16px
+    },
+
+    iconSize,
+    components: {
+        // Icons
+        MuiSvgIcon: {
+            styleOverrides: {
+                root: {
+                    variants: [
+                        {
+                            props: { fontSize: "medium" },
+                            style: { fontSize: iconSize.normal },
+                        },
+                        {
+                            props: { fontSize: "large" },
+                            style: { fontSize: iconSize.large },
+                        },
+                    ],
+                },
+            },
+        },
+
+        // Text
+        MuiTypography: {
+            defaultProps: {
+                variantMapping: {
+                    small: 'p',
+                    medium: 'p',
+                    large: 'p',
+                },
+            },
         },
     },
 

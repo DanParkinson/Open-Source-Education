@@ -62,7 +62,7 @@ So that mistakes are caught early and main always works.
 | 2.1 | Linting, formatting & pre-commit | ✅ | [linting](docs/code-quality-and-version-control/linting.md) | [devcontainer.json](.devcontainer/devcontainer.json) · [.pre-commit-config.yaml](.pre-commit-config.yaml) |
 | 2.2 | Git workflow & branch protection | ✅ | [git-workflow](docs/code-quality-and-version-control/git-workflow.md) |  |
 | 2.3 | CI                   | ✅ | [ci](docs/code-quality-and-version-control/ci.md) | [ci.yml](.github/workflows/ci.yml) |
-| 2.4 | Frontend tests       | ✅ | [frontend-tests](docs/code-quality-and-version-control/frontend-tests.md) | [vite.config.js](frontend/vite.config.js) · [setupTests.js](frontend/src/setupTests.js) |
+| 2.4 | Frontend tests       | ✅ | [frontend-tests](docs/code-quality-and-version-control/frontend-tests.md) | [vite.config.js](frontend/vite.config.js) · [setupTests.js](frontend/src/setupTests.js) · [test-utils.jsx](frontend/src/test-utils.jsx) |
 
 ## 3. UI Design
 

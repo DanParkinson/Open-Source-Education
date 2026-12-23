@@ -1,58 +1,36 @@
 # Next steps
 
 ## Branch / code
-- Branch: `feat/files-page`
-- Code: `frontend/src/pages/FilesPage.jsx`, `frontend/src/App.jsx`, `frontend/src/layouts/sidebar/Sidebar.jsx`
+- Branch: `refactor/theme-sizing`
+- Code: `frontend/src/theme.js`, `frontend/src/layouts/sidebar/` (`Sidebar.jsx`, `SidebarItem.jsx`, `SidebarConstants.jsx`), `frontend/src/components/common/` (`PageHeader.jsx`, `infoSidebar/`)
 
 ## Steps
-- [x] User story in the README (none needed)
-- [x] Files sidebar item linking to a Files page (+ routing test row)
-- [x] Page header on Files: icon, thick black divider, then the page name
-- [x] Refactor the page header into a reusable component (`components/common/PageHeader.jsx`)
-- [x] Use `PageHeader` on Profile and Settings (not Home for now)
-- [x] Test: `PageHeader` shows its icon and title
-- [x] Under the header: content area + right sidebar, filling the rest of the screen
-- [x] Right sidebar: vertical icon bar on its left side (information tabs)
-- [x] Right sidebar: panel shows the clicked tab's content
-- [x] Right sidebar: expand/collapse like the left sidebar (click a tab to open, click the active tab to close)
-- [x] Tab panel header: tab name, file name under it, close button on the right, line underneath
-- [x] Tab buttons: hover / focus / active highlight (green bar, grey), tooltips
-- [x] Closed panel is `inert` (can't tab into it)
-- [x] Refactor: move the right sidebar into `components/common/infoSidebar/InfoSidebar.jsx`
-- [x] Refactor: name the sizes as constants (open, closed, icon bar, panel)
-- [x] Refactor: tab presets by type (`<InfoSidebar type="file" />`), drawn with `.map`
-- [x] Refactor: `InfoSidebarTabButton` component for one tab button
-- [x] Info sidebar always starts closed (`useState(null)`, every screen size)
-- [x] Phones: open info sidebar covers the content area up to the left sidebar (not the whole screen)
-- [x] Refactor: `InfoSidebarPanelHeader` (tab name, file name, close)
-- [x] Tests: info sidebar (`InfoSidebar`, `InfoSidebarTabButton`, `InfoSidebarPanelHeader`)
-- [x] Test: Files page puts the pieces together
+- [x] User story in the README (none needed: refactor)
+- [x] Theme: go through the candidates (see Notes) one by one, decide each, move it if yes
+- [x] Resize the left sidebar: smaller icons, smaller text, narrower (open and closed widths), using `theme.js` where it fits
+- [x] Check the info sidebar and page header still line up with the new sizes
+- [x] Run the tests, fix any that break
 - [x] Fill out the longer-lasting docs from these notes
 - [ ] PR to `main`
 
 ## Notes
-- Files page: `pages/FilesPage.jsx`, route `/files`, sidebar item with `FolderIcon` under Home. Routing test has a `FilesPage` mock and a `/files` row.
-- Content width moved out of `MainLayout` (it now only has `ml` + `<Outlet />`) so the page header can be full width. The content area under the header needs `p: 3`, `maxWidth: "lg"`, `mx: "auto"`.
-- Page header: full-width `<Box component="header">`, flex row (`alignItems: "center"`, `gap: 1`), white (`background.paper`), `borderBottom: 2` in `divider` grey, `height: 64`. Icon (outlined, `fontSize: 40`), vertical `Divider` (`flexItem`, `borderRightWidth: 2`, `secondary.main`), title `Typography variant="h5" component="h1"`.
-- MUI icon styles: plain name = filled; `...Outlined`, `...Rounded`, `...TwoTone`, `...Sharp`. Icons inherit the text colour.
-- Vertical `Divider` is a right border: thicker = `borderRightWidth`, needs `flexItem` in a flex row.
-- `PageHeader` props: `icon`, `title`, e.g. `<PageHeader icon={<FolderOutlinedIcon />} title="Files" />`. Icon size is a header style: `"& .MuiSvgIcon-root": { fontSize: 40 }`.
-- Components folders: `components/common/` = used by many pages; feature folders (`components/files/` etc.) = one area of the app.
-- PageHeader test: `getByRole("banner")` = the `<header>`; `toContainElement` checks it's inside; MUI icons have a built-in `data-testid` with their name (`getByTestId("FolderOutlinedIcon")`).
-- Files page layout: outer `Box` column with `minHeight: "100vh"`; header, then a row with `flexGrow: 1` (fills the rest of the height). Row = content (`flexGrow: 1`, `minWidth: 0`, `p: 3`) + right sidebar (`component="aside"`, `width: 240`, `flexShrink: 0`, white, `borderLeft: 2` in `divider`).
-- Right sidebar icon bar: `width: 40` column of `IconButton`s (Info, Tags, Lock, Flag, Sensors), each with an `aria-label`; full-width `Divider` (`width: "100%"`) under the last icon. A centred flex child with no content needs a width or it's 0px.
-- Right sidebar open/close: one state, `activeTab` (`null` = closed). `handleTabClick(tab)`: `setActiveTab(activeTab === tab ? null : tab)`. Width `activeTab ? 360 : 42` with `SIDEBAR_TRANSITION`, `overflow: "hidden"`. Panel is a fixed `width: 320` so its text doesn't re-wrap while animating.
-- `CssBaseline` sets `box-sizing: border-box`: width includes borders. Closed width 42 = 40px icon bar + the aside's 2px left border.
-- Tab buttons: shared `tabButtonSx` (full-width square, `borderLeft: BAR_WIDTH` transparent; hover/focus/`[aria-pressed='true']` = `grey.200`, `primary.light` bar, `primary.main` icon). `aria-pressed` = toggle button state. Tooltips `placement="left"`.
-- Panel `inert={!activeTab}`: clipped content is still focusable; `inert` switches it off (no focus, not read out) but keeps it drawn for the closing animation.
-- Info sidebar decisions: used on several pages; the page decides the tabs; tabs show info about the selected object; Files page tabs stay as they are. Starting tab doesn't need remembering.
-- `InfoSidebar` owns its `activeTab` state (only it uses it). Folder names lowercase (`infoSidebar/`); renaming only a capital letter on the Windows drive needs two steps (`mv X temp`, `mv temp x`), then "TypeScript: Restart TS Server" to clear the "differs only in casing" warning. `git status -uall` shows files inside new folders.
-- A JSX comment as the first thing in `return (...)` breaks the file: `return` gives back one thing only.
-- `InfoSidebarConstants.jsx`: `INFO_BORDER_WIDTH`, `INFO_TAB_BAR_WIDTH`, `INFO_PANEL_WIDTH`; totals worked out from the parts (open = border + bar + panel, closed = border + bar). Fixed a 2px clip: the old 360 didn't include the border.
-- Tab presets: `InfoSidebarTabs.jsx` exports `INFO_SIDEBAR_TABS = { file: [{ id, label, icon }, ...] }`. `InfoSidebar({ type })` looks up `INFO_SIDEBAR_TABS[type]` (square brackets = key held in a variable), starts on `tabs[0].id`. Pages don't import tab icons.
-- `.map` draws a list; each item needs a unique, stable `key` (e.g. `tab.id`).
-- `InfoSidebarTabButton` props: `label`, `icon`, `active` (true/false, worked out by the parent), `onClick` (function from the parent). `key` stays on the `.map` in `InfoSidebar`.
-- Phones: info sidebar open width `calc(100vw - 64px)` (`SIDEBAR_WIDTH_CLOSED` imported), panel `calc(100vw - 64px - 42px)` so it stays fixed while animating. `calc` = a sum the browser works out.
-- Content area next to the info sidebar has no padding of its own (`flexGrow: 1, minWidth: 0, overflow: "hidden"`), so it can shrink to 0 on phones. Padding goes on an inner box when content is added (a box can't shrink below its padding).
-- `InfoSidebarPanelHeader` props: `tabName`, `fileName` (placeholder for now), `onClose`.
-- `vi.fn()` = mock function that records calls (`toHaveBeenCalledTimes(1)`). `getByRole("button", { pressed: true })` finds toggle buttons that are on. `{ hidden: true }` also finds elements hidden from screen readers.
+- Theme candidates are decided one at a time (not all up front).
+- Border width: yes. Added `theme.shape.borderWidth: 2` (next to MUI's `borderRadius`). Done: `PageHeader`, `InfoSidebar`, `InfoSidebarPanelHeader`, `InfoSidebarConstants` totals. `INFO_BORDER_WIDTH` removed (no constant copying a theme value).
+- Highlight bar: yes. `theme.shape.highlightBarWidth: 4` replaces `BAR_WIDTH`; used in `SidebarItem`, `InfoSidebarTabButton`, and `ITEM_PADDING_LEFT` (imports the theme).
+- Transition: yes, using MUI's built-in `theme.transitions` (already in every theme, no `theme.js` entry). `SIDEBAR_TRANSITION` removed; `Sidebar` and `InfoSidebar` width, `SidebarItem` label opacity use `theme.transitions.create("<property>", { duration: theme.transitions.duration.shortest })` (150ms).
+- Highlight style: not moved (colours and "selected" selector differ per sidebar; bar width already shared).
+- `64` (header height / closed sidebar width) and header text styles: decided as part of the resize.
+- Icon sizes: `theme.iconSize` (`normal`, `large`), applied with `components.MuiSvgIcon.styleOverrides.root.variants` (`fontSize: "medium"` = default → normal, `fontSize="large"` → large). Large: menu button (`fontSize="large"`), page header icon (`"& .MuiSvgIcon-root"` in `PageHeader`, as the icon comes from the page), logo (`width`/`height`, images ignore `fontSize`).
+- Sidebar widths: open 240 → 180, closed 64 → 48. `ICON_SIZE` removed; `ITEM_PADDING_LEFT` uses `theme.iconSize.normal` (now (48 − 20) / 2 − 4 = 10px).
+- Text sizes: custom typography variants `small` (12px), `medium` (14px), `large` (16px) in `rem`, `lineHeight: 1.5`; `variantMapping` in `components.MuiTypography.defaultProps` makes them `<p>`. Headings keep MUI's `h1`–`h6`. Sidebar labels: `slotProps={{ primary: { variant: "small" } }}` on `ListItemText` (`slotProps` = props for a component's inner parts).
+- Page header height stays `64` (not matched to the closed sidebar).
+- Tests: 5 failed after the theme changes (tests rendered with MUI's default theme, no `iconSize`). Fix: `src/test-utils.jsx` exports a `render` that wraps in `ThemeProvider` with the app theme (`wrapper` option) and re-exports Testing Library; test files import `render, screen` from it.
+- Padding: not moved; `sx` spacing (`p: 2` = 16px) already uses the theme's spacing scale (8px).
+- `createTheme` fills in MUI defaults (transitions, breakpoints, spacing, zIndex); `theme.js` only lists what's changed or added.
+- Reading the theme: in `sx` use `(theme) => theme.shape.borderWidth`; in plain JS (e.g. sums in a constants file) `import theme from ".../theme"`.
+- Candidates for the theme (repeated values found in the code):
+  - Border width `2`: `PageHeader` (`borderBottom`, divider `borderRightWidth`), `INFO_BORDER_WIDTH` (info sidebar, tab bar, panel header).
+  - `SIDEBAR_TRANSITION` and `BAR_WIDTH`: defined in `SidebarConstants.jsx`, also imported by `InfoSidebar` and `InfoSidebarTabButton`.
+  - Hover / focus / active highlight (grey background, `primary.light` bar, green icon): `SidebarItem` and `InfoSidebarTabButton` (dark vs light grey).
+  - `64`: page header `height` and `SIDEBAR_WIDTH_CLOSED`.
+  - Text: page header `h5` title; panel header `caption` + `subtitle1`.

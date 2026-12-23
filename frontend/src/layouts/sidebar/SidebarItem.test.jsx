@@ -1,7 +1,7 @@
 // testing imports
 import { MemoryRouter } from "react-router"
 import { describe, it, expect } from "vitest"
-import { render, screen } from "@testing-library/react"
+import { render, screen } from "../../test-utils"
 import userEvent from "@testing-library/user-event"
 
 // mui imports
