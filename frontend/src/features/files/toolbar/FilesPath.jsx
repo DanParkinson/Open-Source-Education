@@ -9,18 +9,23 @@ import FolderOutlinedIcon from "@mui/icons-material/FolderOutlined"
 // the views to switch between
 import { FILE_VIEWS } from "../FilesViews"
 
+// hooks
+import useIsPhone from "../../../hooks/useIsPhone"
+
 function FilesPath({ view }) {
     // The selected view (for the start of the path)
     const currentView = FILE_VIEWS.find((option) => option.value === view)
+    // for changing length of breadcrumb
+    const isPhone = useIsPhone()
 
     return (
         <Breadcrumbs
             aria-label="File path"
             separator={<NavigateNextIcon />}
             sx={{
-                // Small icons to match the small text
+                // medium icons
                 "& .MuiSvgIcon-root": {
-                    fontSize: (theme) => theme.iconSize.small,
+                    fontSize: (theme) => theme.iconSize.medium,
                 },
                 // Icon and text on one line
                 "& .MuiTypography-root": {
@@ -30,12 +35,14 @@ function FilesPath({ view }) {
                 },
             }}
         >
-            <Typography variant="small">
-                {currentView.icon}
-                {currentView.label}
-            </Typography>
+            {!isPhone && (
+                <Typography variant="medium">
+                    {currentView.icon}
+                    {currentView.label}
+                </Typography>
+            )}
             {/* Placeholder folder until folders are built */}
-            <Typography variant="small" aria-current="page">
+            <Typography variant="medium" aria-current="page">
                 <FolderOutlinedIcon />
                 Folder
             </Typography>

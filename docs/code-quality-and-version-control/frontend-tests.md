@@ -1,6 +1,7 @@
 # Frontend tests
 
 Vitest + React Testing Library. Test files sit next to the code they test: `<Name>.test.jsx`.
+Test first: write a failing test for the next small step, then the code that makes it pass.
 
 ## Commands
 ```bash
@@ -22,3 +23,4 @@ npm run coverage
 - `@testing-library/user-event` for clicks and hovers.
 - CI runs `npx vitest run` in the `pre-commit` job.
 - Tests are listed at the top of each test file.
+- Test names start with what they cover: `renders`, `actions`, `keyboard`, `accessibility`, `states`, `phone`, `page`, `bug` (e.g. `it("phone, actions: ...")`).

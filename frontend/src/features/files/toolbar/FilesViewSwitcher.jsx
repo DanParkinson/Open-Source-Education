@@ -4,13 +4,15 @@ import Tabs from "@mui/material/Tabs"
 import Tab from "@mui/material/Tab"
 import Select from "@mui/material/Select"
 import MenuItem from "@mui/material/MenuItem"
-import useMediaQuery from "@mui/material/useMediaQuery"
+
+// hooks
+import useIsPhone from "../../../hooks/useIsPhone"
 
 // the views to switch between
 import { FILE_VIEWS } from "../FilesViews"
 
 function FilesViewSwitcher({ view, onChange }) {
-    const isPhone = useMediaQuery((theme) => theme.breakpoints.down("sm"), { noSsr: true })
+    const isPhone = useIsPhone()
 
     return (
         <Box sx={{ display: "flex", justifyContent: "center" }}>
@@ -31,12 +33,12 @@ function FilesViewSwitcher({ view, onChange }) {
                         "&.Mui-focused": {
                             bgcolor: "green.300",
                         },
-                        // Icon and text on one line, same height as a tab
+                        // Icon and text on one line,
                         "& .MuiSelect-select": {
                             display: "flex",
                             alignItems: "center",
                             gap: 1,
-                            py: 1,
+                            py: 0.5,
                         },
                     }}
                 >
@@ -76,7 +78,7 @@ function FilesViewSwitcher({ view, onChange }) {
                         "& .MuiTab-root": {
                             minHeight: 0,
                             minWidth: 0,
-                            py: 1,
+                            py: 0.5,
                             px: 1,
                             typography: "small",
                             borderRadius: 1,
