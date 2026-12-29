@@ -15,6 +15,35 @@ import useIsPhone from "../../../hooks/useIsPhone"
 // sample data (until Django sends the real filters)
 import { SAMPLE_FILTER_SECTIONS } from "../../../sampleData/FilterSections"
 
+/**
+ * The Files page's main area: quick filters and search on top, the white content box below.
+ *
+ * Layout:
+ *     - Filter area (quick filters + search): its border only shows while the quick filters do,
+ *       and it joins the white box below (square corners where they meet).
+ *     - White box: the filter panel's column on the left, the rest empty until the table.
+ *     - Filter column: 240px open (full width on phones), 48px collapsed (40px on phones).
+ *     - Boxes use minHeight: 0 and overflow: "clip" so only the panel scrolls (MainLayout's rules).
+ *
+ * State:
+ *     - filtersOpen: whether the filter panel is open; starts collapsed on phones.
+ *       Kept here because it's layout; what's ticked lives in FilesPage.
+ *
+ * Data:
+ *     - Filter sections come from SAMPLE_FILTER_SECTIONS until Django sends real ones.
+ *
+ * Args:
+ *     quickFiltersOpen: Whether the quick filters are showing.
+ *     onHideQuickFilters: Hides the quick filters.
+ *     quickFilter: The chosen quick filter's id, or null.
+ *     onQuickFilterChange: Called with the newly chosen quick filter (or null).
+ *     selectedFilters: Ticked filters, one list per section.
+ *     onFiltersChange: Called with (sectionId, values) when a section's ticks change.
+ *     onClearFilters: Unticks every filter.
+ *
+ * Returns:
+ *     The main area.
+ */
 function FilesMain({
     quickFiltersOpen,
     onHideQuickFilters,

@@ -4,7 +4,60 @@ Ideas for later work. Check it when planning a branch.
 
 ## Now (this branch, before the PR)
 
-Nothing left: ready for the PR.
+Docs move into the code: a Google style docstring at the top of each file (summary, description, `Args:`, `Returns:`). Paths are under `frontend/`. Tick off as we go.
+
+### Layout and app
+- [x] `src/main.jsx`
+- [x] `src/App.jsx` (routing)
+- [x] `src/layouts/MainLayout.jsx`
+- [x] `src/layouts/sidebar/Sidebar.jsx`
+- [x] `src/layouts/sidebar/SidebarItem.jsx`
+- [x] `src/layouts/sidebar/SidebarConstants.jsx`
+- [x] `index.html` (browser tab and icons)
+
+### Theme and shared
+- [x] `src/theme.js`
+- [x] `src/hooks/useIsPhone.jsx`
+- [x] `src/components/common/PageHeader.jsx`
+- [x] `src/components/common/ScrollArea.jsx`
+
+### Info sidebar
+- [x] `src/components/common/infoSidebar/InfoSidebar.jsx`
+- [x] `src/components/common/infoSidebar/InfoSidebarTabButton.jsx`
+- [x] `src/components/common/infoSidebar/InfoSidebarPanelHeader.jsx`
+- [x] `src/components/common/infoSidebar/InfoSidebarTabs.jsx`
+- [x] `src/components/common/infoSidebar/InfoSidebarConstants.jsx`
+
+### Pages
+- [x] `src/pages/FilesPage.jsx`
+- [x] `src/pages/HomePage.jsx`
+- [x] `src/pages/ProfilePage.jsx`
+- [x] `src/pages/SettingsPage.jsx`
+- [x] `src/pages/NotFoundPage.jsx`
+
+### Files feature
+- [x] `src/features/files/FilesViews.jsx`
+- [x] `src/features/files/toolbar/FilesToolbar.jsx`
+- [x] `src/features/files/toolbar/FilesViewSwitcher.jsx`
+- [x] `src/features/files/toolbar/FilesPath.jsx`
+- [x] `src/features/files/main/FilesMain.jsx`
+- [x] `src/features/files/main/FilesSearchbar.jsx`
+- [x] `src/features/files/main/quickfilters/FilesQuickFilters.jsx`
+- [x] `src/features/files/main/quickfilters/FilesQuickFilterCard.jsx`
+- [x] `src/features/files/main/quickfilters/FilesQuickFiltersConstants.jsx`
+- [x] `src/features/files/main/filters/FilesFilterPanel.jsx`
+- [x] `src/features/files/main/filters/FilesFilterHeader.jsx`
+- [x] `src/features/files/main/filters/FilesFilterSection.jsx`
+- [x] `src/features/files/main/filters/FilesFilterConstants.jsx`
+
+### Sample data and testing
+- [x] `src/sampleData/FilterSections.jsx`
+- [x] `src/test-utils.jsx`
+- [x] `src/setupTests.js`
+
+### After the files
+- [x] README: user story tables drop the Docs column (or link only the docs that are left)
+- [x] `CLAUDE.md`: Documentation rules (code explained in file docstrings; `docs/` only for external setup and decisions)
 
 ## Future work
 

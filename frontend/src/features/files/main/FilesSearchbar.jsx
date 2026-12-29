@@ -8,6 +8,21 @@ import SearchIcon from "@mui/icons-material/Search"
 // hooks
 import useIsPhone from "../../../hooks/useIsPhone"
 
+/**
+ * The Files page's search bar (no searching yet).
+ *
+ * Layout:
+ *     - A pill: a "Search" label part, a line, then the search box.
+ *     - Hover or typing: the outline, the line and the label turn green.
+ *     - Phones: the label part shows only the icon.
+ *
+ * Accessibility:
+ *     - In a search landmark (role="search").
+ *     - The box is named "Search files"; the placeholder is only a hint.
+ *
+ * Returns:
+ *     The search bar.
+ */
 function FilesSearchbar() {
     // For icon / text shortening
     const isPhone = useIsPhone()

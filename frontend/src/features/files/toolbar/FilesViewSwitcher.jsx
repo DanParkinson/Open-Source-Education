@@ -11,6 +11,25 @@ import useIsPhone from "../../../hooks/useIsPhone"
 // the views to switch between
 import { FILE_VIEWS } from "../FilesViews"
 
+/**
+ * Switches between the Files page's views (All files, Your projects, Trash).
+ *
+ * Layout:
+ *     - Wider screens: tabs, the chosen one filled (action.selected).
+ *     - Phones: a dropdown styled like a chosen tab.
+ *
+ * Accessibility:
+ *     - Both versions are named "File views".
+ *     - Tabs use the arrow keys; the dropdown opens with Enter/Space and closes with Escape.
+ *     - Tabs draw their focus outline inside (the tab row clips anything outside).
+ *
+ * Args:
+ *     view: The chosen view's value.
+ *     onChange: Called with the newly chosen view's value.
+ *
+ * Returns:
+ *     The tabs, or the dropdown on phones.
+ */
 function FilesViewSwitcher({ view, onChange }) {
     const isPhone = useIsPhone()
 

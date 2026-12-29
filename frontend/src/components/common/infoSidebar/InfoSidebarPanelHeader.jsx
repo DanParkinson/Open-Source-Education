@@ -1,5 +1,3 @@
-
-
 // mui icons
 import CloseIcon from "@mui/icons-material/Close"
 import IconButton from "@mui/material/IconButton"
@@ -8,6 +6,20 @@ import IconButton from "@mui/material/IconButton"
 import Typography from "@mui/material/Typography"
 import Box from "@mui/material/Box"
 
+/**
+ * The top of the info sidebar's panel: the open tab's name, the file name, and a close button.
+ *
+ * Accessibility:
+ *     - The tab's name is the panel's h2.
+ *
+ * Args:
+ *     tabLabel: The open tab's label, e.g. "Info".
+ *     fileName: The file the sidebar is about.
+ *     onClose: Closes the panel.
+ *
+ * Returns:
+ *     The panel header.
+ */
 function InfoSidebarPanelHeader({ tabLabel, fileName, onClose }) {
     return (
         < Box

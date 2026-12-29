@@ -3,6 +3,25 @@ import Box from "@mui/material/Box"
 import Divider from "@mui/material/Divider"
 import Typography from "@mui/material/Typography"
 
+/**
+ * The bar across the top of a page: the page's icon, a divider, and its name.
+ *
+ * Layout:
+ *     - Full width, 64px tall, white with a line underneath.
+ *     - The icon shows large (iconSize.large).
+ *
+ * Accessibility:
+ *     - A header landmark, and the title is the page's h1.
+ *     - Use it once per page, at the top, so each page has exactly one h1.
+ *
+ * Args:
+ *     icon: The page's icon element, e.g. <FolderOutlinedIcon />.
+ *     title: The page's name, shown as its h1.
+ *
+ * Returns:
+ *     The page header.
+ */
+
 function PageHeader({ icon, title }) {
     return (
         <Box

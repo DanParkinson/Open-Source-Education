@@ -1,3 +1,10 @@
+/**
+ * Info sidebar sizes, in px.
+ *
+ * Used by:
+ *     - InfoSidebar.
+ *     - The totals include the sidebar's left border (theme.shape.borderWidth).
+ */
 import theme from "../../../theme"
 
 // Info sidebar sizes (px)
