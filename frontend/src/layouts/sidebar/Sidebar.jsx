@@ -54,6 +54,7 @@ function Sidebar() {
     return (
         <Box
             component="nav"
+            aria-label="Main"
             sx={{
                 width: open
                     ? { xs: "100vw", sm: SIDEBAR_WIDTH_OPEN }

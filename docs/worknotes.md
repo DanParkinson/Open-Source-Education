@@ -2,7 +2,7 @@
 
 ## Branch / code
 - Branch: `feat/files-content`
-- Code: `frontend/src/pages/FilesPage.jsx`, `frontend/src/features/files/`
+- Code: `frontend/src/pages/FilesPage.jsx`, `frontend/src/features/files/`; also `frontend/src/theme.js` (colour roles, dark mode), `layouts/sidebar/` (mode button, nav name), `components/common/infoSidebar/` (heading, aside name), `components/common/ScrollArea.jsx`
 
 ## Done
 - Planned: structure first for everything (toolbar, file table, folders, select a file), data added after.
@@ -98,6 +98,20 @@
 - Colours step 7: docs. `ui-design/theme.md` (light/dark, roles table, `theme.vars`, keyboard focus), `ui-design/sidebar.md` (mode item, `onClick`), `ideas.md` (theme hover + focus ideas removed, contrast item extended to dark mode).
 - `ideas.md` reorganised: headings, "Now (this branch, before the PR)" and "Future work".
 - Commit 4 (iconSize fix, theme colour roles, dark mode + toggle). Branch continues: all "Now" ideas (accessibility fixes) go in this same PR.
+- Accessibility fix 1: quick filters section gets `id={QUICK_FILTERS_ID}` (`quickfilters/FilesQuickFiltersConstants.jsx`), used by the section and the `aria-controls` of Hide and both toolbar Quick filters buttons. Test: Hide's `aria-controls` leads to the section holding the radio group. `FilesQuickFilters.test.jsx` docstring grouped.
+- Accessibility fix 2: `aria-expanded` on Hide (`open`) and both toolbar Quick filters buttons (`quickFiltersOpen`). Tests: Hide says open; Quick filters says closed (wide + phone). `FilesToolbar.test.jsx` docstring grouped.
+- Accessibility fix 3, part 1: Hide moves focus to the toolbar's Quick filters button. `FilesToolbar`: `useRef` on the button (both versions share it), `wasOpen` ref + `useEffect` focuses it only on open → closed (not on page load; a "skip first render" check would break under StrictMode's double effects). `page:` test in `FilesPage.test.jsx`.
+- Accessibility fix 3, part 2: Quick filters moves focus to Hide (`FilesQuickFilters`: `hideButtonRef`, `wasOpen`, closed → open). `page:` test.
+- Accessibility fix 4 (Claude did tests, code and docs): headings and landmarks check. Quick filters title `p` → `h2` (`QUICK_FILTERS_HEADING_ID`), section named by it (`aria-labelledby`). Info sidebar panel heading: tab `label` as an `h2` (`InfoSidebarPanelHeader` prop `tabName` → `tabLabel`; `InfoSidebar` finds `activeTabLabel`). Landmarks named: `aside` "Details", `nav` "Main". `InfoSidebar` and `InfoSidebarPanelHeader` test files rewritten to the notes (labels, grouped docstring, tab names read from `INFO_SIDEBAR_TABS`). All 147 tests pass.
+- Accessibility fix 5 (Claude did tests, code and docs; rest of "Now"):
+  - Quick filter radios described by their card's description (`aria-describedby`, id `quick-filter-${id}-description`).
+  - Search bar wrapped in `role="search"`.
+  - New button: fill `primary.main` (white on `primary.light` was 2.7:1, now 6:1), hover `primary.dark`; `disabled` (both versions) until it does something, grey via `&.Mui-disabled`. Keyboard test now checks Tab skips it.
+  - Placeholder: light `opacity.inputPlaceholder` 0.7 (was 2.75:1, now 6.8:1).
+  - Dark mode contrast checked (script): all text and outlines pass. New finding for later: input borders (`divider`) about 1.5:1 light / 1.3:1 dark, need 3:1 (in `ideas.md`).
+  - Reduced motion: `MuiCssBaseline` `@media (prefers-reduced-motion: reduce)` makes transitions/animations instant.
+  - `FilesQuickFilterCard` and `FilesSearchbar` test docstrings grouped. 151 tests pass.
+- Commit 5 (accessibility fixes), branch finished: PR `feat/files-content` → `main`. Files page stays 🚧 in the README (the file table comes next, on a new branch).
 
 ## Notes
 - State split: filter values (quick filter, ticked filters, section searches) are data, combined for the table, so they live in `FilesPage`. Panel open/closed (`filtersOpen`) is layout, only `FilesMain` uses it, so it stays there. If `FilesPage` gets crowded with filter state, group it (object or a `useFileFilters()` hook).

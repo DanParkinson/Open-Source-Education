@@ -9,9 +9,16 @@ import HistoryIcon from "@mui/icons-material/History"
 
 /**
  * FilesQuickFilterCard tests
+ * ----
+ * Basics
  * - renders: shows the icon, title and description
  * - renders: the radio's value is the card's id
+ * ----
+ * Accessibility
  * - accessibility: the radio is named by the title
+ * - accessibility: the radio is described by the description
+ * ----
+ * Choosing
  * - states: the radio starts not chosen
  * - actions: clicking anywhere on the card chooses its radio
  * - keyboard, accessibility: Tab reaches the radio and Space chooses it
@@ -48,6 +55,12 @@ describe("FilesQuickFilterCard", () => {
         renderCard()
 
         expect(screen.getByRole("radio")).toHaveAccessibleName("Recent")
+    })
+
+    it("accessibility: the radio is described by the description", () => {
+        renderCard()
+
+        expect(screen.getByRole("radio")).toHaveAccessibleDescription("Files changed in the last 7 days")
     })
 
     it("states: the radio starts not chosen", () => {

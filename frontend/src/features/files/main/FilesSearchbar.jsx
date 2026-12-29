@@ -13,6 +13,8 @@ function FilesSearchbar() {
     const isPhone = useIsPhone()
     return (
         <Box
+            // Search landmark: screen readers can list it and jump straight to it
+            role="search"
             sx={{
                 display: "flex",
                 alignItems: "center",

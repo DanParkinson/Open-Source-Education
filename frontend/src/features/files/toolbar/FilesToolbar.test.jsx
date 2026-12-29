@@ -8,15 +8,31 @@ import FilesToolbar from "./FilesToolbar"
 
 /**
  * FilesToolbar tests
+ * ----
+ * Basics
  * - renders: shows the view tabs, the file path and the New button
+ * ----
+ * Views
  * - states: the view is passed down to the tabs and the path
  * - actions: choosing a view sends it to onViewChange
+ * ----
+ * Quick filters button
  * - states: no Quick filters button while the quick filters are open
  * - states: the Quick filters button shows while they're closed
  * - actions: the Quick filters button calls onShowQuickFilters
- * - keyboard: Tab goes from the tabs to Quick filters, then New
+ * - accessibility: the Quick filters button says the section is closed
+ * ----
+ * New button
+ * - states: New is disabled until it does something
+ * ----
+ * Keyboard
+ * - keyboard: Tab goes from the tabs to Quick filters, and skips the disabled New
+ * ----
+ * On a phone
  * - phone: New and Quick filters are icon buttons with names
+ * - phone, states: the New icon button is disabled until it does something
  * - phone, actions: the Quick filters icon button calls onShowQuickFilters
+ * - phone, accessibility: the Quick filters icon button says the section is closed
  */
 
 // Draw the toolbar: All files view, quick filters open, fake functions.
@@ -80,6 +96,14 @@ describe("FilesToolbar", () => {
         expect(screen.getByRole("button", { name: "Quick filters" })).toBeInTheDocument()
     })
 
+    it("accessibility: the Quick filters button says the section is closed", () => {
+        // set up: the section is closed
+        renderToolbar({ quickFiltersOpen: false })
+
+        // check
+        expect(screen.getByRole("button", { name: "Quick filters" })).toHaveAttribute("aria-expanded", "false")
+    })
+
     it("actions: the Quick filters button calls onShowQuickFilters", async () => {
         // set up
         const user = userEvent.setup()
@@ -92,7 +116,13 @@ describe("FilesToolbar", () => {
         expect(onShowQuickFilters).toHaveBeenCalled()
     })
 
-    it("keyboard: Tab goes from the tabs to Quick filters, then New", async () => {
+    it("states: New is disabled until it does something", () => {
+        renderToolbar()
+
+        expect(screen.getByRole("button", { name: "New" })).toBeDisabled()
+    })
+
+    it("keyboard: Tab goes from the tabs to Quick filters, and skips the disabled New", async () => {
         // set up
         const user = userEvent.setup()
         renderToolbar({ quickFiltersOpen: false })
@@ -103,7 +133,7 @@ describe("FilesToolbar", () => {
         await user.tab()
         expect(screen.getByRole("button", { name: "Quick filters" })).toHaveFocus()
         await user.tab()
-        expect(screen.getByRole("button", { name: "New" })).toHaveFocus()
+        expect(screen.getByRole("button", { name: "New" })).not.toHaveFocus()
     })
 
     describe("on a phone", () => {
@@ -136,6 +166,12 @@ describe("FilesToolbar", () => {
             expect(screen.queryByText("Quick filters")).not.toBeInTheDocument()
         })
 
+        it("phone, states: the New icon button is disabled until it does something", () => {
+            renderToolbar()
+
+            expect(screen.getByRole("button", { name: "New" })).toBeDisabled()
+        })
+
         it("phone, actions: the Quick filters icon button calls onShowQuickFilters", async () => {
             // set up
             const user = userEvent.setup()
@@ -146,6 +182,14 @@ describe("FilesToolbar", () => {
 
             // check
             expect(onShowQuickFilters).toHaveBeenCalled()
+        })
+
+        it("phone, accessibility: the Quick filters icon button says the section is closed", () => {
+            // set up: the section is closed
+            renderToolbar({ quickFiltersOpen: false })
+
+            // check
+            expect(screen.getByRole("button", { name: "Quick filters" })).toHaveAttribute("aria-expanded", "false")
         })
     })
 })

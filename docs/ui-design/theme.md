@@ -13,8 +13,9 @@ The app is styled with MUI (Material UI). Colours, font and shapes are set once 
 
 | Role | Light | Use |
 |---|---|---|
-| `primary.main` | `green.700` | green text, borders, focus outline |
-| `primary.light` | `green.500` | New button fill |
+| `primary.main` | `green.700` | green text, borders, focus outline, New button fill |
+| `primary.dark` | `green.800` | New button hover |
+| `primary.light` | `green.500` | quick filter card hover border |
 | `secondary.main` | `neutral.900` | dark lines (page header divider) |
 | `background.default` | `#f7f6f2` eggshell | page (automatic) |
 | `background.paper` | `#ffffff` | panels, cards |
@@ -46,6 +47,11 @@ setMode(colorScheme === "dark" ? "light" : "dark")
 - Focus ripple off (`disableFocusRipple` defaultProps on `MuiButton`, `MuiIconButton`, `MuiTab`, `MuiCheckbox`, `MuiRadio`).
 - Inside a box that hides overflow (tabs) or full width at an edge (sidebar items, info sidebar tabs): `"&.Mui-focusVisible": { outlineOffset: (theme) => -theme.shape.borderWidth }`.
 - Inputs aren't buttons: give them their own outline or border on `&.Mui-focused` (view dropdown, search boxes).
+
+## Accessibility
+- Contrast: 4.5:1 for small text, 3:1 for icons and outlines. Light and dark both pass (checked 2026-12-29), except input borders (see `ideas.md`).
+- Placeholders: light mode `opacity: { inputPlaceholder: 0.7 }` in `colorSchemes.light` (MUI's 0.42 was too faint).
+- Reduced motion: `MuiCssBaseline` in `theme.js` makes every transition and animation finish instantly when the computer asks for less motion (`prefers-reduced-motion`).
 - Dark sidebar: outline in `sidebar.active` (`outlineColor`).
 
 ## Sizes

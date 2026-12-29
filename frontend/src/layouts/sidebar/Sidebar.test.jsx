@@ -10,6 +10,9 @@ import Sidebar from "./Sidebar"
 /**
  * Sidebar tests
  * ----
+ * Basics
+ * - accessibility: the sidebar is a navigation area named "Main"
+ * ----
  * Open and closed
  * - opens and closes with the menu button
  * - saves open/closed when it changes
@@ -37,6 +40,12 @@ describe("Sidebar", () => {
     // Start every test with nothing saved
     beforeEach(() => {
         localStorage.clear()
+    })
+
+    it("accessibility: the sidebar is a navigation area named \"Main\"", () => {
+        renderSidebar()
+
+        expect(screen.getByRole("navigation", { name: "Main" })).toBeInTheDocument()
     })
 
     it("opens and closes with the menu button", async () => {

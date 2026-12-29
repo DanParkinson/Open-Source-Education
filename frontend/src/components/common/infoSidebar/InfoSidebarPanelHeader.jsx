@@ -8,7 +8,7 @@ import IconButton from "@mui/material/IconButton"
 import Typography from "@mui/material/Typography"
 import Box from "@mui/material/Box"
 
-function InfoSidebarPanelHeader({ tabName, fileName, onClose }) {
+function InfoSidebarPanelHeader({ tabLabel, fileName, onClose }) {
     return (
         < Box
             sx={{
@@ -21,12 +21,9 @@ function InfoSidebarPanelHeader({ tabName, fileName, onClose }) {
             }}
         >
             <Box>
-                <Typography
-                    variant="small"
-                    color="text.secondary"
-                    sx={{ textTransform: "capitalize" }}
-                >
-                    {tabName}
+                {/* The open tab's name is the panel's heading */}
+                <Typography variant="small" component="h2" color="text.secondary">
+                    {tabLabel}
                 </Typography>
                 <Typography variant="medium">
                     {fileName}

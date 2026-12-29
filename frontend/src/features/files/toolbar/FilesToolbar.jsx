@@ -1,3 +1,6 @@
+// react
+import { useEffect, useRef } from "react"
+
 // mui components
 import Box from "@mui/material/Box"
 import Button from "@mui/material/Button"
@@ -13,6 +16,9 @@ import AddIcon from "@mui/icons-material/Add"
 
 //hooks
 import useIsPhone from "../../../hooks/useIsPhone"
+
+// constants
+import { QUICK_FILTERS_ID } from "../main/quickfilters/FilesQuickFiltersConstants"
 
 // Quick filters button: faint fill on hover and keyboard focus
 const QUICK_FILTERS_BUTTON_SX = {
@@ -30,13 +36,18 @@ const QUICK_FILTERS_ACTIVE_SX = {
     },
 }
 
-// New button: light green fill, darker on hover and keyboard focus
+// New button: green fill (white text on primary.light was too faint), darker on hover and keyboard focus
 const NEW_BUTTON_SX = {
     borderRadius: 1,
-    bgcolor: "primary.light",
+    bgcolor: "primary.main",
     color: "primary.contrastText",
     "&:hover, &.Mui-focusVisible": {
-        bgcolor: "primary.main",
+        bgcolor: "primary.dark",
+    },
+    // Disabled (no action yet): grey, like any disabled button (the icon version needs it set)
+    "&.Mui-disabled": {
+        bgcolor: "action.disabledBackground",
+        color: "action.disabled",
     },
 }
 
@@ -49,6 +60,18 @@ function FilesToolbar({
 }) {
     // phones: buttons show icons only
     const isPhone = useIsPhone()
+    // The Quick filters button (whichever version is showing), so we can focus it
+    const quickFiltersButtonRef = useRef(null)
+    // Were the quick filters open last time? Starts as they are now, so page load doesn't count
+    const wasOpen = useRef(quickFiltersOpen)
+
+    // Just hidden (open → closed): Hide disappeared, so move focus to this button
+    useEffect(() => {
+        if (wasOpen.current && !quickFiltersOpen) {
+            quickFiltersButtonRef.current.focus()
+        }
+        wasOpen.current = quickFiltersOpen
+    }, [quickFiltersOpen])
 
     return (
         <Box sx={{ pt: 1, mx: 2 }}>
@@ -74,7 +97,9 @@ function FilesToolbar({
                                 size="small"
                                 color="primary"
                                 onClick={onShowQuickFilters}
-                                aria-controls="quick-filters"
+                                aria-controls={QUICK_FILTERS_ID}
+                                aria-expanded={quickFiltersOpen}
+                                ref={quickFiltersButtonRef}
                                 aria-label="Quick filters"
                                 sx={[
                                     QUICK_FILTERS_BUTTON_SX,
@@ -88,7 +113,9 @@ function FilesToolbar({
                                 size="small"
                                 startIcon={<FilterListIcon />}
                                 onClick={onShowQuickFilters}
-                                aria-controls="quick-filters"
+                                aria-controls={QUICK_FILTERS_ID}
+                                aria-expanded={quickFiltersOpen}
+                                ref={quickFiltersButtonRef}
                                 sx={[
                                     QUICK_FILTERS_BUTTON_SX,
                                     quickFilterActive && QUICK_FILTERS_ACTIVE_SX
@@ -100,14 +127,16 @@ function FilesToolbar({
                     )}
 
                     {isPhone ? (
-                        // Phones: just the icon
-                        <IconButton size="small" aria-label="New" sx={NEW_BUTTON_SX}>
+                        // Phones: just the icon. Disabled: no action yet
+                        <IconButton size="small" aria-label="New" disabled sx={NEW_BUTTON_SX}>
                             <AddIcon />
                         </IconButton>
                     ) : (
                         <Button
                             variant="contained"
                             size="small"
+                            // No action yet: disabled until New is built
+                            disabled
                             startIcon={<AddIcon />}
                             sx={NEW_BUTTON_SX}
                         >

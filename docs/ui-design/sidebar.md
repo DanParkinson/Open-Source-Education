@@ -3,7 +3,7 @@
 Collapsible sidebar, used by the main layout. Code in `frontend/src/layouts/sidebar/`.
 
 ## Files
-- `Sidebar.jsx`: `open` state, header (logo + menu button), top and bottom item lists.
+- `Sidebar.jsx`: `open` state, header (logo + menu button), top and bottom item lists. The `nav` is named "Main".
 - `SidebarItem.jsx`: one sidebar button. Props: `open`, `icon`, `label`, `to` (optional: makes it a link), `onClick` (optional, for items that aren't links).
 - `SidebarConstants.jsx`: widths, icon padding.
 

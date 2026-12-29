@@ -83,6 +83,8 @@ const theme = createTheme({
                 error: { main: '#dc2626' },
                 info: { main: '#2563eb' },
             },
+            // Placeholder text: MUI's 0.42 opacity was too faint (2.75:1); 0.7 gives 6.8:1
+            opacity: { inputPlaceholder: 0.7 },
         },
         // Dark: the light palette mirrored (50 ↔ 900, 100 ↔ 800, 200 ↔ 700, 300 ↔ 600, 400 ↔ 500)
         dark: {
@@ -148,6 +150,19 @@ const theme = createTheme({
 
     iconSize,
     components: {
+        // People who ask for less motion (an OS setting): transitions and animations finish instantly
+        MuiCssBaseline: {
+            styleOverrides: {
+                '@media (prefers-reduced-motion: reduce)': {
+                    '*, *::before, *::after': {
+                        animationDuration: '0.01ms !important',
+                        animationIterationCount: '1 !important',
+                        transitionDuration: '0.01ms !important',
+                        scrollBehavior: 'auto !important',
+                    },
+                },
+            },
+        },
         // Icons
         MuiSvgIcon: {
             styleOverrides: {

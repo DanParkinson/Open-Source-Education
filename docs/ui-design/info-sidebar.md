@@ -13,6 +13,7 @@ folder: [
 <InfoSidebar type="folder" />
 ```
 - Starts closed. Click a tab to open it; click it again or the close button to close.
+- The `aside` is named "Details"; the open tab's `label` is the panel's `h2`.
 - Phones: opens up to the left sidebar's icon strip.
 - The content area next to it has no padding of its own (`flexGrow: 1, minWidth: 0, overflow: "hidden"`); put padding on an inner box.
 
@@ -22,7 +23,7 @@ folder: [
 | `InfoSidebar` | The sidebar: tab icon bar + panel, open/close state |
 | `InfoSidebarTabs` | Tab presets for each type (`id`, `label`, `icon`) |
 | `InfoSidebarTabButton` | One tab button: tooltip, highlighted when active |
-| `InfoSidebarPanelHeader` | Top of the panel: tab name, file name, close button |
+| `InfoSidebarPanelHeader` | Top of the panel: tab name (`h2`), file name, close button |
 | `InfoSidebarConstants` | Sizes: tab bar, panel, open/closed widths |
 
 ```jsx
@@ -46,7 +47,7 @@ export const INFO_SIDEBAR_TABS = {
 
 // InfoSidebarPanelHeader
 <InfoSidebarPanelHeader
-    tabName={activeTab}
+    tabLabel={activeTabLabel}
     fileName="example-file.pdf"
     onClose={() => setActiveTab(null)}
 />
