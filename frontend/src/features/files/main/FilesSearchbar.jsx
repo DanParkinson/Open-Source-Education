@@ -43,7 +43,7 @@ function FilesSearchbar() {
                     "&:hover, &:focus-within": {
                         borderColor: "primary.main",
                         "& .search-label": {
-                            bgcolor: "green.200",
+                            bgcolor: "action.hover",
                             borderColor: "primary.main",
                         },
                     },

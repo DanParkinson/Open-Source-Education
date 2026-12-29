@@ -14,11 +14,19 @@ import AddIcon from "@mui/icons-material/Add"
 //hooks
 import useIsPhone from "../../../hooks/useIsPhone"
 
-// Quick filters button: pale green on hover and keyboard focus
+// Quick filters button: faint fill on hover and keyboard focus
 const QUICK_FILTERS_BUTTON_SX = {
     borderRadius: 1,
     "&:hover, &.Mui-focusVisible": {
-        bgcolor: "green.200",
+        bgcolor: "action.hover",
+    },
+}
+
+// A quick filter is active: stronger fill, also on hover and focus
+const QUICK_FILTERS_ACTIVE_SX = {
+    bgcolor: "action.selected",
+    "&:hover, &.Mui-focusVisible": {
+        bgcolor: "action.selected",
     },
 }
 
@@ -70,7 +78,7 @@ function FilesToolbar({
                                 aria-label="Quick filters"
                                 sx={[
                                     QUICK_FILTERS_BUTTON_SX,
-                                    quickFilterActive && { bgcolor: "green.200" }
+                                    quickFilterActive && QUICK_FILTERS_ACTIVE_SX
                                 ]}
                             >
                                 <FilterListIcon />
@@ -83,7 +91,7 @@ function FilesToolbar({
                                 aria-controls="quick-filters"
                                 sx={[
                                     QUICK_FILTERS_BUTTON_SX,
-                                    quickFilterActive && { bgcolor: "green.200" }
+                                    quickFilterActive && QUICK_FILTERS_ACTIVE_SX
                                 ]}
                             >
                                 Quick filters

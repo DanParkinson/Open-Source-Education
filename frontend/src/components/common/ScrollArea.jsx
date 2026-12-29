@@ -21,7 +21,7 @@ function ScrollArea({ label, children }) {
                     overflowY: "auto",
                     // Keyboard focus: a green outline drawn just inside the edge, so it isn't clipped
                     "&:focus-visible": {
-                        outline: (theme) => `${theme.shape.borderWidth}px solid ${theme.palette.primary.main}`,
+                        outline: (theme) => `${theme.shape.borderWidth}px solid ${theme.vars.palette.primary.main}`,
                         outlineOffset: (theme) => -theme.shape.borderWidth,
                     },
                 },

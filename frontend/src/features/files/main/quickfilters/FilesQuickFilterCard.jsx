@@ -16,17 +16,18 @@ function FilesQuickFilterCard({ id, icon, title, description }) {
                 borderRadius: 1,
                 // The whole card chooses the filter
                 cursor: "pointer",
-                // Chosen filter: green border
-                "&:has(.Mui-checked)": {
-                    borderColor: "primary.main",
-                },
-                // Hover: light green border
+                // Hover: light green border and faint fill
                 "&:hover": {
                     borderColor: "primary.light",
+                    bgcolor: "action.hover",
                 },
-                // Keyboard focus: pale green fill
+                // Keyboard focus on the radio: faint fill on the whole card
                 "&:has(.Mui-focusVisible)": {
-                    bgcolor: "green.50",
+                    bgcolor: "action.hover",
+                },
+                // Chosen filter: green border (after hover, so it wins when both apply)
+                "&:has(.Mui-checked)": {
+                    borderColor: "primary.main",
                 },
             }}
         >

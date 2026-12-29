@@ -64,11 +64,11 @@ function FilesFilterPanel({
                                 // Resting: grey, like the panel's lines and quiet text
                                 color: "text.secondary",
                                 borderColor: "divider",
-                                // Hover and keyboard focus: green border, words and a pale fill
+                                // Hover and keyboard focus: green border, words and a faint fill
                                 "&:hover, &.Mui-focusVisible": {
                                     color: "primary.main",
                                     borderColor: "primary.main",
-                                    bgcolor: "green.50",
+                                    bgcolor: "action.hover",
                                 },
                             }}
                         >

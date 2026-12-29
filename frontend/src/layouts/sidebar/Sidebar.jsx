@@ -7,6 +7,8 @@ import SidebarItem from "./SidebarItem"
 import Box from "@mui/material/Box"
 import List from "@mui/material/List"
 import IconButton from "@mui/material/IconButton"
+import { useColorScheme } from "@mui/material/styles"
+
 
 // Import MUI icons
 import MenuIcon from "@mui/icons-material/Menu"
@@ -16,6 +18,8 @@ import SearchIcon from "@mui/icons-material/Search"
 import PersonIcon from "@mui/icons-material/Person"
 import SettingsIcon from "@mui/icons-material/Settings"
 import FolderIcon from "@mui/icons-material/Folder"
+import DarkModeIcon from "@mui/icons-material/DarkMode"
+import LightModeIcon from "@mui/icons-material/LightMode"
 
 // hooks
 import useIsPhone from "../../hooks/useIsPhone"
@@ -27,6 +31,10 @@ import {
 } from "./SidebarConstants"
 
 function Sidebar() {
+
+    // Light/dark mode: MUI keeps it (and saves it); colorScheme is the one showing now
+    const { colorScheme, setMode } = useColorScheme()
+    const isDark = colorScheme === "dark"
 
     // State to manage whether the sidebar is open or closed
     const isPhone = useIsPhone()
@@ -54,8 +62,8 @@ function Sidebar() {
                 position: { xs: "fixed", sm: "sticky" },
                 top: 0,
                 height: "100vh",
-                bgcolor: "secondary.main",
-                color: "secondary.contrastText",
+                bgcolor: "sidebar.background",
+                color: "sidebar.text",
                 transition: (theme) =>
                     theme.transitions.create("width", {
                         duration: theme.transitions.duration.shortest,
@@ -92,7 +100,11 @@ function Sidebar() {
                 <IconButton
                     sx={{
                         "&:hover, &.Mui-focusVisible": {
-                            color: "primary.light",
+                            color: "sidebar.active",
+                        },
+                        // Keyboard focus: outline in the sidebar's own green (dark green can't be seen here)
+                        "&.Mui-focusVisible": {
+                            outlineColor: (theme) => theme.vars.palette.sidebar.active,
                         },
                     }}
                     aria-label={open ? "Close sidebar" : "Open sidebar"}
@@ -109,6 +121,13 @@ function Sidebar() {
             </List>
             {/* Sidebar items (bottom) */}
             <List sx={{ mt: "auto" }}>
+                {/* Offers the opposite mode: the name says what a click will do */}
+                <SidebarItem
+                    open={open}
+                    icon={isDark ? <LightModeIcon /> : <DarkModeIcon />}
+                    label={isDark ? "Light mode" : "Dark mode"}
+                    onClick={() => setMode(isDark ? "light" : "dark")}
+                />
                 <SidebarItem open={open} icon={<SettingsIcon />} label="Settings" to="/settings" />
                 <SidebarItem open={open} icon={<PersonIcon />} label="Profile" to="/profile" />
             </List>

@@ -11,10 +11,22 @@ function InfoSidebarTabButton({ label, icon, active, onClick }) {
                     borderRadius: 0,
                     borderLeft: (theme) => theme.shape.highlightBarWidth,
                     borderColor: "transparent",
+                    // Hover, keyboard focus or open tab: green bar and icon
                     "&:hover, &.Mui-focusVisible, &[aria-pressed='true']": {
-                        bgcolor: "grey.200",
                         borderColor: "primary.light",
                         color: "primary.main",
+                    },
+                    // Hover or keyboard focus: faint fill
+                    "&:hover, &.Mui-focusVisible": {
+                        bgcolor: "action.hover",
+                    },
+                    // Open tab: stronger fill (after hover, so it wins when both apply)
+                    "&[aria-pressed='true']": {
+                        bgcolor: "action.selected",
+                    },
+                    // Full-width button at the panel's edge: draw the focus outline inside it
+                    "&.Mui-focusVisible": {
+                        outlineOffset: (theme) => -theme.shape.borderWidth,
                     },
                 }}
                 aria-label={label}

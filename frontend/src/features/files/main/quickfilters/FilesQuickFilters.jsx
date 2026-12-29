@@ -59,9 +59,9 @@ function FilesQuickFilters({ open, onHide, selected, onSelect }) {
                         aria-controls="quick-filters"
                         sx={{
                             borderRadius: 1,
-                            // Pale green on hover and keyboard focus
+                            // Faint fill on hover and keyboard focus
                             "&:hover, &.Mui-focusVisible": {
-                                bgcolor: "green.200",
+                                bgcolor: "action.hover",
                             },
                         }}
                     >
