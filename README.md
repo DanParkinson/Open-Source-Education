@@ -2,8 +2,6 @@
 
 A platform where teachers can find, use and contribute to an open collection of teaching resources.
 
-What I'm working on right now: [Work notes](docs/worknotes.md)
-
 # First-time setup
 
 1. Install Docker and VS Code with the Dev Containers extension.
