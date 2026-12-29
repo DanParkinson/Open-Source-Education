@@ -8,15 +8,26 @@ import FilesQuickFilters from "./FilesQuickFilters"
 
 /**
  * FilesQuickFilters tests
+ * ----
+ * Basics
  * - renders: shows the title, the Hide button and the three filters
+ * ----
+ * Accessibility
  * - accessibility: the radio group is named "Quick filters"
+ * - accessibility: the section is named by its "Quick filters" heading
+ * - accessibility: Hide controls the quick filters section
+ *  * - accessibility: Hide says the section is open
+ * ----
+ * Choosing a filter
  * - states: no filter is chosen when selected is null
  * - states: the selected filter's radio is checked
- * - states: when closed, the section is hidden
  * - actions: clicking a card sends its id to onSelect
  * - actions: clicking the chosen card again sends null to onSelect
- * - actions: Hide calls onHide
  * - keyboard: Tab reaches the first filter and the arrow keys choose the next one
+ * ----
+ * Hiding
+ * - states: when closed, the section is hidden
+ * - actions: Hide calls onHide
  */
 
 // Draw the quick filters: open, nothing chosen, fake functions.
@@ -53,6 +64,34 @@ describe("FilesQuickFilters", () => {
         renderQuickFilters()
 
         expect(screen.getByRole("radiogroup")).toHaveAccessibleName("Quick filters")
+    })
+
+    it("accessibility: the section is named by its \"Quick filters\" heading", () => {
+        renderQuickFilters()
+
+        expect(screen.getByRole("heading", { level: 2, name: "Quick filters" })).toBeInTheDocument()
+        expect(screen.getByRole("region", { name: "Quick filters" })).toContainElement(screen.getByRole("radiogroup"))
+    })
+
+    it("accessibility: Hide controls the quick filters section", () => {
+        // set up
+        renderQuickFilters()
+        const hide = screen.getByRole("button", { name: "Hide" })
+
+        // do something: follow Hide's aria-controls to the element it names
+        const section = document.getElementById(hide.getAttribute("aria-controls"))
+
+        // check: it exists, and it's the section holding the filters
+        expect(section).toBeInTheDocument()
+        expect(section).toContainElement(screen.getByRole("radiogroup"))
+    })
+
+    it("accessibility: Hide says the section is open", () => {
+        // set up: the section is open
+        renderQuickFilters()
+
+        // check
+        expect(screen.getByRole("button", { name: "Hide" })).toHaveAttribute("aria-expanded", "true")
     })
 
     it("states: no filter is chosen when selected is null", () => {

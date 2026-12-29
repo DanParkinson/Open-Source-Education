@@ -9,11 +9,22 @@ import Sidebar from "./Sidebar"
 
 /**
  * Sidebar tests
+ * ----
+ * Basics
+ * - accessibility: the sidebar is a navigation area named "Main"
+ * ----
+ * Open and closed
  * - opens and closes with the menu button
  * - saves open/closed when it changes
  * - starts the way it was saved
- * - on a phone: starts closed even if open was saved
- * - on a phone: does not save open/closed
+ * ----
+ * Dark mode
+ * - Dark mode switches the app to dark, then the button offers Light mode
+ * - Light mode switches back to light
+ * ----
+ * On a phone
+ * - starts closed even if open was saved
+ * - does not save open/closed
  */
 
 // Draw the sidebar inside a router (its items are links)
@@ -29,6 +40,12 @@ describe("Sidebar", () => {
     // Start every test with nothing saved
     beforeEach(() => {
         localStorage.clear()
+    })
+
+    it("accessibility: the sidebar is a navigation area named \"Main\"", () => {
+        renderSidebar()
+
+        expect(screen.getByRole("navigation", { name: "Main" })).toBeInTheDocument()
     })
 
     it("opens and closes with the menu button", async () => {
@@ -59,6 +76,36 @@ describe("Sidebar", () => {
         renderSidebar()
 
         expect(screen.getByRole("button", { name: "Open sidebar" })).toBeInTheDocument()
+    })
+
+    describe("dark mode", () => {
+        it("actions, accessibility: Dark mode switches the app to dark, then the button offers Light mode", async () => {
+            // set up
+            const user = userEvent.setup()
+            renderSidebar()
+            const button = screen.getByRole("button", { name: "Dark mode" })
+
+            // do something
+            await user.click(button)
+
+            // check: the page is dark, and the same button now offers the opposite
+            expect(document.documentElement).toHaveClass("dark")
+            expect(button).toHaveAccessibleName("Light mode")
+        })
+
+        it("actions: Light mode switches back to light", async () => {
+            // set up
+            const user = userEvent.setup()
+            renderSidebar()
+
+            // do something
+            await user.click(screen.getByRole("button", { name: "Dark mode" }))
+            await user.click(screen.getByRole("button", { name: "Light mode" }))
+
+            // check
+            expect(document.documentElement).toHaveClass("light")
+            expect(screen.getByRole("button", { name: "Dark mode" })).toBeInTheDocument()
+        })
     })
 
     describe("on a phone", () => {

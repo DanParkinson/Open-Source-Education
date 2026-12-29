@@ -1,3 +1,6 @@
+// react
+import { useEffect, useRef } from "react"
+
 // mui components
 import Box from "@mui/material/Box"
 import Typography from "@mui/material/Typography"
@@ -16,6 +19,9 @@ import DescriptionOutlinedIcon from "@mui/icons-material/DescriptionOutlined"
 //components
 import FilesQuickFilterCard from "./FilesQuickFilterCard"
 
+// constants
+import { QUICK_FILTERS_ID, QUICK_FILTERS_HEADING_ID } from "./FilesQuickFiltersConstants"
+
 // The quick filters, shown as cards
 const QUICK_FILTERS = [
     { id: "recent", icon: <HistoryIcon />, title: "Recent", description: "Files changed in the last 7 days" },
@@ -25,12 +31,27 @@ const QUICK_FILTERS = [
 
 function FilesQuickFilters({ open, onHide, selected, onSelect }) {
     const theme = useTheme()
+    // The Hide button, so we can focus it
+    const hideButtonRef = useRef(null)
+    // Were the quick filters open last time? Starts as they are now, so page load doesn't count
+    const wasOpen = useRef(open)
+
+    // Just shown (closed → open): the toolbar's Quick filters button disappeared, so move focus to Hide
+    useEffect(() => {
+        if (!wasOpen.current && open) {
+            hideButtonRef.current.focus()
+        }
+        wasOpen.current = open
+    }, [open])
 
     return (
         // Slides the whole section up and down
         <Collapse in={open} timeout={theme.transitions.duration.shortest}>
             <Box
                 component="section"
+                id={QUICK_FILTERS_ID}
+                // Named by its heading, so screen readers announce "Quick filters, region"
+                aria-labelledby={QUICK_FILTERS_HEADING_ID}
                 sx={{
                     bgcolor: "background.default",
                     borderRadius: 1,
@@ -48,7 +69,7 @@ function FilesQuickFilters({ open, onHide, selected, onSelect }) {
                         pb: 1,
                     }}
                 >
-                    <Typography variant="small" component="p">
+                    <Typography id={QUICK_FILTERS_HEADING_ID} variant="small" component="h2">
                         Quick filters
                     </Typography>
 
@@ -56,12 +77,14 @@ function FilesQuickFilters({ open, onHide, selected, onSelect }) {
                     <Button
                         size="small"
                         onClick={onHide}
-                        aria-controls="quick-filters"
+                        aria-controls={QUICK_FILTERS_ID}
+                        aria-expanded={open}
+                        ref={hideButtonRef}
                         sx={{
                             borderRadius: 1,
-                            // Pale green on hover and keyboard focus
+                            // Faint fill on hover and keyboard focus
                             "&:hover, &.Mui-focusVisible": {
-                                bgcolor: "green.200",
+                                bgcolor: "action.hover",
                             },
                         }}
                     >

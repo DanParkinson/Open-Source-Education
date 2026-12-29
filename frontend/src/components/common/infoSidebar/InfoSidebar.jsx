@@ -25,6 +25,8 @@ function InfoSidebar({ type }) {
     // Tab icon type, selection
     const tabs = INFO_SIDEBAR_TABS[type]
     const [activeTab, setActiveTab] = useState(null)
+    // The open tab's label (e.g. "Info"), for the panel heading
+    const activeTabLabel = tabs.find((tab) => tab.id === activeTab)?.label
 
     // Click a tab to open it; click the active tab again to close the sidebar
     function handleTabClick(tab) {
@@ -34,6 +36,7 @@ function InfoSidebar({ type }) {
     return (
         < Box
             component="aside"
+            aria-label="Details"
             sx={{
                 display: "flex",
                 width: activeTab
@@ -86,7 +89,7 @@ function InfoSidebar({ type }) {
                 flexShrink: 0,
             }}>
                 <InfoSidebarPanelHeader
-                    tabName={activeTab}
+                    tabLabel={activeTabLabel}
                     fileName="example-file.pdf"
                     onClose={() => setActiveTab(null)}
                 />

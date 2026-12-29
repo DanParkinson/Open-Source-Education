@@ -8,11 +8,20 @@ import FilesSearchbar from "./FilesSearchbar"
 
 /**
  * FilesSearchbar tests
+ * ----
+ * Basics
  * - renders: shows the search icon, the "Search" label and the search box
  * - renders: the placeholder hints what to type
+ * ----
+ * Accessibility
  * - accessibility: the search box is named "Search files"
+ * - accessibility: the search box sits in a search landmark
+ * ----
+ * Typing
  * - actions: typing shows in the search box
  * - keyboard: Tab reaches the search box
+ * ----
+ * On a phone
  * - phone: shows only the icon, not the word "Search"
  * - phone, accessibility: the search box is still named "Search files"
  */
@@ -36,6 +45,12 @@ describe("FilesSearchbar", () => {
         render(<FilesSearchbar />)
 
         expect(screen.getByRole("searchbox")).toHaveAccessibleName("Search files")
+    })
+
+    it("accessibility: the search box sits in a search landmark", () => {
+        render(<FilesSearchbar />)
+
+        expect(screen.getByRole("search")).toContainElement(screen.getByRole("searchbox"))
     })
 
     it("actions: typing shows in the search box", async () => {

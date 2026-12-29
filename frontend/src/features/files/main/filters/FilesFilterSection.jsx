@@ -143,13 +143,13 @@ function FilesFilterSection({ section, selected = [], onChange }) {
                         sx={{
                             // Words on the left, checkbox pushed to the right end
                             justifyContent: "space-between",
-                            // Hover or keyboard focus: the faintest green
+                            // Hover or keyboard focus: faint fill
                             "&:hover, &:has(.Mui-focusVisible)": {
-                                bgcolor: "green.50",
+                                bgcolor: "action.hover",
                             },
-                            // Ticked: light green fill (comes after hover, so it wins when both apply)
+                            // Ticked: stronger fill (comes after hover, so it wins when both apply)
                             "&:has(.Mui-checked)": {
-                                bgcolor: "green.200",
+                                bgcolor: "action.selected",
                             },
                             // Fill runs the full width of the panel; words keep the same indent as the heading
                             px: 2,

@@ -25,9 +25,11 @@ import { VISIBLE_OPTIONS } from "../features/files/main/filters/FilesFilterConst
  * quick filters
  * - page: Hide hides the quick filters and shows the toolbar's Quick filters button
  * - page: the Quick filters button shows them again and goes away
+ * - page, accessibility: Hide moves focus to the toolbar's Quick filters button
  * - page: choosing a quick filter checks its card
  * - page: clicking the chosen card again clears it
  * - phone, page: quick filters start hidden, with the Quick filters button showing
+ *  * - page, accessibility: Quick filters moves focus to Hide
  * ----------------------
  * filter panel
  * - page, bug: a ticked filter stays ticked after Show less and Show more
@@ -105,6 +107,18 @@ describe("FilesPage", () => {
         expect(screen.queryByRole("button", { name: "Quick filters" })).not.toBeInTheDocument()
     })
 
+    it("page, accessibility: Hide moves focus to the toolbar's Quick filters button", async () => {
+        // set up
+        const user = userEvent.setup()
+        render(<FilesPage />)
+
+        // do something
+        await user.click(screen.getByRole("button", { name: "Hide" }))
+
+        // check: focus isn't lost, it's on the button that shows them again
+        expect(screen.getByRole("button", { name: "Quick filters" })).toHaveFocus()
+    })
+
     it("page: choosing a quick filter checks its card", async () => {
         // set up
         const user = userEvent.setup()
@@ -175,6 +189,19 @@ describe("FilesPage", () => {
         expect(screen.getByRole("checkbox", { name: first.options[0].label })).not.toBeChecked()
         expect(screen.getByRole("checkbox", { name: second.options[0].label })).not.toBeChecked()
         expect(screen.getByRole("button", { name: "Clear" })).toBeDisabled()
+    })
+
+    it("page, accessibility: Quick filters moves focus to Hide", async () => {
+        // set up: hide the quick filters first
+        const user = userEvent.setup()
+        render(<FilesPage />)
+        await user.click(screen.getByRole("button", { name: "Hide" }))
+
+        // do something
+        await user.click(screen.getByRole("button", { name: "Quick filters" }))
+
+        // check: focus isn't lost, it's on the button that hides them again
+        expect(screen.getByRole("button", { name: "Hide" })).toHaveFocus()
     })
 
     describe("on a phone", () => {

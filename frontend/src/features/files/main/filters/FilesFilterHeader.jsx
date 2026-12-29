@@ -19,11 +19,11 @@ const VISUALLY_HIDDEN = {
     whiteSpace: "nowrap",
 }
 
-// Header buttons: pale green on hover and keyboard focus, like Hide and the tabs
+// Header buttons: faint fill on hover and keyboard focus, like Hide and the tabs
 const HEADER_BUTTON_SX = {
     borderRadius: 1,
     "&:hover, &.Mui-focusVisible": {
-        bgcolor: "green.200",
+        bgcolor: "action.hover",
     },
 }
 
@@ -67,7 +67,7 @@ function FilesFilterHeader({
                         component="span"
                         sx={{
                             px: 0.75,
-                            bgcolor: "green.200",
+                            bgcolor: "action.selected",
                             borderRadius: "999px",
                         }}
                     >

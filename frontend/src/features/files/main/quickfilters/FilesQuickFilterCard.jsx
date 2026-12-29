@@ -4,6 +4,9 @@ import Typography from "@mui/material/Typography"
 import Radio from "@mui/material/Radio"
 
 function FilesQuickFilterCard({ id, icon, title, description }) {
+    // Links the description to the radio, so screen readers read it after the name
+    const descriptionId = `quick-filter-${id}-description`
+
     return (
         <Box
             component="label"
@@ -16,17 +19,18 @@ function FilesQuickFilterCard({ id, icon, title, description }) {
                 borderRadius: 1,
                 // The whole card chooses the filter
                 cursor: "pointer",
-                // Chosen filter: green border
-                "&:has(.Mui-checked)": {
-                    borderColor: "primary.main",
-                },
-                // Hover: light green border
+                // Hover: light green border and faint fill
                 "&:hover": {
                     borderColor: "primary.light",
+                    bgcolor: "action.hover",
                 },
-                // Keyboard focus: pale green fill
+                // Keyboard focus on the radio: faint fill on the whole card
                 "&:has(.Mui-focusVisible)": {
-                    bgcolor: "green.50",
+                    bgcolor: "action.hover",
+                },
+                // Chosen filter: green border (after hover, so it wins when both apply)
+                "&:has(.Mui-checked)": {
+                    borderColor: "primary.main",
                 },
             }}
         >
@@ -60,11 +64,11 @@ function FilesQuickFilterCard({ id, icon, title, description }) {
                 <Radio
                     value={id}
                     size="small"
-                    slotProps={{ input: { "aria-label": title } }}
+                    slotProps={{ input: { "aria-label": title, "aria-describedby": descriptionId } }}
                 />
             </Box>
 
-            <Typography variant="small" component="span" color="text.secondary" sx={{ display: "block" }}>
+            <Typography id={descriptionId} variant="small" component="span" color="text.secondary" sx={{ display: "block" }}>
                 {description}
             </Typography>
         </Box>

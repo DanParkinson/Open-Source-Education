@@ -25,13 +25,14 @@ function FilesViewSwitcher({ view, onChange }) {
                     onChange={(event) => onChange(event.target.value)}
                     sx={{
                         // Looks like a selected tab
-                        bgcolor: "green.200",
+                        bgcolor: "action.selected",
                         borderRadius: 1,
                         px: 1,
                         typography: "small",
-                        // Keyboard focus: a shade darker
+                        // Focus: green outline (Select isn't a button, so the theme's outline doesn't reach it)
                         "&.Mui-focused": {
-                            bgcolor: "green.300",
+                            outline: (theme) => `${theme.shape.borderWidth}px solid ${theme.vars.palette.primary.main}`,
+                            outlineOffset: 2,
                         },
                         // Icon and text on one line,
                         "& .MuiSelect-select": {
@@ -48,12 +49,12 @@ function FilesViewSwitcher({ view, onChange }) {
                             mx: 0.5,
                             borderRadius: 1,
                             typography: "small",
-                            "&:hover, &.Mui-focusVisible, &.Mui-selected, &.Mui-selected:hover": {
-                                bgcolor: "green.200",
+                            "&:hover": {
+                                bgcolor: "action.hover",
                             },
-                            // Keyboard focus: a shade darker
-                            "&.Mui-focusVisible": {
-                                bgcolor: "green.300",
+                            // Chosen option.
+                            "&.Mui-selected, &.Mui-selected:hover": {
+                                bgcolor: "action.selected",
                             },
                         }}>
                             {option.icon}
@@ -82,8 +83,17 @@ function FilesViewSwitcher({ view, onChange }) {
                             px: 1,
                             typography: "small",
                             borderRadius: 1,
-                            "&:hover, &.Mui-focusVisible, &.Mui-selected": {
-                                bgcolor: "green.200",
+                            // Faint fill on hover or keyboard focus
+                            "&:hover, &.Mui-focusVisible": {
+                                bgcolor: "action.hover",
+                            },
+                            // Chosen tab: stronger fill, stays on hover
+                            "&.Mui-selected": {
+                                bgcolor: "action.selected",
+                            },
+                            // Tabs sit in a box that hides overflow, so draw the focus outline inside the tab
+                            "&.Mui-focusVisible": {
+                                outlineOffset: (theme) => -theme.shape.borderWidth,
                             },
                         },
                         // No underline on the selected tab

@@ -25,7 +25,7 @@ function FilesPath({ view }) {
             sx={{
                 // medium icons
                 "& .MuiSvgIcon-root": {
-                    fontSize: (theme) => theme.iconSize.medium,
+                    fontSize: (theme) => theme.iconSize.normal,
                 },
                 // Icon and text on one line
                 "& .MuiTypography-root": {

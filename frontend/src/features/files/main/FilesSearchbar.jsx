@@ -13,6 +13,8 @@ function FilesSearchbar() {
     const isPhone = useIsPhone()
     return (
         <Box
+            // Search landmark: screen readers can list it and jump straight to it
+            role="search"
             sx={{
                 display: "flex",
                 alignItems: "center",
@@ -43,7 +45,7 @@ function FilesSearchbar() {
                     "&:hover, &:focus-within": {
                         borderColor: "primary.main",
                         "& .search-label": {
-                            bgcolor: "green.200",
+                            bgcolor: "action.hover",
                             borderColor: "primary.main",
                         },
                     },

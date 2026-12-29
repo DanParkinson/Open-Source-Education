@@ -2,7 +2,7 @@
 
 ## Branch / code
 - Branch: `feat/files-content`
-- Code: `frontend/src/pages/FilesPage.jsx`, `frontend/src/features/files/`
+- Code: `frontend/src/pages/FilesPage.jsx`, `frontend/src/features/files/`; also `frontend/src/theme.js` (colour roles, dark mode), `layouts/sidebar/` (mode button, nav name), `components/common/infoSidebar/` (heading, aside name), `components/common/ScrollArea.jsx`
 
 ## Done
 - Planned: structure first for everything (toolbar, file table, folders, select a file), data added after.
@@ -84,6 +84,34 @@
 - Filter panel: `section` is a full-height column; sections + Add filters inside `<ScrollArea label="Filter options">`, header stays put. Test: sections are inside the "Filter options" region.
 - Bug (layout, no test possible in jsdom): focusing a checkbox / opening a search scrolled an `overflow: "hidden"` box and slid the content over the search bar. Fix: `overflow: "clip"` (can't be scrolled, even by the browser) on the page's content column, filter area, white box and filter column; `minHeight: 0` added where `clip` no longer allows shrinking.
 - Docs: `ui-design/main-layout.md` (screen-height app, `minHeight: 0`, `clip`, `ScrollArea`), `ui-design/theme.md` (scrollbar mixin), `features/files.md` (panel scroll area). `ideas.md`: removed sticky info sidebar and panel scrolling (both done).
+- Commit 3 (filter panel, scrolling). Branch continues: ideas pass next, then PR; the table on a new branch.
+- `ideas.md`: added "keep unfinished pages out of production" (option 1 `develop` branch, option 2 feature flags), decide before the first deploy.
+- Ideas pass 1: `FilesPath` icons used `theme.iconSize.medium` (doesn't exist) → `iconSize.small`.
+- Ideas pass 2 planned (colours): every raw colour becomes a named role in the theme. Decisions: one faint hover everywhere (`action.hover`), stronger fill only for selected/ticked/chosen (`action.selected`); keyboard focus = green outline everywhere (distinct from hover/selected); dark mode built now (MUI `colorSchemes` light + dark with CSS variables, `useColorScheme` toggle).
+- Colours steps 1–3: `cssVariables` + `colorSchemes.light`; roles `action.hover`/`action.selected`, `sidebar.*`, `scrollbar`; focus outline for every button in `MuiButtonBase` (`theme.vars`).
+- Colours step 4 (swap to roles), `FilesViewSwitcher`: tabs/menu items hover + focus `action.hover`, selected `action.selected`; Select `action.selected` with a focus outline (an input, not a ButtonBase). Tabs' outline drawn inside (`outlineOffset` negative): MUI's tab scroller hides overflow and cut it off.
+- Decision changed: keyboard focus = faint fill (`action.hover`) + green outline (outline alone was too subtle). `action.hover` raised to `green[100]` (`green[50]` couldn't be seen). Focus ripple off in the theme (`disableFocusRipple` defaultProps on Button, IconButton, Tab, Checkbox).
+- Step 4, `FilesToolbar`: Quick filters button hover/focus `action.hover`; active = `QUICK_FILTERS_ACTIVE_SX` (`action.selected`, repeated in its own `&:hover` so the base hover can't win). New button already on roles (contrast left for the accessibility pass).
+- Step 4, rest (Claude made the changes): Hide, header buttons, Add filters, filter rows, search label → `action.hover`; ticked rows, count pill → `action.selected`; quick filter card hover fills too, chosen border rule moved after hover; info sidebar tabs hover/focus `action.hover`, open `action.selected`, outline inside; sidebar uses `sidebar.*` roles, focus outline in `sidebar.active` (dark green can't be seen on the dark sidebar), items' outline inside. `MuiRadio` focus ripple off too. `PageHeader` divider keeps `secondary.main`.
+- Colours step 5: `colorSchemes.dark`. First try (hand-picked shades) looked wrong; now the light palette mirrored (50 ↔ 900 …), all text white (`text.disabled` `neutral[400]`), sidebar same as light.
+- Colours step 6: Sidebar "Dark mode" / "Light mode" item (`useColorScheme`: `colorScheme` = mode showing, `setMode` saves it). First built as a toggle (`aria-pressed`), changed to offer the opposite mode (name + icon change, same button keeps focus). `SidebarItem` got an `onClick` prop. 2 tests in `Sidebar.test.jsx` (checks the `<html>` class); docstring grouped.
+- Colours step 7: docs. `ui-design/theme.md` (light/dark, roles table, `theme.vars`, keyboard focus), `ui-design/sidebar.md` (mode item, `onClick`), `ideas.md` (theme hover + focus ideas removed, contrast item extended to dark mode).
+- `ideas.md` reorganised: headings, "Now (this branch, before the PR)" and "Future work".
+- Commit 4 (iconSize fix, theme colour roles, dark mode + toggle). Branch continues: all "Now" ideas (accessibility fixes) go in this same PR.
+- Accessibility fix 1: quick filters section gets `id={QUICK_FILTERS_ID}` (`quickfilters/FilesQuickFiltersConstants.jsx`), used by the section and the `aria-controls` of Hide and both toolbar Quick filters buttons. Test: Hide's `aria-controls` leads to the section holding the radio group. `FilesQuickFilters.test.jsx` docstring grouped.
+- Accessibility fix 2: `aria-expanded` on Hide (`open`) and both toolbar Quick filters buttons (`quickFiltersOpen`). Tests: Hide says open; Quick filters says closed (wide + phone). `FilesToolbar.test.jsx` docstring grouped.
+- Accessibility fix 3, part 1: Hide moves focus to the toolbar's Quick filters button. `FilesToolbar`: `useRef` on the button (both versions share it), `wasOpen` ref + `useEffect` focuses it only on open → closed (not on page load; a "skip first render" check would break under StrictMode's double effects). `page:` test in `FilesPage.test.jsx`.
+- Accessibility fix 3, part 2: Quick filters moves focus to Hide (`FilesQuickFilters`: `hideButtonRef`, `wasOpen`, closed → open). `page:` test.
+- Accessibility fix 4 (Claude did tests, code and docs): headings and landmarks check. Quick filters title `p` → `h2` (`QUICK_FILTERS_HEADING_ID`), section named by it (`aria-labelledby`). Info sidebar panel heading: tab `label` as an `h2` (`InfoSidebarPanelHeader` prop `tabName` → `tabLabel`; `InfoSidebar` finds `activeTabLabel`). Landmarks named: `aside` "Details", `nav` "Main". `InfoSidebar` and `InfoSidebarPanelHeader` test files rewritten to the notes (labels, grouped docstring, tab names read from `INFO_SIDEBAR_TABS`). All 147 tests pass.
+- Accessibility fix 5 (Claude did tests, code and docs; rest of "Now"):
+  - Quick filter radios described by their card's description (`aria-describedby`, id `quick-filter-${id}-description`).
+  - Search bar wrapped in `role="search"`.
+  - New button: fill `primary.main` (white on `primary.light` was 2.7:1, now 6:1), hover `primary.dark`; `disabled` (both versions) until it does something, grey via `&.Mui-disabled`. Keyboard test now checks Tab skips it.
+  - Placeholder: light `opacity.inputPlaceholder` 0.7 (was 2.75:1, now 6.8:1).
+  - Dark mode contrast checked (script): all text and outlines pass. New finding for later: input borders (`divider`) about 1.5:1 light / 1.3:1 dark, need 3:1 (in `ideas.md`).
+  - Reduced motion: `MuiCssBaseline` `@media (prefers-reduced-motion: reduce)` makes transitions/animations instant.
+  - `FilesQuickFilterCard` and `FilesSearchbar` test docstrings grouped. 151 tests pass.
+- Commit 5 (accessibility fixes), branch finished: PR `feat/files-content` → `main`. Files page stays 🚧 in the README (the file table comes next, on a new branch).
 
 ## Notes
 - State split: filter values (quick filter, ticked filters, section searches) are data, combined for the table, so they live in `FilesPage`. Panel open/closed (`filtersOpen`) is layout, only `FilesMain` uses it, so it stays there. If `FilesPage` gets crowded with filter state, group it (object or a `useFileFilters()` hook).
