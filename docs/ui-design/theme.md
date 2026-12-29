@@ -40,6 +40,9 @@ borderLeft: (theme) => theme.shape.highlightBarWidth        // 4
 
 // Transitions: MUI built-in
 transition: (theme) => theme.transitions.create("width", { duration: theme.transitions.duration.shortest })
+
+// Scrollbar: theme.mixins.scrollbar (thin, shows on hover / focus inside); ScrollArea uses it
+sx={[(theme) => theme.mixins.scrollbar, { overflowY: "auto" }]}
 ```
 
 ## Icons and images

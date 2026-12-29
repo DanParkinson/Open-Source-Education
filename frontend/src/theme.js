@@ -101,6 +101,25 @@ const theme = createTheme({
             },
         },
 
+        // Ready-made style bundles, used with sx={[(theme) => theme.mixins.scrollbar, ...]}
+        mixins: {
+            // Thin scrollbar, invisible until the area is hovered or has keyboard focus inside it
+            scrollbar: {
+                // Chrome, Edge, Firefox
+                scrollbarWidth: 'thin',
+                scrollbarColor: 'transparent transparent',
+                '&:hover, &:focus-within': {
+                    scrollbarColor: `${neutral[300]} transparent`,
+                },
+                // Safari (uses its own older rules)
+                '&::-webkit-scrollbar': { width: 8 },
+                '&::-webkit-scrollbar-thumb': { backgroundColor: 'transparent', borderRadius: 999 },
+                '&:hover::-webkit-scrollbar-thumb, &:focus-within::-webkit-scrollbar-thumb': {
+                    backgroundColor: neutral[300],
+                },
+            },
+        },
+
         // Text
         MuiTypography: {
             defaultProps: {

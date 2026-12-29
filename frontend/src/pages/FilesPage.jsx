@@ -24,18 +24,28 @@ function FilesPage() {
     const [quickFiltersOpen, setQuickFiltersOpen] = useState(!isPhone)
     // Which quick filter is chosen (null = none). Used by the cards, the toolbar and later the table
     const [quickFilter, setQuickFilter] = useState(null)
+    // Ticked filters, one list per section: { examBoard: ["aqa"], phase: ["secondary"] }
+    const [selectedFilters, setSelectedFilters] = useState({})
+
+    // One section changed: keep every other section's ticks, swap in this section's new list
+    function handleFiltersChange(sectionId, values) {
+        setSelectedFilters({ ...selectedFilters, [sectionId]: values })
+    }
 
     return (
-        <Box sx={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}>
+        <Box sx={{ display: "flex", flexDirection: "column", height: "100%" }}>
             <PageHeader icon={<FolderOutlinedIcon />} title="Files" />
 
             {/* Content + right sidebar */}
-            <Box sx={{ display: "flex", flexGrow: 1 }}>
+            <Box sx={{ display: "flex", flexGrow: 1, minHeight: 0 }}>
                 {/* Main content */}
                 <Box sx={{
                     flexGrow: 1,
                     minWidth: 0,
-                    overflow: "hidden",
+                    // Allowed to shrink to the screen's height
+                    minHeight: 0,
+                    // Clip what doesn't fit, but never let the browser scroll this box (it would hide the search bar)
+                    overflow: "clip",
                     // Stack the toolbar and main box, main box takes the leftover height
                     display: "flex",
                     flexDirection: "column",
@@ -52,6 +62,9 @@ function FilesPage() {
                         onHideQuickFilters={() => setQuickFiltersOpen(false)}
                         quickFilter={quickFilter}
                         onQuickFilterChange={setQuickFilter}
+                        selectedFilters={selectedFilters}
+                        onFiltersChange={handleFiltersChange}
+                        onClearFilters={() => setSelectedFilters({})}
                     />
                 </Box>
 
