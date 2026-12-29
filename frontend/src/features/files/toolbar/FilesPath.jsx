@@ -12,6 +12,22 @@ import { FILE_VIEWS } from "../FilesViews"
 // hooks
 import useIsPhone from "../../../hooks/useIsPhone"
 
+/**
+ * Breadcrumbs showing where you are: the chosen view, then the folder.
+ *
+ * Behaviour:
+ *     - "Folder" is a placeholder until folders are built.
+ *     - Phones: the view crumb is left out, to save space.
+ *
+ * Accessibility:
+ *     - Named "File path"; the last crumb is aria-current="page".
+ *
+ * Args:
+ *     view: The chosen view's value (its label and icon come from FILE_VIEWS).
+ *
+ * Returns:
+ *     The breadcrumbs.
+ */
 function FilesPath({ view }) {
     // The selected view (for the start of the path)
     const currentView = FILE_VIEWS.find((option) => option.value === view)

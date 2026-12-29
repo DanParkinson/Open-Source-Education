@@ -17,6 +17,28 @@ import FilesMain from "../features/files/main/FilesMain"
 // hooks
 import useIsPhone from "../hooks/useIsPhone"
 
+/**
+ * The Files page: toolbar, quick filters, search and filter panel, with the info sidebar on the right.
+ *
+ * Content:
+ *     - Not actual files: it lists collection objects (e.g. Maths - Standard form),
+ *       curriculums, schemes of work and other objects that hold the files.
+ *     - The file table isn't built yet.
+ *
+ * State (kept here because several parts share it, and later the table will use it):
+ *     - view: the chosen view ("all", "projects", "trash"; see FilesViews.jsx).
+ *     - quickFiltersOpen: whether the quick filters show; starts hidden on phones.
+ *     - quickFilter: the chosen quick filter's id, or null for none.
+ *     - selectedFilters: ticked filters, one list per section, e.g. { examBoard: ["aqa"] }.
+ *     - Layout-only state (the filter panel's open/closed) stays in FilesMain.
+ *
+ * Layout:
+ *     - Fits the screen (height: "100%"); the filter panel scrolls, not the page.
+ *     - The content column uses minHeight: 0 and overflow: "clip" (MainLayout's page layout rules).
+ *
+ * Returns:
+ *     The page, with exactly one h1 (in PageHeader).
+ */
 function FilesPage() {
     const isPhone = useIsPhone()
     // Which view is selected (shared by the toolbar and, later, the file table)

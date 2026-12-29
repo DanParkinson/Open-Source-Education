@@ -1,6 +1,44 @@
+/**
+ * The app's theme: colours (light and dark), sizes, text styles and MUI defaults.
+ *
+ * Colours:
+ *     - Always use a role name in components (action.hover, divider), never a
+ *       shade (green.200) or a hex value.
+ *     - Hover and keyboard focus: action.hover. Selected, ticked or chosen: action.selected.
+ *     - Rule order in sx: hover first, selected after (later rules win).
+ *     - In a theme callback use theme.vars.palette (switches with the mode),
+ *       not theme.palette (light only).
+ *
+ * Light and dark:
+ *     - colorSchemes.light and .dark use the same role names.
+ *     - Dark = light's shades mirrored (50 ↔ 900, 100 ↔ 800 …); the sidebar keeps its light values.
+ *     - Every colour is a CSS variable; <html> gets the class "light" or "dark".
+ *     - MUI follows the computer's setting until the sidebar button is used, then saves the choice.
+ *     - Try a mode in DevTools: change the class on <html>.
+ *
+ * Keyboard focus:
+ *     - Every button (MuiButtonBase): green outline 2px outside, plus the action.hover fill.
+ *     - Focus ripple is off (disableFocusRipple), the outline shows focus.
+ *     - Clipped edges (tabs, full-width sidebar items): outlineOffset: -borderWidth draws it inside.
+ *     - Inputs aren't buttons: give them their own outline or border on &.Mui-focused.
+ *     - Dark sidebar: outline in sidebar.active.
+ *
+ * Accessibility:
+ *     - Contrast: 4.5:1 for small text, 3:1 for icons and outlines (checked 2026-12-29).
+ *     - Placeholders: light opacity 0.7 (MUI's 0.42 was too faint).
+ *     - Reduced motion: MuiCssBaseline makes transitions and animations instant.
+ *
+ * Sizes:
+ *     - In sx: (theme) => theme.shape.borderWidth. In plain JS: import theme from ".../theme".
+ *     - borderRadius: 1 = 4px (a multiple of shape.borderRadius); 0 = square.
+ *     - iconSize: small 16, normal 20 (default), large 28.
+ *     - Text: <Typography variant="small" | "medium" | "large">; headings keep h1–h6.
+ *     - Scrollbar: sx={[(theme) => theme.mixins.scrollbar, {...}]} (ScrollArea uses it).
+ *     - createTheme fills in MUI's defaults; this file only lists what's changed or added.
+ */
+
 import { createTheme } from '@mui/material/styles'
 
-// Colour scales: lightest (50) to darkest (900)
 const green = {
     50: '#f3faf5',
     100: '#e6f4ea',

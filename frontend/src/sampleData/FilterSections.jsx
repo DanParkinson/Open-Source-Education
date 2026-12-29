@@ -1,5 +1,16 @@
-// Sample filter sections, shaped like the list Django will send.
-// Used by tests, and by the page until the real data is ready.
+/**
+ * Sample filter sections, shaped like the list Django will send.
+ *
+ * Used by:
+ *     - FilesMain, until the real data is ready.
+ *     - Tests: they read labels and options from here, not typed-out words.
+ *
+ * Each section:
+ *     - id: the key in selectedFilters (FilesPage).
+ *     - label: the section's heading.
+ *     - type: "checkbox" (the only type so far).
+ *     - options: [{ value, label }]; value is what's stored when ticked.
+ */
 export const SAMPLE_FILTER_SECTIONS = [
     {
         id: "examBoard",

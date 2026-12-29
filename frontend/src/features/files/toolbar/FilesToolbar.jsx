@@ -51,6 +51,38 @@ const NEW_BUTTON_SX = {
     },
 }
 
+/**
+ * The Files page's toolbar.
+ *
+ * Layout:
+ *     - Row 1: the view switcher, centred.
+ *     - Row 2: the file path on the left; Quick filters and New on the right.
+ *
+ * Quick filters button:
+ *     - Only shows while the quick filters are hidden, and shows them again.
+ *     - Stronger fill while a quick filter is chosen.
+ *     - Gets focus when the quick filters are hidden (Hide disappears), but not on page load.
+ *
+ * New button:
+ *     - Disabled until it does something.
+ *
+ * Phones:
+ *     - Quick filters and New are icon-only buttons.
+ *
+ * Accessibility:
+ *     - Quick filters: aria-controls the quick filters section, aria-expanded="false".
+ *     - Icon-only buttons are named with aria-label.
+ *
+ * Args:
+ *     view: The chosen view.
+ *     onViewChange: Called with the newly chosen view.
+ *     quickFiltersOpen: Whether the quick filters are showing.
+ *     onShowQuickFilters: Shows the quick filters again.
+ *     quickFilterActive: Whether a quick filter is chosen.
+ *
+ * Returns:
+ *     The toolbar.
+ */
 function FilesToolbar({
     view,
     onViewChange,

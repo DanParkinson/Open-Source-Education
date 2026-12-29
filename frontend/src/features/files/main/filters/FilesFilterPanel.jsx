@@ -10,6 +10,32 @@ import FilesFilterHeader from "./FilesFilterHeader"
 import FilesFilterSection from "./FilesFilterSection"
 import ScrollArea from "../../../../components/common/ScrollArea"
 
+/**
+ * The filter panel on the left of the Files content box.
+ *
+ * Layout:
+ *     - The header stays put; below it the sections scroll (ScrollArea "Filter options").
+ *     - After the sections: Add filters (no action yet).
+ *     - Closed: only the header's expand button shows; the sections aren't drawn, so Tab can't reach them.
+ *
+ * Behaviour:
+ *     - The count adds up the ticks across every section.
+ *     - Each section's ticks come from selectedFilters, and changes go back up with its id.
+ *
+ * Accessibility:
+ *     - A section named by the header's h2 "Filters" (still named while closed).
+ *
+ * Args:
+ *     open: Optional. Whether the panel is open; defaults to open.
+ *     onClear: Unticks every filter.
+ *     onToggle: Opens or closes the panel.
+ *     sections: Optional. The filter sections (see sampleData/FilterSections.jsx).
+ *     selectedFilters: Optional. Ticked values per section id, e.g. { examBoard: ["aqa"] }.
+ *     onFiltersChange: Called with (sectionId, values) when a section's ticks change.
+ *
+ * Returns:
+ *     The filter panel.
+ */
 function FilesFilterPanel({
     open = true,
     onClear, onToggle,

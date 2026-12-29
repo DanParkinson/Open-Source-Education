@@ -12,6 +12,26 @@ import {
     ITEM_PADDING_LEFT,
 } from "./SidebarConstants"
 
+/**
+ * One item in the sidebar: an icon, plus its label while the sidebar is open.
+ *
+ * Behaviour:
+ *     - With `to` it's a link, and it's highlighted while that's the current page.
+ *     - Without `to` it's a button (give it `onClick`).
+ *     - Highlighted on hover and keyboard focus too.
+ *     - Sidebar closed: hovering shows the label as a tooltip.
+ *
+ * Args:
+ *     open: Whether the sidebar is open (shows the label).
+ *     icon: The icon element, e.g. <HomeIcon />.
+ *     label: The words shown, also the item's name for screen readers.
+ *     to: Optional. The page to link to.
+ *     onClick: Optional. What a click does, for items that aren't links.
+ *
+ * Returns:
+ *     A link or button in the sidebar list.
+ */
+
 function SidebarItem({ open, icon, label, to, onClick }) {
     return (
         <Tooltip title={open ? "" : label} placement="right">
@@ -32,8 +52,6 @@ function SidebarItem({ open, icon, label, to, onClick }) {
                             color: "sidebar.active",
                         },
                     },
-                    // Keyboard focus: outline in the sidebar's own green (dark green can't be
-                    // seen on the dark sidebar), inside the item (it fills the sidebar's width)
                     "&.Mui-focusVisible": {
                         outlineColor: (theme) => theme.vars.palette.sidebar.active,
                         outlineOffset: (theme) => -theme.shape.borderWidth,

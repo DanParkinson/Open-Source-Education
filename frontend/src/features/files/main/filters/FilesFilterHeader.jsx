@@ -27,6 +27,28 @@ const HEADER_BUTTON_SX = {
     },
 }
 
+/**
+ * The filter panel's header: filter icon, "Filters", the count, Clear and the collapse button.
+ *
+ * Behaviour:
+ *     - Clear is disabled while nothing is ticked.
+ *     - Closed: only the expand button shows, centred in the narrow column.
+ *     - The collapse button stays in place and changes its name, so focus isn't lost.
+ *
+ * Accessibility:
+ *     - "Filters" is the h2 that names the panel; while closed it's hidden from sight, not removed.
+ *     - The count is read out as "N filters applied" (the words are visually hidden).
+ *     - The toggle is named "Collapse filters" or "Expand filters".
+ *
+ * Args:
+ *     open: Whether the panel is open.
+ *     appliedCount: How many filters are ticked, across all sections.
+ *     onClear: Unticks every filter.
+ *     onToggle: Opens or closes the panel.
+ *
+ * Returns:
+ *     The header row.
+ */
 function FilesFilterHeader({
     open,
     appliedCount,

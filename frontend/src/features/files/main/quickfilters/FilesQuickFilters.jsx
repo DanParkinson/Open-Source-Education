@@ -29,6 +29,29 @@ const QUICK_FILTERS = [
     { id: "lessons", icon: <DescriptionOutlinedIcon />, title: "Lesson plans", description: "Your lesson plan documents" },
 ]
 
+/**
+ * The quick filters: a section of cards, one per common filter (Recent, Starred, Lesson plans).
+ *
+ * Behaviour:
+ *     - Slides open and shut (Collapse); Hide closes it, the toolbar's Quick filters button opens it.
+ *     - Choosing a card chooses its filter; clicking the chosen card again clears it.
+ *     - Hide gets focus when the section opens (the toolbar button disappears), but not on page load.
+ *     - Phones: one card per row.
+ *
+ * Accessibility:
+ *     - A region named by its h2 "Quick filters"; its id is QUICK_FILTERS_ID for aria-controls.
+ *     - Hide: aria-controls the section, aria-expanded.
+ *     - The cards are a radio group named "Quick filters" (arrow keys move between them).
+ *
+ * Args:
+ *     open: Whether the section is showing.
+ *     onHide: Hides the section.
+ *     selected: The chosen filter's id, or null.
+ *     onSelect: Called with the chosen filter's id, or null when cleared.
+ *
+ * Returns:
+ *     The quick filters section.
+ */
 function FilesQuickFilters({ open, onHide, selected, onSelect }) {
     const theme = useTheme()
     // The Hide button, so we can focus it

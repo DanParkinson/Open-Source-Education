@@ -1,3 +1,6 @@
+/**
+ * Shared ids for the quick filters section, so the section and the buttons pointing at it can't disagree.
+ */
 // The quick filters section's id: the Hide and toolbar Quick filters buttons point at it (aria-controls)
 export const QUICK_FILTERS_ID = "quick-filters"
 

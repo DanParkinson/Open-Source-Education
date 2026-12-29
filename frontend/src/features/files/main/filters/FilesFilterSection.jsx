@@ -17,6 +17,39 @@ import SearchIcon from "@mui/icons-material/Search"
 // constants
 import { VISIBLE_OPTIONS } from "./FilesFilterConstants"
 
+/**
+ * One filter section: its name, its options as checkboxes, and tools for long lists.
+ *
+ * Show more:
+ *     - Long sections (more than VISIBLE_OPTIONS) show the first few, then Show more / Show less.
+ *     - Short sections show everything, with no button.
+ *
+ * Search:
+ *     - Long sections only: the search button next to the name opens a search box.
+ *     - Typing shows matching options, ignoring capitals and spaces at the ends;
+ *       Show more hides while searching. Nothing matches: "No matches".
+ *     - Closing the search clears it, so nothing stays filtered out of sight.
+ *
+ * Ticks:
+ *     - The parent keeps what's ticked (`selected`); ticking or unticking sends the new list.
+ *     - Ticks survive Show more/less and searching, because they live in the parent.
+ *     - Clear (only while something's ticked) sends an empty list.
+ *
+ * Accessibility:
+ *     - The name is an h3; the checkboxes are a group named by it.
+ *     - The search button and the Clear button say which section, e.g. "Search Exam board".
+ *     - The search button and Show more say whether they're open (aria-expanded).
+ *     - The search box gets focus when it opens.
+ *
+ * Args:
+ *     section: One section from the data: { id, label, type, options } (see sampleData/FilterSections.jsx).
+ *     selected: Optional. The values ticked in this section; defaults to none.
+ *     onChange: Called with the section's new list of ticked values.
+ *
+ * Returns:
+ *     The section, with a line underneath.
+ */
+
 function FilesFilterSection({ section, selected = [], onChange }) {
     // A different id for each section, so its group can point at its own heading
     const headingId = `filter-${section.id}-heading`

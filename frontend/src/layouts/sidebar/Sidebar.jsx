@@ -30,6 +30,25 @@ import {
     SIDEBAR_WIDTH_CLOSED,
 } from "./SidebarConstants"
 
+/**
+ * Collapsible navigation on the left of every page (used by MainLayout).
+ *
+ * Behaviour:
+ *     - The menu button opens and closes it.
+ *     - Open/closed is saved in localStorage ("sidebarOpen") on screens 600px and up.
+ *     - Dark mode / Light mode item: offers the opposite of the mode showing (MUI saves the choice).
+ *
+ * Phones:
+ *     - Closed: a 48px icon strip. Open: full screen.
+ *     - Always starts closed, and open/closed isn't saved.
+ *
+ * Accessibility:
+ *     - The nav is named "Main".
+ *
+ * Returns:
+ *     The sidebar: logo, menu button, and the top and bottom item lists.
+ */
+
 function Sidebar() {
 
     // Light/dark mode: MUI keeps it (and saves it); colorScheme is the one showing now
@@ -122,7 +141,6 @@ function Sidebar() {
             </List>
             {/* Sidebar items (bottom) */}
             <List sx={{ mt: "auto" }}>
-                {/* Offers the opposite mode: the name says what a click will do */}
                 <SidebarItem
                     open={open}
                     icon={isDark ? <LightModeIcon /> : <DarkModeIcon />}

@@ -19,9 +19,34 @@ import {
     INFO_SIDEBAR_WIDTH_CLOSED,
 } from "./InfoSidebarConstants"
 
+/**
+ * The right-hand sidebar: a bar of tab icons, and a panel showing the open tab.
+ *
+ * Using it:
+ *     1. Give the type its tabs in INFO_SIDEBAR_TABS (InfoSidebarTabs.jsx).
+ *     2. Put <InfoSidebar type="..." /> on the page, after the content area.
+ *     3. The content area beside it: flexGrow: 1, minWidth: 0, overflow: "clip",
+ *        and no padding of its own (put padding on an inner box).
+ *
+ * Behaviour:
+ *     - Starts closed (only the icon bar shows).
+ *     - Clicking a tab opens it; clicking it again, or Close panel, closes it.
+ *     - Phones: opens across the page, up to the left sidebar's icon strip.
+ *
+ * Accessibility:
+ *     - An aside named "Details".
+ *     - The open tab's label is the panel's h2.
+ *     - The panel is inert while closed, so Tab can't reach into it.
+ *
+ * Args:
+ *     type: Which set of tabs to show, a key of INFO_SIDEBAR_TABS (e.g. "file").
+ *
+ * Returns:
+ *     The info sidebar.
+ */
+
 
 function InfoSidebar({ type }) {
-
     // Tab icon type, selection
     const tabs = INFO_SIDEBAR_TABS[type]
     const [activeTab, setActiveTab] = useState(null)
