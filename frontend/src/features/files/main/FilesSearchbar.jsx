@@ -1,0 +1,84 @@
+// mui components
+import Box from "@mui/material/Box"
+import InputBase from "@mui/material/InputBase"
+
+// mui icons
+import SearchIcon from "@mui/icons-material/Search"
+
+// hooks
+import useIsPhone from "../../../hooks/useIsPhone"
+
+function FilesSearchbar() {
+    // For icon / text shortening
+    const isPhone = useIsPhone()
+    return (
+        <Box
+            sx={{
+                display: "flex",
+                alignItems: "center",
+                gap: 1,
+                bgcolor: "background.default",
+                // Space between the panel's edge and its content
+                px: isPhone ? 0 : 2,
+                py: 1,
+                // White search field on the eggshell
+                "& .MuiOutlinedInput-root": {
+                    bgcolor: "background.paper",
+                },
+            }}
+        >
+            {/* One outline around the label and the input */}
+            <Box
+                sx={{
+                    display: "flex",
+                    alignItems: "stretch",
+                    flexGrow: 1,
+                    bgcolor: "background.paper",
+                    border: (theme) => theme.shape.borderWidth,
+                    borderColor: "divider",
+                    borderRadius: "999px",
+                    // Clip the label's fill to the rounded corners
+                    overflow: "hidden",
+                    // Hovered or typing in it: green outline, green dividing line, green label
+                    "&:hover, &:focus-within": {
+                        borderColor: "primary.main",
+                        "& .search-label": {
+                            bgcolor: "green.200",
+                            borderColor: "primary.main",
+                        },
+                    },
+                }}
+            >
+                {/* Label part: not part of what you type */}
+                <Box
+                    className="search-label"
+                    sx={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: 0.5,
+                        // Phones: narrow, just room for the icon and the rounded end
+                        pl: isPhone ? 1.5 : 5,
+                        pr: isPhone ? 1 : 5,
+                        color: "text.secondary",
+                        typography: "small",
+                        // Line between the label and the input
+                        borderRight: (theme) => theme.shape.borderWidth,
+                        borderColor: "divider",
+                    }}
+                >
+                    <SearchIcon />
+                    {!isPhone && "Search"}
+                </Box>
+
+                <InputBase
+                    type="search"
+                    placeholder="File or folder name"
+                    inputProps={{ "aria-label": "Search files" }}
+                    sx={{ flexGrow: 1, px: 1.5, py: 0.5 }}
+                />
+            </Box>
+        </Box >
+    )
+}
+
+export default FilesSearchbar

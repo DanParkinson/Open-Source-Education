@@ -1,0 +1,103 @@
+// mui components
+import Box from "@mui/material/Box"
+import Typography from "@mui/material/Typography"
+import Button from "@mui/material/Button"
+import RadioGroup from "@mui/material/RadioGroup"
+
+// mui functions
+import Collapse from "@mui/material/Collapse"
+import { useTheme } from "@mui/material/styles"
+
+// mui icons
+import HistoryIcon from "@mui/icons-material/History"
+import StarBorderOutlinedIcon from "@mui/icons-material/StarBorderOutlined"
+import DescriptionOutlinedIcon from "@mui/icons-material/DescriptionOutlined"
+
+//components
+import FilesQuickFilterCard from "./FilesQuickFilterCard"
+
+// The quick filters, shown as cards
+const QUICK_FILTERS = [
+    { id: "recent", icon: <HistoryIcon />, title: "Recent", description: "Files changed in the last 7 days" },
+    { id: "starred", icon: <StarBorderOutlinedIcon />, title: "Starred", description: "Files you've starred" },
+    { id: "lessons", icon: <DescriptionOutlinedIcon />, title: "Lesson plans", description: "Your lesson plan documents" },
+]
+
+function FilesQuickFilters({ open, onHide, selected, onSelect }) {
+    const theme = useTheme()
+
+    return (
+        // Slides the whole section up and down
+        <Collapse in={open} timeout={theme.transitions.duration.shortest}>
+            <Box
+                component="section"
+                sx={{
+                    bgcolor: "background.default",
+                    borderRadius: 1,
+                    px: 2,
+                    pt: 1,
+                }}
+            >
+                {/* Header: title on the left, Hide on the right */}
+                <Box
+                    sx={{
+                        display: "flex",
+                        // Push the title and Hide to opposite ends
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                        pb: 1,
+                    }}
+                >
+                    <Typography variant="small" component="p">
+                        Quick filters
+                    </Typography>
+
+                    {/* Hides this whole section (the toolbar shows it again) */}
+                    <Button
+                        size="small"
+                        onClick={onHide}
+                        aria-controls="quick-filters"
+                        sx={{
+                            borderRadius: 1,
+                            // Pale green on hover and keyboard focus
+                            "&:hover, &.Mui-focusVisible": {
+                                bgcolor: "green.200",
+                            },
+                        }}
+                    >
+                        Hide
+                    </Button>
+                </Box>
+                {/* The cards as one radio group: three equal columns, stacked on phones */}
+                <RadioGroup
+                    value={selected}
+                    onChange={(event, newFilter) => onSelect(newFilter)}
+                    // Clicking the chosen filter again clears it
+                    onClick={(event) => {
+                        if (event.target.value === selected) {
+                            onSelect(null)
+                        }
+                    }}
+                    aria-label="Quick filters"
+                    sx={{
+                        display: "grid",
+                        gridTemplateColumns: { xs: "1fr", sm: "repeat(3, 1fr)" },
+                        gap: 2,
+                    }}
+                >
+                    {QUICK_FILTERS.map((filter) => (
+                        <FilesQuickFilterCard
+                            key={filter.id}
+                            id={filter.id}
+                            icon={filter.icon}
+                            title={filter.title}
+                            description={filter.description}
+                        />
+                    ))}
+                </RadioGroup>
+            </Box >
+        </Collapse >
+    )
+}
+
+export default FilesQuickFilters

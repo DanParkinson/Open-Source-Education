@@ -28,6 +28,7 @@ const neutral = {
 }
 
 const iconSize = {
+    small: 16,
     normal: 20,
     large: 28,
 }
@@ -65,7 +66,7 @@ const theme = createTheme({
         info: { main: '#2563eb' },
     },
     shape: {
-        borderRadius: 2,
+        borderRadius: 4,
         borderWidth: 2,
         highlightBarWidth: 4,
     },
@@ -96,6 +97,25 @@ const theme = createTheme({
                             style: { fontSize: iconSize.large },
                         },
                     ],
+                },
+            },
+        },
+
+        // Ready-made style bundles, used with sx={[(theme) => theme.mixins.scrollbar, ...]}
+        mixins: {
+            // Thin scrollbar, invisible until the area is hovered or has keyboard focus inside it
+            scrollbar: {
+                // Chrome, Edge, Firefox
+                scrollbarWidth: 'thin',
+                scrollbarColor: 'transparent transparent',
+                '&:hover, &:focus-within': {
+                    scrollbarColor: `${neutral[300]} transparent`,
+                },
+                // Safari (uses its own older rules)
+                '&::-webkit-scrollbar': { width: 8 },
+                '&::-webkit-scrollbar-thumb': { backgroundColor: 'transparent', borderRadius: 999 },
+                '&:hover::-webkit-scrollbar-thumb, &:focus-within::-webkit-scrollbar-thumb': {
+                    backgroundColor: neutral[300],
                 },
             },
         },

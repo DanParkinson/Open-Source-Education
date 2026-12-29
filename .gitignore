@@ -53,6 +53,7 @@ dist-ssr
 
 # Claude
 CLAUDE.md
+docs/claude/
 
 # Frontend test coverage report
 frontend/coverage/

@@ -102,3 +102,17 @@ So that I can quickly get to what I need.
 | US  | Component            | Status | Docs | Important files |
 |-----|----------------------|--------|------|-----------------|
 | 5.1 | React Router & pages | ✅ | [routing](docs/navigation/routing.md) | [main.jsx](frontend/src/main.jsx) · [App.jsx](frontend/src/App.jsx) · [pages/](frontend/src/pages/) |
+
+## Features
+
+### Files
+
+```
+As a teacher,
+I want to browse my files and folders and see details about a file,
+So that I can find and manage my teaching resources.
+```
+
+| Component            | Status | Docs | Important files |
+|----------------------|--------|------|-----------------|
+| Files page           | 🚧 | [files](docs/features/files.md) | [FilesPage.jsx](frontend/src/pages/FilesPage.jsx) · [features/files/](frontend/src/features/files/) |

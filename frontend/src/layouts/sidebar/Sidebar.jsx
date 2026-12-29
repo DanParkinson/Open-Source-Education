@@ -7,8 +7,6 @@ import SidebarItem from "./SidebarItem"
 import Box from "@mui/material/Box"
 import List from "@mui/material/List"
 import IconButton from "@mui/material/IconButton"
-import useMediaQuery from "@mui/material/useMediaQuery"
-import { useTheme } from "@mui/material/styles"
 
 // Import MUI icons
 import MenuIcon from "@mui/icons-material/Menu"
@@ -19,6 +17,9 @@ import PersonIcon from "@mui/icons-material/Person"
 import SettingsIcon from "@mui/icons-material/Settings"
 import FolderIcon from "@mui/icons-material/Folder"
 
+// hooks
+import useIsPhone from "../../hooks/useIsPhone"
+
 // Import constants
 import {
     SIDEBAR_WIDTH_OPEN,
@@ -26,11 +27,9 @@ import {
 } from "./SidebarConstants"
 
 function Sidebar() {
-    // Is the screen phone-sized?
-    const theme = useTheme()
-    const isPhone = useMediaQuery(theme.breakpoints.down("sm"), { noSsr: true })
 
     // State to manage whether the sidebar is open or closed
+    const isPhone = useIsPhone()
     const [open, setOpen] = useState(() => {
         if (isPhone) return false
         const saved = localStorage.getItem("sidebarOpen")

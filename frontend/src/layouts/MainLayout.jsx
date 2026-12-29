@@ -9,7 +9,8 @@ import { Outlet } from "react-router"
 
 function MainLayout() {
     return (
-        <Box sx={{ display: "flex", minHeight: "100vh" }}>
+        // Exactly the screen's height: the page itself never scrolls
+        <Box sx={{ display: "flex", height: "100vh" }}>
             <Sidebar />
             <Box
                 component="main"
@@ -17,6 +18,10 @@ function MainLayout() {
                     flexGrow: 1,
                     minWidth: 0,
                     ml: { xs: `${SIDEBAR_WIDTH_CLOSED}px`, sm: 0 },
+                    // Long pages scroll inside main; the sidebar stays put
+                    overflowY: "auto",
+                    // Let main shrink to the screen's height instead of growing with its content
+                    minHeight: 0,
                 }}
             >
                 <Outlet />
