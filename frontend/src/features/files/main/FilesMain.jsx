@@ -161,7 +161,7 @@ function FilesMain({
                 {/* The table: takes the rest of the width */}
                 <ScrollArea label="Files list">
                     <FilesTable
-                        rows={SAMPLE_FILE_ROWS.slice(0, 1)}
+                        rows={SAMPLE_FILE_ROWS}
                         selectedId={selectedFileId}
                         onSelect={onFileSelect}
                     />

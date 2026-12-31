@@ -5,6 +5,9 @@
  * Using it:
  *     - Import from here, not "@testing-library/react": import { render, screen } from ".../test-utils".
  *     - Components with links still need <MemoryRouter> around them.
+ * Helpers:
+ *     - render: draws a component inside the app's theme.
+ *
  */
 import { render } from "@testing-library/react"
 import { ThemeProvider } from "@mui/material/styles"
