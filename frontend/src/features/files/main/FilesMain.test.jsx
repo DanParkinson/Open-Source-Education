@@ -1,6 +1,6 @@
 // testing imports
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest"
-import { render, screen } from "../../../test-utils"
+import { render, screen, within } from "../../../test-utils"
 import userEvent from "@testing-library/user-event"
 
 // component imports
@@ -139,6 +139,13 @@ describe("FilesMain", () => {
 
         // check
         expect(onFiltersChange).toHaveBeenCalledWith(SECTION.id, [OPTION.value])
+    })
+
+    it("renders, accessibility: the files table is in its own named scroll area", () => {
+        renderMain()
+
+        const scrollArea = screen.getByRole("region", { name: "Files list" })
+        expect(within(scrollArea).getByRole("table", { name: "Files" })).toBeInTheDocument()
     })
 
     describe("on a phone", () => {

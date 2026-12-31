@@ -8,12 +8,15 @@ import Box from "@mui/material/Box"
 import FilesSearchbar from "./FilesSearchbar"
 import FilesQuickFilters from "./quickfilters/FilesQuickFilters"
 import FilesFilterPanel from "./filters/FilesFilterPanel"
+import FilesTable from "./table/FilesTable"
+import ScrollArea from "../../../components/common/ScrollArea"
 
 // hooks
 import useIsPhone from "../../../hooks/useIsPhone"
 
 // sample data (until Django sends the real filters)
 import { SAMPLE_FILTER_SECTIONS } from "../../../sampleData/FilterSections"
+import { SAMPLE_FILE_ROWS } from "../../../sampleData/FileRows"
 
 /**
  * The Files page's main area: quick filters and search on top, the white content box below.
@@ -21,16 +24,17 @@ import { SAMPLE_FILTER_SECTIONS } from "../../../sampleData/FilterSections"
  * Layout:
  *     - Filter area (quick filters + search): its border only shows while the quick filters do,
  *       and it joins the white box below (square corners where they meet).
- *     - White box: the filter panel's column on the left, the rest empty until the table.
+ *     - White box: the filter panel's column on the left, the files table fills the rest.
  *     - Filter column: 240px open (full width on phones), 48px collapsed (40px on phones).
- *     - Boxes use minHeight: 0 and overflow: "clip" so only the panel scrolls (MainLayout's rules).
+ *     - Boxes use minHeight: 0 and overflow: "clip" so only the panel and the table scroll (MainLayout's rules).
  *
  * State:
  *     - filtersOpen: whether the filter panel is open; starts collapsed on phones.
- *       Kept here because it's layout; what's ticked lives in FilesPage.
+ *       Kept here because it's layout; what's ticked and the active file live in FilesPage.
  *
  * Data:
  *     - Filter sections come from SAMPLE_FILTER_SECTIONS until Django sends real ones.
+ *     - Table rows come from SAMPLE_FILE_ROWS, also until then.
  *
  * Args:
  *     quickFiltersOpen: Whether the quick filters are showing.
@@ -40,6 +44,8 @@ import { SAMPLE_FILTER_SECTIONS } from "../../../sampleData/FilterSections"
  *     selectedFilters: Ticked filters, one list per section.
  *     onFiltersChange: Called with (sectionId, values) when a section's ticks change.
  *     onClearFilters: Unticks every filter.
+ *     selectedFileId: The active file's id, or null.
+ *     onFileSelect: Called with a file's id when its row is clicked.
  *
  * Returns:
  *     The main area.
@@ -52,6 +58,8 @@ function FilesMain({
     selectedFilters,
     onFiltersChange,
     onClearFilters,
+    selectedFileId,
+    onFileSelect,
 }) {
     // Is the filter panel open?,
     // Start collapsed on phones, where it would cover the content
@@ -103,7 +111,7 @@ function FilesMain({
                 <FilesSearchbar />
             </Box>
 
-            {/* Main content: filter panel on the left, the rest empty for now */}
+            {/* Main content: filter panel on the left, files table on the right */}
             <Box
                 sx={{
                     flexGrow: 1,
@@ -150,6 +158,14 @@ function FilesMain({
                         onClear={onClearFilters}
                     />
                 </Box>
+                {/* The table: takes the rest of the width */}
+                <ScrollArea label="Files list">
+                    <FilesTable
+                        rows={SAMPLE_FILE_ROWS}
+                        selectedId={selectedFileId}
+                        onSelect={onFileSelect}
+                    />
+                </ScrollArea>
             </Box>
         </Box>
     )

@@ -10,6 +10,7 @@ import { INFO_SIDEBAR_TABS } from "../components/common/infoSidebar/InfoSidebarT
 // sample data
 import { SAMPLE_FILTER_SECTIONS } from "../sampleData/FilterSections"
 import { VISIBLE_OPTIONS } from "../features/files/main/filters/FilesFilterConstants"
+import { SAMPLE_FILE_ROWS } from "../sampleData/FileRows"
 
 /**
  * FilesPage tests
@@ -35,6 +36,9 @@ import { VISIBLE_OPTIONS } from "../features/files/main/filters/FilesFilterConst
  * - page, bug: a ticked filter stays ticked after Show less and Show more
  * - page, bug: a ticked filter stays ticked after collapsing and expanding the panel
  * - page: Clear unticks every filter
+ * ----------------------
+ * files table
+ * - page: clicking a file makes it the active one
  */
 
 // A filter section long enough to need Show more, and its last (hidden at first) option
@@ -202,6 +206,20 @@ describe("FilesPage", () => {
 
         // check: focus isn't lost, it's on the button that hides them again
         expect(screen.getByRole("button", { name: "Hide" })).toHaveFocus()
+    })
+    it("page: clicking a file makes it the active one", async () => {
+        // set up
+        const user = userEvent.setup()
+        render(<FilesPage />)
+        const file = SAMPLE_FILE_ROWS[0]
+        const row = screen.getByRole("row", { name: new RegExp(file.name) })
+        expect(row).not.toHaveAttribute("aria-current")
+
+        // do something
+        await user.click(screen.getByText(file.name))
+
+        // check
+        expect(row).toHaveAttribute("aria-current", "true")
     })
 
     describe("on a phone", () => {

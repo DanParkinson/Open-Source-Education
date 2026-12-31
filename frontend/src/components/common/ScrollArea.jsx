@@ -11,7 +11,7 @@ import Box from "@mui/material/Box"
  *     - e.g. the filter panel's options: <ScrollArea label="Filter options">.
  *
  * Behaviour:
- *     - Thin scrollbar that shows on hover or keyboard focus (theme.mixins.scrollbar).
+ *     - Thin scrollbar, always visible when there's something to scroll (theme.mixins.scrollbar)..
  *
  * Accessibility:
  *     - A region named by `label`, so screen readers announce it.

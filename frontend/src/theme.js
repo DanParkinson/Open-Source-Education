@@ -114,6 +114,9 @@ const theme = createTheme({
                 },
                 // Scrollbar thumb (used by mixins.scrollbar)
                 scrollbar: neutral[300],
+                tableHeader: neutral[50],
+                // Folder icon in the Files table
+                folder: '#d97706',
                 grey: neutral,
                 green,
                 success: { main: '#16a34a' },
@@ -161,6 +164,9 @@ const theme = createTheme({
                     active: green[500],
                 },
                 scrollbar: neutral[600],
+                tableHeader: neutral[400],
+                // Folder icon in the Files table
+                folder: '#d97706',
                 grey: neutral,
                 green,
                 success: { main: '#16a34a' },
@@ -187,6 +193,22 @@ const theme = createTheme({
     },
 
     iconSize,
+
+    // Ready-made style bundles, used with sx={[(theme) => theme.mixins.scrollbar, ...]}
+    mixins: {
+        // Thin scrollbar, always visible when there's something to scroll
+        scrollbar: {
+            // Chrome, Edge, Firefox
+            scrollbarWidth: 'thin',
+            scrollbarColor: 'var(--mui-palette-scrollbar) transparent',
+            // Safari (uses its own older rules)
+            '&::-webkit-scrollbar': { width: 8 },
+            '&::-webkit-scrollbar-thumb': {
+                backgroundColor: 'var(--mui-palette-scrollbar)',
+                borderRadius: 999,
+            },
+        },
+    },
     components: {
         // People who ask for less motion (an OS setting): transitions and animations finish instantly
         MuiCssBaseline: {
@@ -199,6 +221,33 @@ const theme = createTheme({
                         scrollBehavior: 'auto !important',
                     },
                 },
+            },
+        },
+        // Tables: MUI's own line is 1px, match the app's lines
+        MuiTableCell: {
+            styleOverrides: {
+                root: ({ theme }) => ({
+                    borderBottom: `${theme.shape.borderWidth}px solid ${theme.vars.palette.divider}`,
+                }),
+            },
+        },
+        // Active row: same fill as a ticked filter
+        MuiTableRow: {
+            styleOverrides: {
+                root: ({ theme }) => ({
+                    // Keyboard focus: green outline and faint fill, like buttons.
+                    // Drawn inside the row, so the table's edges don't cut it off
+                    '&:focus-visible': {
+                        outline: `${theme.shape.borderWidth}px solid ${theme.vars.palette.primary.main}`,
+                        outlineOffset: -theme.shape.borderWidth,
+                        backgroundColor: theme.vars.palette.action.hover,
+                    },
+                    '&.Mui-selected, &.Mui-selected:hover': {
+                        backgroundColor: theme.vars.palette.action.selected,
+                        // Tags use the same green as the row, so they'd disappear
+                        '& .MuiChip-root': { backgroundColor: theme.vars.palette.background.paper },
+                    },
+                }),
             },
         },
         // Icons
@@ -238,24 +287,6 @@ const theme = createTheme({
         MuiCheckbox: { defaultProps: { disableFocusRipple: true } },
         MuiRadio: { defaultProps: { disableFocusRipple: true } },
 
-        // Ready-made style bundles, used with sx={[(theme) => theme.mixins.scrollbar, ...]}
-        mixins: {
-            // Thin scrollbar, invisible until the area is hovered or has keyboard focus inside it
-            scrollbar: {
-                // Chrome, Edge, Firefox
-                scrollbarWidth: 'thin',
-                scrollbarColor: 'transparent transparent',
-                '&:hover, &:focus-within': {
-                    scrollbarColor: 'var(--mui-palette-scrollbar) transparent',
-                },
-                // Safari (uses its own older rules)
-                '&::-webkit-scrollbar': { width: 8 },
-                '&::-webkit-scrollbar-thumb': { backgroundColor: 'transparent', borderRadius: 999 },
-                '&:hover::-webkit-scrollbar-thumb, &:focus-within::-webkit-scrollbar-thumb': {
-                    backgroundColor: 'var(--mui-palette-scrollbar)',
-                },
-            },
-        },
 
         // Text
         MuiTypography: {

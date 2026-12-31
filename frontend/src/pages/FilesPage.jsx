@@ -18,18 +18,19 @@ import FilesMain from "../features/files/main/FilesMain"
 import useIsPhone from "../hooks/useIsPhone"
 
 /**
- * The Files page: toolbar, quick filters, search and filter panel, with the info sidebar on the right.
+ * The Files page: toolbar, quick filters, search, filter panel and files table, with the info sidebar on the right.
  *
  * Content:
  *     - Not actual files: it lists collection objects (e.g. Maths - Standard form),
  *       curriculums, schemes of work and other objects that hold the files.
- *     - The file table isn't built yet.
+ *     - The table shows sample rows until Django sends real ones; the filters don't change it yet.
  *
- * State (kept here because several parts share it, and later the table will use it):
+ * State (kept here because several parts share it):
  *     - view: the chosen view ("all", "projects", "trash"; see FilesViews.jsx).
  *     - quickFiltersOpen: whether the quick filters show; starts hidden on phones.
  *     - quickFilter: the chosen quick filter's id, or null for none.
  *     - selectedFilters: ticked filters, one list per section, e.g. { examBoard: ["aqa"] }.
+ *     - selectedFileId: the active file's id, or null for none. Later the info sidebar uses it too.
  *     - Layout-only state (the filter panel's open/closed) stays in FilesMain.
  *
  * Layout:
@@ -49,6 +50,8 @@ function FilesPage() {
     const [quickFilter, setQuickFilter] = useState(null)
     // Ticked filters, one list per section: { examBoard: ["aqa"], phase: ["secondary"] }
     const [selectedFilters, setSelectedFilters] = useState({})
+    // The active file's id (null = none). Used by the table and later the info sidebar
+    const [selectedFileId, setSelectedFileId] = useState(null)
 
     // One section changed: keep every other section's ticks, swap in this section's new list
     function handleFiltersChange(sectionId, values) {
@@ -88,6 +91,8 @@ function FilesPage() {
                         selectedFilters={selectedFilters}
                         onFiltersChange={handleFiltersChange}
                         onClearFilters={() => setSelectedFilters({})}
+                        selectedFileId={selectedFileId}
+                        onFileSelect={setSelectedFileId}
                     />
                 </Box>
 
