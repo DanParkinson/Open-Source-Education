@@ -9,6 +9,7 @@ import FilterListIcon from "@mui/icons-material/FilterList"
 import KeyboardDoubleArrowLeftIcon from "@mui/icons-material/KeyboardDoubleArrowLeft"
 import KeyboardDoubleArrowRightIcon from "@mui/icons-material/KeyboardDoubleArrowRight"
 
+
 // Hidden from sight, still read out by screen readers
 const VISUALLY_HIDDEN = {
     position: "absolute",
@@ -62,7 +63,7 @@ function FilesFilterHeader({
                 display: "flex",
                 alignItems: "center",
                 gap: 1,
-                py: 1,
+                height: "48px",
                 // Closed: no side padding, button in the middle of the strip
                 px: open ? 1 : 0,
                 justifyContent: open ? "flex-start" : "center",
