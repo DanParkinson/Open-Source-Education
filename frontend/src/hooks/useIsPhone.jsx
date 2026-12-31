@@ -11,7 +11,7 @@
  *     - Updates when the window is resized past 600px.
  *
  * Testing:
- *     - Stub matchMedia to return matches: true in a describe("on a phone") (see Sidebar.test.jsx).
+ *     - Call pretendPhone() (test-utils.jsx) at the top of a describe("on a phone").
  *
  * Returns:
  *     true on phones, false on wider screens.
