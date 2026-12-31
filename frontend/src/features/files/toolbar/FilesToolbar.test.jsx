@@ -1,6 +1,6 @@
 // testing imports
-import { describe, it, expect, beforeEach, afterEach, vi } from "vitest"
-import { render, screen, within } from "../../../test-utils"
+import { describe, it, expect, vi } from "vitest"
+import { pretendPhone, render, screen, within } from "../../../test-utils"
 import userEvent from "@testing-library/user-event"
 
 // component imports
@@ -137,22 +137,7 @@ describe("FilesToolbar", () => {
     })
 
     describe("on a phone", () => {
-        // Pretend every media query matches, so useIsPhone says "phone"
-        beforeEach(() => {
-            vi.stubGlobal("matchMedia", (query) => ({
-                matches: true,
-                media: query,
-                addEventListener: () => { },
-                removeEventListener: () => { },
-                addListener: () => { },
-                removeListener: () => { },
-            }))
-        })
-
-        // Put the real matchMedia back
-        afterEach(() => {
-            vi.unstubAllGlobals()
-        })
+        pretendPhone()
 
         it("phone: New and Quick filters are icon buttons with names", () => {
             renderToolbar({ quickFiltersOpen: false })
