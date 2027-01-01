@@ -11,6 +11,9 @@ import Chip from "@mui/material/Chip"
 // mui icons
 import FolderIcon from "@mui/icons-material/Folder"
 
+// hooks
+import useIsPhone from "../../../../hooks/useIsPhone"
+
 
 // The table's columns, in order
 const COLUMNS = ["File Name", "Tags", "Updated"]
@@ -41,6 +44,7 @@ const HEADER_CELL_SX = {
  *     - File Name: folder icon, name, and the path (folders and name) underneath.
  *     - Tags: one chip each; they wrap when they don't fit.
  *     - Updated: the date only, in the reader's time zone.
+ *     - Phones: only File Name shows.
  *
  * Behaviour:
  *     - Clicking anywhere on a row makes it the active one (the id is kept in FilesPage).
@@ -61,6 +65,9 @@ const HEADER_CELL_SX = {
  *     The table.
  */
 function FilesTable({ rows, selectedId, onSelect }) {
+    // Phones: only the first column (File Name) fits
+    const isPhone = useIsPhone()
+    const columns = isPhone ? COLUMNS.slice(0, 1) : COLUMNS
 
     // Enter or Space selects the row, like clicking it
     function handleKeyDown(event, id) {
@@ -75,7 +82,7 @@ function FilesTable({ rows, selectedId, onSelect }) {
         <Table aria-label="Files" size="small" stickyHeader sx={{ tableLayout: "fixed" }}>
             <TableHead>
                 <TableRow>
-                    {COLUMNS.map((column) => (
+                    {columns.map((column) => (
                         <TableCell key={column} sx={HEADER_CELL_SX}>{column}</TableCell>
                     ))}
                 </TableRow>
@@ -112,14 +119,18 @@ function FilesTable({ rows, selectedId, onSelect }) {
                                 </Box>
                             </Box>
                         </TableCell>
-                        <TableCell>
-                            <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.5 }}>
-                                {row.tags.map((tag) => (
-                                    <Chip key={tag} label={tag} size="small" />
-                                ))}
-                            </Box>
-                        </TableCell>
-                        <TableCell>{DATE_FORMAT.format(new Date(row.updated))}</TableCell>
+                        {!isPhone && (
+                            <>
+                                <TableCell>
+                                    <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.5 }}>
+                                        {row.tags.map((tag) => (
+                                            <Chip key={tag} label={tag} size="small" />
+                                        ))}
+                                    </Box>
+                                </TableCell>
+                                <TableCell>{DATE_FORMAT.format(new Date(row.updated))}</TableCell>
+                            </>
+                        )}
                     </TableRow>
                 ))}
             </TableBody>

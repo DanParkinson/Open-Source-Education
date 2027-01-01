@@ -1,6 +1,6 @@
 // testing imports
 import { describe, it, expect, vi } from "vitest"
-import { render, screen, within } from "../../../../test-utils"
+import { render, screen, within, pretendPhone } from "../../../../test-utils"
 import userEvent from "@testing-library/user-event"
 
 // component imports
@@ -19,6 +19,9 @@ import { SAMPLE_FILE_ROWS } from "../../../../sampleData/FileRows"
  * - tags: each file's row shows its own tags
  * - updated: shown as a short date
  * - keyboard: Tab reaches a file, Enter and Space select it
+ * ----
+ * On a phone
+ * - phone: shows only the File Name column
  */
 
 describe("FilesTable", () => {
@@ -76,6 +79,19 @@ describe("FilesTable", () => {
         // check: called once for each key
         expect(onSelect).toHaveBeenCalledTimes(2)
         expect(onSelect).toHaveBeenLastCalledWith(SAMPLE_FILE_ROWS[0].id)
+    })
+
+    describe("on a phone", () => {
+        pretendPhone()
+
+        it("phone: shows only the File Name column", () => {
+            render(<FilesTable rows={SAMPLE_FILE_ROWS} />)
+
+            const headers = screen.getAllByRole("columnheader").map((header) => header.textContent)
+            expect(headers).toEqual(["File Name"])
+            // File names are row headers, so any "cell" would be Tags or Updated
+            expect(screen.queryAllByRole("cell")).toHaveLength(0)
+        })
     })
 
 })
