@@ -11,7 +11,12 @@
  *     - name, path: shown together in the File Name column.
  *         - path: the folders the file sits in, outermost first. Leaves out the file's own name.
  *     - tags: a list of words; can be empty.
+ *     - subject, phase: one value each.
+ *     - examBoard: a list, as a file can suit several; empty when it doesn't apply.
  *     - updated: when it last changed, as a date-time string (shown as a date).
+ *
+ * Filters:
+ *     - subject, phase, examBoard and tags match the section ids and option values in FilterSections.
  */
 export const SAMPLE_FILE_ROWS = [
     {
@@ -20,6 +25,9 @@ export const SAMPLE_FILE_ROWS = [
         name: "Standard form",
         path: ["Mathematics", "Secondary"],
         tags: ["Number", "Higher"],
+        subject: "mathematics",
+        phase: "secondary",
+        examBoard: ["aqa", "edexcel", "ocr"],
         updated: "2026-12-20T14:30:00Z",
     },
     {
@@ -28,6 +36,9 @@ export const SAMPLE_FILE_ROWS = [
         name: "Fractions",
         path: ["Mathematics", "Primary"],
         tags: ["Number"],
+        subject: "mathematics",
+        phase: "primary",
+        examBoard: [],
         updated: "2026-12-18T09:15:00Z",
     },
     {
@@ -36,6 +47,9 @@ export const SAMPLE_FILE_ROWS = [
         name: "Cells",
         path: ["Science", "Secondary"],
         tags: ["Biology", "Practical"],
+        subject: "science",
+        phase: "secondary",
+        examBoard: ["aqa", "ocr"],
         updated: "2026-12-12T16:00:00Z",
     },
     {
@@ -45,6 +59,9 @@ export const SAMPLE_FILE_ROWS = [
         path: ["English", "Secondary"],
         // No tags: checks the empty case
         tags: [],
+        subject: "english",
+        phase: "secondary",
+        examBoard: [],
         updated: "2026-11-30T11:45:00Z",
     },
     {
@@ -53,6 +70,9 @@ export const SAMPLE_FILE_ROWS = [
         name: "The Romans",
         path: ["History", "Primary"],
         tags: ["Ancient history"],
+        subject: "history",
+        phase: "primary",
+        examBoard: [],
         updated: "2026-11-02T13:20:00Z",
     },
 ]

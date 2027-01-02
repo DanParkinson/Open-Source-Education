@@ -17,6 +17,7 @@ import useIsPhone from "../../../hooks/useIsPhone"
 
 // functions
 import searchFiles from "./search/searchFiles"
+import filterFiles from "./filters/filterFiles"
 
 // sample data (until Django sends the real filters)
 import { SAMPLE_FILTER_SECTIONS } from "../../../sampleData/FilterSections"
@@ -38,9 +39,8 @@ import { SAMPLE_FILE_ROWS } from "../../../sampleData/FileRows"
  *
  * Data:
  *     - Filter sections come from SAMPLE_FILTER_SECTIONS until Django sends real ones.
- *     - Table rows come from SAMPLE_FILE_ROWS, also until then; the search narrows them.
- *       None left: "No matches".
- *
+ *     - Table rows come from SAMPLE_FILE_ROWS, also until then; the search and filters narrow them.
+ *     - None left: "No matches".
  * Args:
  *     quickFiltersOpen: Whether the quick filters are showing.
  *     onHideQuickFilters: Hides the quick filters.
@@ -74,8 +74,9 @@ function FilesMain({
     // Start collapsed on phones, where it would cover the content
     const isPhone = useIsPhone()
     const [filtersOpen, setFiltersOpen] = useState(!isPhone)
-    // Only the files that match the search
-    const files = searchFiles(SAMPLE_FILE_ROWS, searchText)
+    // Only the files that match both the search and the ticked filters
+    const foundFiles = searchFiles(SAMPLE_FILE_ROWS, searchText)
+    const files = filterFiles(foundFiles, selectedFilters)
 
     return (
         // Layout: filter area on top, main content below
