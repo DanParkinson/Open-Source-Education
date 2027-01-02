@@ -46,7 +46,7 @@ function renderMain(props) {
     const onQuickFilterChange = vi.fn()
     const onFiltersChange = vi.fn()
 
-    render(
+    const { unmount } = render(
         <FilesMain
             quickFiltersOpen={true}
             onHideQuickFilters={onHideQuickFilters}
@@ -61,7 +61,7 @@ function renderMain(props) {
         />
     )
 
-    return { onHideQuickFilters, onQuickFilterChange, onFiltersChange }
+    return { onHideQuickFilters, onQuickFilterChange, onFiltersChange, unmount }
 }
 
 describe("FilesMain", () => {
