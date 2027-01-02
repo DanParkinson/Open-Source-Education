@@ -23,7 +23,7 @@ import useIsPhone from "../hooks/useIsPhone"
  * Content:
  *     - Not actual files: it lists collection objects (e.g. Maths - Standard form),
  *       curriculums, schemes of work and other objects that hold the files.
- *     - The table shows sample rows until Django sends real ones; the search narrows it, the filters don't yet.
+ *     - The table shows sample rows until Django sends real ones; the search and filter panel narrow it.
  *
  * State (kept here because several parts share it):
  *     - view: the chosen view ("all", "projects", "trash"; see FilesViews.jsx).

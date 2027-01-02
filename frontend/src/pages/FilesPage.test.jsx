@@ -36,9 +36,11 @@ import { SAMPLE_FILE_ROWS } from "../sampleData/FileRows"
  * - page, bug: a ticked filter stays ticked after Show less and Show more
  * - page, bug: a ticked filter stays ticked after collapsing and expanding the panel
  * - page: Clear unticks every filter
+ * - page: ticking a filter shows only the matching files, and Clear brings them all back
  * ----------------------
  * search
  * - page: searching shows only the matching files, and clearing it brings them all back
+ * - page: a file has to match both the search and the filters
  * ----------------------
  * files table
  * - page: clicking a file makes it the active one
@@ -47,6 +49,10 @@ import { SAMPLE_FILE_ROWS } from "../sampleData/FileRows"
 // A filter section long enough to need Show more, and its last (hidden at first) option
 const LONG_SECTION = SAMPLE_FILTER_SECTIONS.find((section) => section.options.length > VISIBLE_OPTIONS)
 const LAST_OPTION = LONG_SECTION.options.at(-1)
+// The "Primary" tick box
+const PRIMARY = SAMPLE_FILTER_SECTIONS
+    .find((section) => section.id === "phase")
+    .options.find((option) => option.value === "primary")
 
 describe("FilesPage", () => {
     it("renders: shows the Files page header", () => {
@@ -155,15 +161,17 @@ describe("FilesPage", () => {
         // set up: show the hidden option and tick it
         const user = userEvent.setup()
         render(<FilesPage />)
-        await user.click(screen.getByRole("button", { name: "Show more" }))
-        await user.click(screen.getByRole("checkbox", { name: LAST_OPTION.label }))
+        // Look only in this section: other long sections have a Show more button too
+        const section = within(screen.getByRole("group", { name: LONG_SECTION.label }))
+        await user.click(section.getByRole("button", { name: "Show more" }))
+        await user.click(section.getByRole("checkbox", { name: LAST_OPTION.label }))
 
         // do something: hide it, then show it again
-        await user.click(screen.getByRole("button", { name: "Show less" }))
-        await user.click(screen.getByRole("button", { name: "Show more" }))
+        await user.click(section.getByRole("button", { name: "Show less" }))
+        await user.click(section.getByRole("button", { name: "Show more" }))
 
         // check
-        expect(screen.getByRole("checkbox", { name: LAST_OPTION.label })).toBeChecked()
+        expect(section.getByRole("checkbox", { name: LAST_OPTION.label })).toBeChecked()
     })
 
     it("page, bug: a ticked filter stays ticked after collapsing and expanding the panel", async () => {
@@ -242,6 +250,40 @@ describe("FilesPage", () => {
         // clear it: the other file is back
         await user.clear(searchBox)
         expect(screen.getByText(otherFile.name)).toBeInTheDocument()
+    })
+
+    it("page: ticking a filter shows only the matching files, and Clear brings them all back", async () => {
+        // set up
+        const user = userEvent.setup()
+        render(<FilesPage />)
+        const primaryFile = SAMPLE_FILE_ROWS.find((file) => file.phase === "primary")
+        const secondaryFile = SAMPLE_FILE_ROWS.find((file) => file.phase === "secondary")
+
+        // do something
+        await user.click(screen.getByRole("checkbox", { name: PRIMARY.label }))
+
+        // check
+        expect(screen.getByText(primaryFile.name)).toBeInTheDocument()
+        expect(screen.queryByText(secondaryFile.name)).not.toBeInTheDocument()
+
+        // clear it: the other file is back
+        await user.click(screen.getByRole("button", { name: "Clear" }))
+        expect(screen.getByText(secondaryFile.name)).toBeInTheDocument()
+    })
+
+    it("page: a file has to match both the search and the filters", async () => {
+        // set up
+        const user = userEvent.setup()
+        render(<FilesPage />)
+
+        // do something: search for maths, and tick Primary
+        await user.type(screen.getByRole("searchbox", { name: "Search files" }), "Mathematics")
+        await user.click(screen.getByRole("checkbox", { name: PRIMARY.label }))
+
+        // check: Fractions fits both, the others fit only one
+        expect(screen.getByText("Fractions")).toBeInTheDocument()
+        expect(screen.queryByText("Standard form")).not.toBeInTheDocument()
+        expect(screen.queryByText("The Romans")).not.toBeInTheDocument()
     })
 
     describe("on a phone", () => {

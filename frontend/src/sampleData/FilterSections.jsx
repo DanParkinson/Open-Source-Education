@@ -6,23 +6,21 @@
  *     - Tests: they read labels and options from here, not typed-out words.
  *
  * Each section:
- *     - id: the key in selectedFilters (FilesPage).
+ *     - id: the key in selectedFilters (FilesPage), and the field it checks on each file (FileRows).
  *     - label: the section's heading.
  *     - type: "checkbox" (the only type so far).
  *     - options: [{ value, label }]; value is what's stored when ticked.
  */
 export const SAMPLE_FILTER_SECTIONS = [
     {
-        id: "examBoard",
-        label: "Exam board",
+        id: "subject",
+        label: "Subject",
         type: "checkbox",
         options: [
-            { value: "aqa", label: "AQA" },
-            { value: "edexcel", label: "Edexcel" },
-            { value: "ocr", label: "OCR" },
-            { value: "wjec", label: "WJEC" },
-            { value: "ccea", label: "CCEA" },
-            { value: "cie", label: "Cambridge (CIE)" },
+            { value: "mathematics", label: "Mathematics" },
+            { value: "english", label: "English" },
+            { value: "science", label: "Science" },
+            { value: "history", label: "History" },
         ],
     },
     {
@@ -35,12 +33,28 @@ export const SAMPLE_FILTER_SECTIONS = [
         ],
     },
     {
-        id: "status",
-        label: "Status",
+        id: "tags",
+        label: "Tags",
         type: "checkbox",
         options: [
-            { value: "complete", label: "Complete" },
-            { value: "needsWork", label: "Needs work" },
+            { value: "Number", label: "Number" },
+            { value: "Higher", label: "Higher" },
+            { value: "Biology", label: "Biology" },
+            { value: "Practical", label: "Practical" },
+            { value: "Ancient history", label: "Ancient history" },
+        ],
+    },
+    {
+        id: "examBoard",
+        label: "Exam board",
+        type: "checkbox",
+        options: [
+            { value: "aqa", label: "AQA" },
+            { value: "edexcel", label: "Edexcel" },
+            { value: "ocr", label: "OCR" },
+            { value: "wjec", label: "WJEC" },
+            { value: "ccea", label: "CCEA" },
+            { value: "cie", label: "Cambridge (CIE)" },
         ],
     },
 ]
