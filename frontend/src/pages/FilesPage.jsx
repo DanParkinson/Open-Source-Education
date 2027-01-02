@@ -6,6 +6,7 @@ import { useState } from "react"
 import PageHeader from "../components/common/PageHeader"
 import InfoSidebar from "../components/common/infoSidebar/InfoSidebar"
 import FilesToolbar from "../features/files/toolbar/FilesToolbar"
+import FilesInfoTab from "../features/files/sidebar/FilesInfoTab"
 
 // mui components
 import Box from "@mui/material/Box"
@@ -16,6 +17,9 @@ import FilesMain from "../features/files/main/FilesMain"
 
 // hooks
 import useIsPhone from "../hooks/useIsPhone"
+
+// sample data (until Django sends the real files)
+import { SAMPLE_FILE_ROWS } from "../sampleData/FileRows"
 
 /**
  * The Files page: toolbar, quick filters, search, filter panel and files table, with the info sidebar on the right.
@@ -30,9 +34,11 @@ import useIsPhone from "../hooks/useIsPhone"
  *     - quickFiltersOpen: whether the quick filters show; starts hidden on phones.
  *     - quickFilter: the chosen quick filter's id, or null for none.
  *     - selectedFilters: ticked filters, one list per section, e.g. { examBoard: ["aqa"] }.
- *     - selectedFileId: the active file's id, or null for none. Later the info sidebar uses it too.
+ *     - selectedFileId: the active file's id, or null for none. The table and the info sidebar use it.
  *     - searchText: what's typed in the search box.
  *     - Layout-only state (the filter panel's open/closed) stays in FilesMain.
+ *     - infoTab: the info sidebar's open tab, or null when it's closed.
+ *       Clicking a file opens "info", except on phones.
  *
  * Layout:
  *     - Fits the screen (height: "100%"); the filter panel scrolls, not the page.
@@ -53,13 +59,26 @@ function FilesPage() {
     const [selectedFilters, setSelectedFilters] = useState({})
     // What's typed in the search box
     const [searchText, setSearchText] = useState("")
-    // The active file's id (null = none). Used by the table and later the info sidebar
+    // The active file's id (null = none). Used by the table and the info sidebar
     const [selectedFileId, setSelectedFileId] = useState(null)
+    // The info sidebar's open tab (null = closed)
+    const [infoTab, setInfoTab] = useState(null)
+    // The active file itself, found by its id (undefined = none)
+    const selectedFile = SAMPLE_FILE_ROWS.find((file) => file.id === selectedFileId)
 
 
     // One section changed: keep every other section's ticks, swap in this section's new list
     function handleFiltersChange(sectionId, values) {
         setSelectedFilters({ ...selectedFilters, [sectionId]: values })
+    }
+
+    // Clicking a file makes it the active one, and shows its details
+    function handleFileSelect(id) {
+        setSelectedFileId(id)
+        // Not on phones: the sidebar would cover the table
+        if (!isPhone) {
+            setInfoTab("info")
+        }
     }
 
     return (
@@ -98,11 +117,18 @@ function FilesPage() {
                         selectedFileId={selectedFileId}
                         searchText={searchText}
                         onSearchChange={setSearchText}
-                        onFileSelect={setSelectedFileId}
+                        onFileSelect={handleFileSelect}
                     />
                 </Box>
 
-                <InfoSidebar type="file" />
+                <InfoSidebar
+                    type="file"
+                    activeTab={infoTab}
+                    onTabChange={setInfoTab}
+                    fileName={selectedFile?.name}
+                >
+                    <FilesInfoTab file={selectedFile} />
+                </InfoSidebar>
             </Box>
         </Box>
     )

@@ -1,5 +1,5 @@
 // testing imports
-import { describe, it, expect } from "vitest"
+import { describe, it, expect, vi } from "vitest"
 import { render, screen } from "../../../test-utils"
 import userEvent from "@testing-library/user-event"
 
@@ -13,22 +13,34 @@ import { INFO_SIDEBAR_TABS } from "./InfoSidebarTabs"
  * Basics
  * - renders: shows a tab button for each tab of its type
  * - accessibility: the sidebar is a complementary area named "Details"
+ * - renders: shows the file's name at the top of the panel
+ * - renders, accessibility: the tab's content is in its own named scroll area
  * ----
  * Tabs
- * - states: starts closed, with no tab pressed
- * - actions, accessibility: clicking a tab opens it, with its name as the panel heading
- * - actions: clicking another tab switches to it
- * - actions: clicking the open tab again closes the sidebar
- * - actions: Close panel closes the sidebar
- * - states: the panel is switched off (inert) while closed
+ * - states: with no tab open, none is pressed
+ * - states, accessibility: the open tab is pressed, and its name is the panel heading
+ * - actions: clicking a closed tab sends its id to onTabChange
+ * - actions: clicking the open tab sends null
+ * - actions: Close panel sends null
+ * - states: the panel is switched off (inert) only while closed
  */
 
-// Two of the file tabs, read from the presets
-const [FIRST_TAB, SECOND_TAB] = INFO_SIDEBAR_TABS.file
+// The file type's only tab so far
+const [INFO_TAB] = INFO_SIDEBAR_TABS.file
+
+// Starts closed; open a tab with renderSidebar({ activeTab: INFO_TAB.id })
+function renderSidebar(props) {
+    const onTabChange = vi.fn()
+    const { unmount } = render(
+        <InfoSidebar type="file" activeTab={null} onTabChange={onTabChange} {...props} />
+    )
+
+    return { onTabChange, unmount }
+}
 
 describe("InfoSidebar", () => {
     it("renders: shows a tab button for each tab of its type", () => {
-        render(<InfoSidebar type="file" />)
+        renderSidebar()
 
         for (const tab of INFO_SIDEBAR_TABS.file) {
             expect(screen.getByRole("button", { name: tab.label })).toBeInTheDocument()
@@ -36,83 +48,72 @@ describe("InfoSidebar", () => {
     })
 
     it("accessibility: the sidebar is a complementary area named \"Details\"", () => {
-        render(<InfoSidebar type="file" />)
+        renderSidebar()
 
         expect(screen.getByRole("complementary", { name: "Details" })).toBeInTheDocument()
     })
 
-    it("states: starts closed, with no tab pressed", () => {
-        render(<InfoSidebar type="file" />)
+    it("renders: shows the file's name at the top of the panel", () => {
+        renderSidebar({ activeTab: INFO_TAB.id, fileName: "Cells" })
+
+        expect(screen.getByText("Cells")).toBeInTheDocument()
+    })
+
+    it("renders, accessibility: the tab's content is in its own named scroll area", () => {
+        renderSidebar({ activeTab: INFO_TAB.id, children: "Some details" })
+
+        expect(screen.getByRole("region", { name: "Sidebar content" })).toHaveTextContent("Some details")
+    })
+
+    it("states: with no tab open, none is pressed", () => {
+        renderSidebar()
 
         expect(screen.queryByRole("button", { pressed: true })).not.toBeInTheDocument()
     })
 
-    it("actions, accessibility: clicking a tab opens it, with its name as the panel heading", async () => {
-        // set up
-        const user = userEvent.setup()
-        render(<InfoSidebar type="file" />)
+    it("states, accessibility: the open tab is pressed, and its name is the panel heading", () => {
+        renderSidebar({ activeTab: INFO_TAB.id })
 
-        // do something
-        await user.click(screen.getByRole("button", { name: SECOND_TAB.label }))
-
-        // check
-        expect(screen.getByRole("button", { name: SECOND_TAB.label })).toHaveAttribute("aria-pressed", "true")
-        expect(screen.getByRole("heading", { level: 2, name: SECOND_TAB.label })).toBeInTheDocument()
+        expect(screen.getByRole("button", { name: INFO_TAB.label })).toHaveAttribute("aria-pressed", "true")
+        expect(screen.getByRole("heading", { level: 2, name: INFO_TAB.label })).toBeInTheDocument()
     })
 
-    it("actions: clicking another tab switches to it", async () => {
-        // set up
+    it("actions: clicking a closed tab sends its id to onTabChange", async () => {
         const user = userEvent.setup()
-        render(<InfoSidebar type="file" />)
+        const { onTabChange } = renderSidebar()
 
-        // do something
-        await user.click(screen.getByRole("button", { name: FIRST_TAB.label }))
-        await user.click(screen.getByRole("button", { name: SECOND_TAB.label }))
+        await user.click(screen.getByRole("button", { name: INFO_TAB.label }))
 
-        // check
-        expect(screen.getByRole("button", { name: SECOND_TAB.label })).toHaveAttribute("aria-pressed", "true")
-        expect(screen.getByRole("button", { name: FIRST_TAB.label })).toHaveAttribute("aria-pressed", "false")
+        expect(onTabChange).toHaveBeenCalledWith(INFO_TAB.id)
     })
 
-    it("actions: clicking the open tab again closes the sidebar", async () => {
-        // set up
+    it("actions: clicking the open tab sends null", async () => {
         const user = userEvent.setup()
-        render(<InfoSidebar type="file" />)
+        const { onTabChange } = renderSidebar({ activeTab: INFO_TAB.id })
 
-        // do something
-        await user.click(screen.getByRole("button", { name: FIRST_TAB.label }))
-        await user.click(screen.getByRole("button", { name: FIRST_TAB.label }))
+        await user.click(screen.getByRole("button", { name: INFO_TAB.label }))
 
-        // check
-        expect(screen.queryByRole("button", { pressed: true })).not.toBeInTheDocument()
+        expect(onTabChange).toHaveBeenCalledWith(null)
     })
 
-    it("actions: Close panel closes the sidebar", async () => {
-        // set up
+    it("actions: Close panel sends null", async () => {
         const user = userEvent.setup()
-        render(<InfoSidebar type="file" />)
+        const { onTabChange } = renderSidebar({ activeTab: INFO_TAB.id })
 
-        // do something
-        await user.click(screen.getByRole("button", { name: FIRST_TAB.label }))
         await user.click(screen.getByRole("button", { name: "Close panel" }))
 
-        // check
-        expect(screen.queryByRole("button", { pressed: true })).not.toBeInTheDocument()
+        expect(onTabChange).toHaveBeenCalledWith(null)
     })
 
-    it("states: the panel is switched off (inert) while closed", async () => {
-        // set up
-        const user = userEvent.setup()
-        render(<InfoSidebar type="file" />)
-        const closeButton = screen.getByRole("button", { name: "Close panel", hidden: true })
+    it("states: the panel is switched off (inert) only while closed", () => {
+        // closed
+        const { unmount } = renderSidebar()
+        const closedButton = screen.getByRole("button", { name: "Close panel", hidden: true })
+        expect(closedButton.closest("[inert]")).not.toBeNull()
+        unmount()
 
-        // check: switched off while closed
-        expect(closeButton.closest("[inert]")).not.toBeNull()
-
-        // do something
-        await user.click(screen.getByRole("button", { name: FIRST_TAB.label }))
-
-        // check: switched on once a tab is open
-        expect(closeButton.closest("[inert]")).toBeNull()
+        // open
+        renderSidebar({ activeTab: INFO_TAB.id })
+        expect(screen.getByRole("button", { name: "Close panel" }).closest("[inert]")).toBeNull()
     })
 })

@@ -44,6 +44,12 @@ import { SAMPLE_FILE_ROWS } from "../sampleData/FileRows"
  * ----------------------
  * files table
  * - page: clicking a file makes it the active one
+ * ----------------------
+ * info sidebar
+ * - page: clicking a file opens the sidebar on Info
+ * - phone, page: clicking a file leaves the sidebar closed
+ * - page: the sidebar shows the clicked file's name, and changes with the next click
+ * - page: the sidebar keeps its file when a search hides the row
  */
 
 // A filter section long enough to need Show more, and its last (hidden at first) option
@@ -286,6 +292,50 @@ describe("FilesPage", () => {
         expect(screen.queryByText("The Romans")).not.toBeInTheDocument()
     })
 
+    it("page: clicking a file opens the sidebar on Info", async () => {
+        // set up
+        const user = userEvent.setup()
+        render(<FilesPage />)
+
+        // do something
+        await user.click(screen.getByText(SAMPLE_FILE_ROWS[0].name))
+
+        // check
+        expect(screen.getByRole("button", { name: "Info" })).toHaveAttribute("aria-pressed", "true")
+    })
+
+    it("page: the sidebar shows the clicked file's name, and changes with the next click", async () => {
+        // set up
+        const user = userEvent.setup()
+        render(<FilesPage />)
+        const [file, otherFile] = SAMPLE_FILE_ROWS
+        const sidebar = within(screen.getByRole("complementary", { name: "Details" }))
+
+        // click one file, then another
+        await user.click(screen.getByText(file.name))
+        expect(sidebar.getByText(file.name)).toBeInTheDocument()
+        expect(sidebar.getByText(file.description)).toBeInTheDocument()
+
+        await user.click(screen.getByText(otherFile.name))
+        expect(sidebar.getByText(otherFile.name)).toBeInTheDocument()
+        expect(sidebar.queryByText(file.name)).not.toBeInTheDocument()
+    })
+
+    it("page: the sidebar keeps its file when a search hides the row", async () => {
+        // set up
+        const user = userEvent.setup()
+        render(<FilesPage />)
+        const file = SAMPLE_FILE_ROWS[0]
+        const sidebar = within(screen.getByRole("complementary", { name: "Details" }))
+
+        // do something: choose a file, then search for something else
+        await user.click(screen.getByText(file.name))
+        await user.type(screen.getByRole("searchbox", { name: "Search files" }), "zzzz")
+
+        // check
+        expect(sidebar.getByText(file.name)).toBeInTheDocument()
+    })
+
     describe("on a phone", () => {
         pretendPhone()
 
@@ -296,5 +346,16 @@ describe("FilesPage", () => {
             expect(screen.getByRole("button", { name: "Quick filters" })).toBeInTheDocument()
         })
 
+        it("phone, page: clicking a file leaves the sidebar closed", async () => {
+            // set up
+            const user = userEvent.setup()
+            render(<FilesPage />)
+
+            // do something
+            await user.click(screen.getByText(SAMPLE_FILE_ROWS[0].name))
+
+            // check
+            expect(screen.getByRole("button", { name: "Info" })).toHaveAttribute("aria-pressed", "false")
+        })
     })
 })

@@ -14,12 +14,12 @@ import FolderIcon from "@mui/icons-material/Folder"
 // hooks
 import useIsPhone from "../../../../hooks/useIsPhone"
 
+// constants
+import { DATE_FORMAT } from "../../FilesConstants"
+
 
 // The table's columns, in order
 const COLUMNS = ["File Name", "Tags", "Updated"]
-
-// Dates like "20 Dec 2026"
-const DATE_FORMAT = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric" })
 
 // The headings' height in px: rows also use it to stay clear of them
 const HEADER_HEIGHT = 30
