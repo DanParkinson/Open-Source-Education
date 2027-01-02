@@ -23,7 +23,7 @@ import useIsPhone from "../hooks/useIsPhone"
  * Content:
  *     - Not actual files: it lists collection objects (e.g. Maths - Standard form),
  *       curriculums, schemes of work and other objects that hold the files.
- *     - The table shows sample rows until Django sends real ones; the filters don't change it yet.
+ *     - The table shows sample rows until Django sends real ones; the search narrows it, the filters don't yet.
  *
  * State (kept here because several parts share it):
  *     - view: the chosen view ("all", "projects", "trash"; see FilesViews.jsx).
@@ -31,6 +31,7 @@ import useIsPhone from "../hooks/useIsPhone"
  *     - quickFilter: the chosen quick filter's id, or null for none.
  *     - selectedFilters: ticked filters, one list per section, e.g. { examBoard: ["aqa"] }.
  *     - selectedFileId: the active file's id, or null for none. Later the info sidebar uses it too.
+ *     - searchText: what's typed in the search box.
  *     - Layout-only state (the filter panel's open/closed) stays in FilesMain.
  *
  * Layout:
@@ -50,8 +51,11 @@ function FilesPage() {
     const [quickFilter, setQuickFilter] = useState(null)
     // Ticked filters, one list per section: { examBoard: ["aqa"], phase: ["secondary"] }
     const [selectedFilters, setSelectedFilters] = useState({})
+    // What's typed in the search box
+    const [searchText, setSearchText] = useState("")
     // The active file's id (null = none). Used by the table and later the info sidebar
     const [selectedFileId, setSelectedFileId] = useState(null)
+
 
     // One section changed: keep every other section's ticks, swap in this section's new list
     function handleFiltersChange(sectionId, values) {
@@ -92,6 +96,8 @@ function FilesPage() {
                         onFiltersChange={handleFiltersChange}
                         onClearFilters={() => setSelectedFilters({})}
                         selectedFileId={selectedFileId}
+                        searchText={searchText}
+                        onSearchChange={setSearchText}
                         onFileSelect={setSelectedFileId}
                     />
                 </Box>
