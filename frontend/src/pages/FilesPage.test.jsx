@@ -37,6 +37,9 @@ import { SAMPLE_FILE_ROWS } from "../sampleData/FileRows"
  * - page, bug: a ticked filter stays ticked after collapsing and expanding the panel
  * - page: Clear unticks every filter
  * ----------------------
+ * search
+ * - page: searching shows only the matching files, and clearing it brings them all back
+ * ----------------------
  * files table
  * - page: clicking a file makes it the active one
  */
@@ -220,6 +223,25 @@ describe("FilesPage", () => {
 
         // check
         expect(row).toHaveAttribute("aria-current", "true")
+    })
+
+    it("page: searching shows only the matching files, and clearing it brings them all back", async () => {
+        // set up
+        const user = userEvent.setup()
+        render(<FilesPage />)
+        const [file, otherFile] = SAMPLE_FILE_ROWS
+        const searchBox = screen.getByRole("searchbox", { name: "Search files" })
+
+        // do something: search for the first file
+        await user.type(searchBox, file.name)
+
+        // check
+        expect(screen.getByText(file.name)).toBeInTheDocument()
+        expect(screen.queryByText(otherFile.name)).not.toBeInTheDocument()
+
+        // clear it: the other file is back
+        await user.clear(searchBox)
+        expect(screen.getByText(otherFile.name)).toBeInTheDocument()
     })
 
     describe("on a phone", () => {

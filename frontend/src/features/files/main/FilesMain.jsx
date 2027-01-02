@@ -3,9 +3,10 @@ import { useState } from "react"
 
 // mui components
 import Box from "@mui/material/Box"
+import Typography from "@mui/material/Typography"
 
 // components
-import FilesSearchbar from "./FilesSearchbar"
+import FilesSearchbar from "./search/FilesSearchbar"
 import FilesQuickFilters from "./quickfilters/FilesQuickFilters"
 import FilesFilterPanel from "./filters/FilesFilterPanel"
 import FilesTable from "./table/FilesTable"
@@ -13,6 +14,9 @@ import ScrollArea from "../../../components/common/ScrollArea"
 
 // hooks
 import useIsPhone from "../../../hooks/useIsPhone"
+
+// functions
+import searchFiles from "./search/searchFiles"
 
 // sample data (until Django sends the real filters)
 import { SAMPLE_FILTER_SECTIONS } from "../../../sampleData/FilterSections"
@@ -34,7 +38,8 @@ import { SAMPLE_FILE_ROWS } from "../../../sampleData/FileRows"
  *
  * Data:
  *     - Filter sections come from SAMPLE_FILTER_SECTIONS until Django sends real ones.
- *     - Table rows come from SAMPLE_FILE_ROWS, also until then.
+ *     - Table rows come from SAMPLE_FILE_ROWS, also until then; the search narrows them.
+ *       None left: "No matches".
  *
  * Args:
  *     quickFiltersOpen: Whether the quick filters are showing.
@@ -45,6 +50,8 @@ import { SAMPLE_FILE_ROWS } from "../../../sampleData/FileRows"
  *     onFiltersChange: Called with (sectionId, values) when a section's ticks change.
  *     onClearFilters: Unticks every filter.
  *     selectedFileId: The active file's id, or null.
+ *     searchText: What's typed in the search box.
+ *     onSearchChange: Called with the new text as the user types.
  *     onFileSelect: Called with a file's id when its row is clicked.
  *
  * Returns:
@@ -60,11 +67,15 @@ function FilesMain({
     onClearFilters,
     selectedFileId,
     onFileSelect,
+    searchText,
+    onSearchChange,
 }) {
     // Is the filter panel open?,
     // Start collapsed on phones, where it would cover the content
     const isPhone = useIsPhone()
     const [filtersOpen, setFiltersOpen] = useState(!isPhone)
+    // Only the files that match the search
+    const files = searchFiles(SAMPLE_FILE_ROWS, searchText)
 
     return (
         // Layout: filter area on top, main content below
@@ -108,7 +119,7 @@ function FilesMain({
                     onSelect={onQuickFilterChange}
 
                 />
-                <FilesSearchbar />
+                <FilesSearchbar value={searchText} onChange={onSearchChange} />
             </Box>
 
             {/* Main content: filter panel on the left, files table on the right */}
@@ -161,10 +172,18 @@ function FilesMain({
                 {/* The table: takes the rest of the width */}
                 <ScrollArea label="Files list">
                     <FilesTable
-                        rows={SAMPLE_FILE_ROWS}
+                        rows={files}
                         selectedId={selectedFileId}
                         onSelect={onFileSelect}
                     />
+                    {/* Always drawn, so screen readers notice when the message appears in it */}
+                    <Box role="status">
+                        {files.length === 0 && (
+                            <Typography variant="small" sx={{ color: "text.secondary", p: 2 }}>
+                                No matches
+                            </Typography>
+                        )}
+                    </Box>
                 </ScrollArea>
             </Box>
         </Box>

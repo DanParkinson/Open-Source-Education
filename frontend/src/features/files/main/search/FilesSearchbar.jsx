@@ -6,10 +6,10 @@ import InputBase from "@mui/material/InputBase"
 import SearchIcon from "@mui/icons-material/Search"
 
 // hooks
-import useIsPhone from "../../../hooks/useIsPhone"
+import useIsPhone from "../../../../hooks/useIsPhone"
 
 /**
- * The Files page's search bar (no searching yet).
+ * The Files page's search bar. It only reports what's typed; searchFiles finds the matches.
  *
  * Layout:
  *     - A pill: a "Search" label part, a line, then the search box.
@@ -20,10 +20,14 @@ import useIsPhone from "../../../hooks/useIsPhone"
  *     - In a search landmark (role="search").
  *     - The box is named "Search files"; the placeholder is only a hint.
  *
+ * Args:
+ *     value: The text in the search box.
+ *     onChange: Called with the new text as the user types.
+ *
  * Returns:
  *     The search bar.
  */
-function FilesSearchbar() {
+function FilesSearchbar({ value, onChange }) {
     // For icon / text shortening
     const isPhone = useIsPhone()
     return (
@@ -89,6 +93,8 @@ function FilesSearchbar() {
 
                 <InputBase
                     type="search"
+                    value={value}
+                    onChange={(event) => onChange(event.target.value)}
                     placeholder="File or folder name"
                     inputProps={{ "aria-label": "Search files" }}
                     sx={{ flexGrow: 1, px: 1.5, py: 0.5 }}

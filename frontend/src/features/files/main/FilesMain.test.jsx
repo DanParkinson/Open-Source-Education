@@ -29,6 +29,9 @@ import { SAMPLE_FILTER_SECTIONS } from "../../../sampleData/FilterSections"
  * - phone: the filter panel starts collapsed
  * - states: the chosen filters are passed down to the panel
  * - actions: ticking a filter sends its section's id and the new values to onFiltersChange
+ * ----------------------
+ * search
+ * - states, accessibility: says "No matches" only when no file fits the search
  */
 
 // One section and its first option to tick
@@ -51,6 +54,9 @@ function renderMain(props) {
             onQuickFilterChange={onQuickFilterChange}
             selectedFilters={{}}
             onFiltersChange={onFiltersChange}
+            searchText=""
+            onSearchChange={vi.fn()}
+
             {...props}
         />
     )
@@ -146,6 +152,15 @@ describe("FilesMain", () => {
 
         const scrollArea = screen.getByRole("region", { name: "Files list" })
         expect(within(scrollArea).getByRole("table", { name: "Files" })).toBeInTheDocument()
+    })
+
+    it("states, accessibility: says \"No matches\" only when no file fits the search", () => {
+        const { unmount } = renderMain()
+        expect(screen.getByRole("status")).toBeEmptyDOMElement()
+        unmount()
+
+        renderMain({ searchText: "zzzz" })
+        expect(screen.getByRole("status")).toHaveTextContent("No matches")
     })
 
     describe("on a phone", () => {
